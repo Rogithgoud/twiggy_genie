@@ -12,7 +12,9 @@
     "dev": "concurrently --kill-others --names server,web \"npm run dev -w @twiggy/server\" \"npm run dev -w @twiggy/web\"",
     "build": "npm run build --workspaces",
     "typecheck": "npm run typecheck --workspaces",
-    "test": "npm run test --workspaces --if-present"
+    "test": "npm run test --workspaces --if-present",
+    "data:build": "npm run data:build -w @twiggy/server",
+    "db:seed": "npm run db:seed -w @twiggy/server"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"
