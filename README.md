@@ -14,7 +14,7 @@ marked "planned" below does not exist yet.
 | --- | --- | --- |
 | Web | Next.js (App Router), React, TypeScript | set up |
 | Server | Express, TypeScript | set up |
-| Database | MongoDB with Mongoose | connection only, no data models |
+| Database | PostgreSQL with the `pg` driver and plain SQL | connection and catalogue tables |
 | MCP server | Official MCP TypeScript SDK | planned |
 | Genie | Vercel AI SDK with Gemini | planned |
 
@@ -26,7 +26,8 @@ apps/
     src/app.ts       builds the app and its routes
     src/index.ts     starts the server
     src/config.ts    reads and checks environment variables
-    src/db.ts        connects to MongoDB
+    src/db.ts        connects to Postgres
+    db/schema.sql    the restaurants and dishes tables
   web/             Next.js web app (port 3000)
     app/             pages and styles
     next.config.ts   passes /api requests on to the server
@@ -56,7 +57,7 @@ Then open <http://localhost:3000>. The health check is at
 
 | Variable | Meaning |
 | --- | --- |
-| `MONGODB_URI` | MongoDB connection string. Without it the database shows as "not configured". |
+| `DATABASE_URL` | Postgres connection string, for example from Neon (it ends with `sslmode=require`). Without it the database shows as "not configured". |
 | `GEMINI_API_KEY` | For Genie (planned). Not used yet. |
 | `PORT` | Server port, 4000 if empty. If you change it, also set `API_URL` for the web app in `apps/web/.env.local`, for example `API_URL=http://localhost:5000`. |
 

@@ -5,7 +5,7 @@ import { z } from "zod";
 // The single .env file lives at the repository root.
 const envFile = fileURLToPath(new URL("../../../.env", import.meta.url));
 
-// A line such as "MONGODB_URI=" gives an empty string; treat it as not set.
+// A line such as "DATABASE_URL=" gives an empty string; treat it as not set.
 const emptyAsUnset = (value: unknown) => (value === "" ? undefined : value);
 
 const envSchema = z.object({
@@ -13,11 +13,11 @@ const envSchema = z.object({
     emptyAsUnset,
     z.coerce.number().int().min(1).max(65535).default(4000),
   ),
-  MONGODB_URI: z.preprocess(
+  DATABASE_URL: z.preprocess(
     emptyAsUnset,
     z
       .string()
-      .regex(/^mongodb(\+srv)?:\/\//, "must start with mongodb:// or mongodb+srv://")
+      .regex(/^postgres(ql)?:\/\//, "must start with postgres:// or postgresql://")
       .optional(),
   ),
   GEMINI_API_KEY: z.preprocess(emptyAsUnset, z.string().optional()),

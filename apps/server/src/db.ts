@@ -1,33 +1,28 @@
-import mongoose from "mongoose";
+import { readFileSync } from "node:fs";
+import pg from "pg";
 
 export type DatabaseState = "connected" | "disconnected" | "not_configured";
 
-let configured = false;
+const schemaFile = new URL("../db/schema.sql", import.meta.url);
 
-export function getDatabaseState(): DatabaseState {
-  if (!configured) return "not_configured";
-  return mongoose.connection.readyState === mongoose.ConnectionStates.connected
-    ? "connected"
-    : "disconnected";
+export const schemaSql = readFileSync(schemaFile, "utf8");
+
+export function createPool(connectionString: string): pg.Pool {
+  const pool = new pg.Pool({ connectionString, connectionTimeoutMillis: 5000 });
+  // Hosted databases close idle connections. Without this listener that would
+  // crash the process; the pool opens a new connection when it needs one.
+  pool.on("error", (error) => {
+    console.error(`Postgres idle connection lost: ${error.message}`);
+  });
+  return pool;
 }
 
-export async function connectDatabase(uri: string | undefined): Promise<void> {
-  if (!uri) {
-    console.log("MONGODB_URI is not set, starting without a database");
-    return;
-  }
-
-  configured = true;
-  mongoose.connection.on("error", (error: Error) => {
-    console.error(`MongoDB error: ${error.message}`);
-  });
-
+export async function getDatabaseState(pool?: pg.Pool): Promise<DatabaseState> {
+  if (!pool) return "not_configured";
   try {
-    await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
-    console.log("MongoDB connected");
+    await pool.query("SELECT 1");
+    return "connected";
   } catch {
-    // The "error" listener above logs the reason. Mongoose does not retry a
-    // failed first connection, so the server must be restarted after a fix.
-    console.error("Could not connect to MongoDB. Fix the problem and restart.");
+    return "disconnected";
   }
 }
