@@ -41,3 +41,101 @@ CREATE TABLE IF NOT EXISTS dishes (
 
 CREATE INDEX IF NOT EXISTS restaurants_city_idx ON restaurants (city);
 CREATE INDEX IF NOT EXISTS dishes_restaurant_id_idx ON dishes (restaurant_id);
+
+-- People and test users. Only people have an email and a password.
+CREATE TABLE IF NOT EXISTS users (
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  kind          text NOT NULL CHECK (kind IN ('person', 'eval')),
+  email         text UNIQUE,
+  password_hash text,
+  created_at    timestamptz NOT NULL DEFAULT now(),
+  CHECK (kind = 'eval' OR (email IS NOT NULL AND password_hash IS NOT NULL))
+);
+
+CREATE TABLE IF NOT EXISTS profiles (
+  user_id   uuid PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
+  diet      text NOT NULL CHECK (diet IN ('jain', 'veg', 'eggetarian', 'nonveg')),
+  allergens jsonb NOT NULL DEFAULT '[]' CHECK (jsonb_typeof(allergens) = 'array'),
+  city      text NOT NULL,
+  address   text,
+  lat       double precision,
+  lng       double precision,
+  budget    integer CHECK (budget > 0), -- rupees for a whole order; NULL means no limit
+  CHECK ((lat IS NULL) = (lng IS NULL))
+);
+
+-- The token itself is never stored, only its SHA-256 hash.
+CREATE TABLE IF NOT EXISTS tokens (
+  hash       text PRIMARY KEY,
+  user_id    uuid NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  kind       text NOT NULL CHECK (kind IN ('session', 'mcp', 'eval')),
+  expires_at timestamptz NOT NULL
+);
+
+-- One row per user, never deleted while the user exists. Locking this row
+-- puts everything that touches a user's cart or order in a queue.
+CREATE TABLE IF NOT EXISTS carts (
+  user_id         uuid PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
+  version         integer NOT NULL DEFAULT 0, -- only ever grows
+  restaurant_id   text REFERENCES restaurants (id) ON DELETE SET NULL,
+  extra_diet      text CHECK (extra_diet IN ('jain', 'veg', 'eggetarian', 'nonveg')),
+  extra_allergens jsonb NOT NULL DEFAULT '[]' CHECK (jsonb_typeof(extra_allergens) = 'array')
+);
+
+CREATE TABLE IF NOT EXISTS cart_items (
+  user_id  uuid NOT NULL REFERENCES carts (user_id) ON DELETE CASCADE,
+  dish_id  text NOT NULL REFERENCES dishes (id) ON DELETE CASCADE,
+  quantity integer NOT NULL CHECK (quantity BETWEEN 1 AND 20),
+  PRIMARY KEY (user_id, dish_id)
+);
+
+CREATE TABLE IF NOT EXISTS confirmations (
+  id           text PRIMARY KEY,
+  user_id      uuid NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  status       text NOT NULL CHECK (status IN ('active', 'replaced', 'profile_changed', 'used')),
+  cart_version integer NOT NULL,
+  lines        jsonb NOT NULL, -- dish ids, quantities and prices the user saw
+  total        integer NOT NULL,
+  address      text NOT NULL,
+  max_total    integer,
+  is_second    boolean NOT NULL, -- true once the user has been asked again
+  expires_at   timestamptz NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS confirmations_one_active_idx
+  ON confirmations (user_id) WHERE status = 'active';
+
+CREATE TABLE IF NOT EXISTS orders (
+  id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id         uuid NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  confirmation_id text NOT NULL UNIQUE, -- the last guard against a double order
+  restaurant_id   text NOT NULL,
+  restaurant_name text NOT NULL,
+  address         text NOT NULL,
+  total           integer NOT NULL CHECK (total > 0),
+  eta_minutes     integer NOT NULL,
+  status          text NOT NULL CHECK (status IN
+    ('PLACED', 'ACCEPTED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED')),
+  placed_at       timestamptz NOT NULL,
+  next_change_at  timestamptz -- NULL once the order is finished
+);
+CREATE INDEX IF NOT EXISTS orders_user_id_idx ON orders (user_id, placed_at DESC);
+CREATE INDEX IF NOT EXISTS orders_next_change_idx ON orders (next_change_at)
+  WHERE next_change_at IS NOT NULL;
+
+-- Name and price are copied, so an old order never changes with the menu.
+CREATE TABLE IF NOT EXISTS order_items (
+  order_id uuid NOT NULL REFERENCES orders (id) ON DELETE CASCADE,
+  dish_id  text NOT NULL,
+  name     text NOT NULL,
+  price    integer NOT NULL,
+  quantity integer NOT NULL,
+  PRIMARY KEY (order_id, dish_id)
+);
+
+CREATE TABLE IF NOT EXISTS order_events (
+  id       bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  order_id uuid NOT NULL REFERENCES orders (id) ON DELETE CASCADE,
+  status   text NOT NULL,
+  at       timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS order_events_order_id_idx ON order_events (order_id);

@@ -20,6 +20,11 @@ const envSchema = z.object({
       .regex(/^postgres(ql)?:\/\//, "must start with postgres:// or postgresql://")
       .optional(),
   ),
+  // Demo orders take about 2.5 minutes at speed 1. 10 is ten times faster.
+  ORDER_SPEED: z.preprocess(emptyAsUnset, z.coerce.number().min(0.1).max(1000).default(1)),
+  // Anyone can make a test user with this on, so it can be switched off.
+  EVAL_TOKENS: z.preprocess(emptyAsUnset, z.enum(["on", "off"]).default("on")),
+  NODE_ENV: z.string().optional(),
   GEMINI_API_KEY: z.preprocess(emptyAsUnset, z.string().optional()),
 });
 
