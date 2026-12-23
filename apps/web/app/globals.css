@@ -1,0 +1,37 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1f2328;
+  background: #fff;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+}
+
+.status {
+  margin-top: 2rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid;
+}
+
+.good {
+  border-color: #1a7f37;
+  background: #eefbf1;
+}
+
+.bad {
+  border-color: #c62828;
+  background: #fdf0f0;
+}
