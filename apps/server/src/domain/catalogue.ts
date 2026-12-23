@@ -72,6 +72,7 @@ export type SearchInput = ExtraRules & {
   food_type?: "jain" | "veg" | "egg" | "nonveg";
   max_price?: number;
   min_rating?: number;
+  min_spice?: number;
   max_spice?: number;
   max_eta?: number;
   include_closed?: boolean;
@@ -142,6 +143,7 @@ export async function searchDishes({ db, now }: Context, userId: string, input: 
         (!input.food_type ||
           (input.food_type === "jain" ? isJain(dish) : effectiveKind(dish) === input.food_type)) &&
         dish.price <= (input.max_price ?? Infinity) &&
+        dish.spice >= (input.min_spice ?? 0) &&
         dish.spice <= (input.max_spice ?? Infinity) &&
         eta <= (input.max_eta ?? Infinity);
       if (!matches) return [];

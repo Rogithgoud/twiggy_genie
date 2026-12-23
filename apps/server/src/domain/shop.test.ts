@@ -40,6 +40,9 @@ describe("search", () => {
     expect(await found(user, { max_price: 80 })).toEqual(["chaat", "idli"]);
     expect(await found(user, { min_rating: 3.5, max_price: 80 })).toEqual(["chaat"]);
     expect(await found(user, { max_spice: 0 })).toEqual(["jaindal"]);
+    expect(await found(user, { min_spice: 2 })).toEqual(["chicken", "paneer"]);
+    expect(await found(user, { min_spice: 2, max_spice: 2 })).toEqual(["paneer"]);
+    expect(await found(user, { min_spice: 3 })).toEqual(["chicken"]);
     expect(await found(user, { max_eta: 25 })).toEqual(["jaindal"]);
     expect(await found(user, { text: "sold" })).toEqual([]);
   });
@@ -133,6 +136,29 @@ describe("cart", () => {
     await expect(add(await shop.newUser({ diet: "veg" }), "eggrice")).rejects.toEqual(code("DISH_NOT_SAFE"));
     await expect(add(await shop.newUser({ allergens: ["nuts"] }), "mystery")).rejects.toEqual(code("DISH_NOT_SAFE"));
     await expect(add(await shop.newUser({ allergens: ["milk"] }), "paneer")).rejects.toEqual(code("DISH_NOT_SAFE"));
+  });
+
+  test("allergies written as a phrase block dishes in search and cart", async () => {
+    const user = await shop.newUser({ allergens: ["peanuts and milk powder"] });
+    const { rules, restaurants } = await searchDishes(shop.context, user, {});
+    expect(rules.allergens).toEqual(["dairy", "peanut"]);
+    const shown = restaurants.flatMap((r) => r.dishes.map((d) => d.id));
+    for (const dish of ["paneer", "chaat", "mystery"]) {
+      expect(shown).not.toContain(dish);
+      await expect(add(user, dish)).rejects.toEqual(code("DISH_NOT_SAFE"));
+    }
+
+    const guest = await shop.newUser();
+    await add(guest, "paneer");
+    const cart = await addOrderRules(shop.context, guest, { extra_allergens: ["nuts and dairy"] });
+    expect(cart.rules.allergens).toEqual(["dairy", "peanut", "tree_nut"]);
+    expect(cart.problems).toEqual([expect.objectContaining({ code: "ALLERGEN", dish_id: "paneer" })]);
+  });
+
+  test("an allergy saved before phrases were understood still counts", async () => {
+    const user = await shop.newUser();
+    await shop.context.db.query("UPDATE profiles SET allergens = '[\"milk powder\"]' WHERE user_id = $1", [user]);
+    await expect(add(user, "paneer")).rejects.toEqual(code("DISH_NOT_SAFE"));
   });
 
   test("extra rules only tighten, stay after clearing, and flag what is in the cart", async () => {

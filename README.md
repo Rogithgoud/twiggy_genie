@@ -92,7 +92,7 @@ Every address starts with `/api`. Send and receive JSON. Everything except
 | `POST /auth/login`, `POST /auth/logout` | `{email, password}` for login |
 | `POST /eval/token` | Makes a new test user, see below |
 | `GET /profile`, `PATCH /profile` | Read it, or change only the fields you send |
-| `GET /restaurants` | Search: `text`, `cuisine`, `food_type`, `max_price`, `min_rating` (of the restaurant), `max_spice`, `max_eta`, `include_closed`, `sort` (`rating`, `price`, `eta`), `extra_diet`, `extra_allergens` |
+| `GET /restaurants` | Search: `text`, `cuisine`, `food_type`, `max_price`, `min_rating` (of the restaurant), `min_spice` and `max_spice` (0 to 3), `max_eta`, `include_closed`, `sort` (`rating`, `price`, `eta`), `extra_diet`, `extra_allergens` |
 | `GET /restaurants/:id/menu` | The dishes that are safe for the user |
 | `GET /cart`, `DELETE /cart` | Read or empty the cart |
 | `POST /cart/items` | `{dish_id, quantity, replace_cart?}` adds to the cart |

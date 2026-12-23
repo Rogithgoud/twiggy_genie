@@ -124,7 +124,7 @@ describe("API", () => {
   test("a full order over HTTP", async () => {
     const app = createApp(context);
     const headers = bearer((await request(app).post("/api/eval/token").send(EVAL)).body.token);
-    const search = await request(app).get("/api/restaurants?text=dal&food_type=jain&max_price=200&extra_allergens=egg,soy").set(headers);
+    const search = await request(app).get("/api/restaurants?text=dal&food_type=jain&max_price=200&min_spice=0&extra_allergens=egg,soy").set(headers);
     expect(search.body.restaurants[0].dishes[0].id).toBe("jaindal");
     expect(search.body.rules.allergens).toEqual(["egg", "peanut", "soy"]);
     expect((await request(app).get("/api/restaurants/alpha/menu").set(headers)).status).toBe(200);

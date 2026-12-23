@@ -47,10 +47,10 @@ const ALLERGEN_SYNONYMS: Record<string, string> = {
     "pistachio, pistachios, pista, walnut, walnuts, akhrot, hazelnut, hazelnuts, pecan, pecans, macadamia",
   dairy:
     "dairy, milk, lactose, doodh, cheese, paneer, butter, ghee, curd, dahi, yogurt, yoghurt, cream, " +
-    "casein, whey, khoya, milk products, dairy products",
+    "casein, whey, khoya, buttermilk, milk products, dairy products",
   gluten: "gluten, wheat, maida, atta, rava, sooji, suji, semolina, barley, rye, celiac, coeliac",
   egg: "egg, eggs, anda",
-  soy: "soy, soya, soybean, soybeans, soyabean, soyabeans, tofu, soy sauce",
+  soy: "soy, soya, soybean, soyabean, tofu, soy sauce",
   fish: "fish, machli, machhi, tuna, salmon",
   shellfish:
     "shellfish, prawn, prawns, shrimp, shrimps, crab, crabs, lobster, squid, clam, clams, mussel, " +
@@ -58,26 +58,65 @@ const ALLERGEN_SYNONYMS: Record<string, string> = {
   sesame: "sesame, sesame seed, sesame seeds, til, tahini, gingelly",
   mustard: "mustard, mustard seed, mustard seeds, mustard oil, sarson, rai",
 };
-const CANONICAL = new Map(
-  Object.entries(ALLERGEN_SYNONYMS).flatMap(([allergen, words]) => [
-    [allergen, allergen] as const,
-    ...words.split(", ").map((word) => [word, allergen] as const),
-  ]),
-);
+// Phrases that mean something else than the words in them.
+const ALLERGEN_PHRASES: Record<string, string[]> = {
+  nut: ["peanut", "tree_nut"],
+  "sea food": ["fish", "shellfish"],
+  seafood: ["fish", "shellfish"],
+  "shell fish": ["shellfish"],
+  "dry fruit": ["tree_nut"],
+  "peanut butter": ["peanut"],
+  "almond butter": ["tree_nut"],
+  "cashew butter": ["tree_nut"],
+  "almond milk": ["tree_nut"],
+  "cashew milk": ["tree_nut"],
+  "soy milk": ["soy"],
+  "soya milk": ["soy"],
+  // No known allergen, so these stay as they are.
+  "coconut milk": [],
+  "coconut cream": [],
+  "oat milk": [],
+  "rice milk": [],
+  "cocoa butter": [],
+};
+const MEANINGS = new Map<string, string[]>([
+  ...Object.entries(ALLERGEN_SYNONYMS).flatMap(([allergen, words]) =>
+    [allergen.replace("_", " "), ...words.split(", ")].map((word): [string, string[]] => [word, [allergen]])),
+  ...Object.entries(ALLERGEN_PHRASES),
+]);
+// Longest first, so "almond milk" is found before "milk". Plurals count too.
+const KNOWN_WORDS = new RegExp(
+  `\\b(${[...MEANINGS.keys()].sort((a, b) => b.length - a.length).join("|")})(?:e?s)?\\b`, "g");
+// Words that say nothing about the allergen itself, as in "allergic to milk powder".
+const FILLER = new RegExp(
+  "\\b(allerg(y|ies|ic|en|ens)|intoleran(t|ce)|free|to|i|am|im|have|has|a|an|the|my|no|not|any|all|kinds?|of|" +
+  "with|in|contain(s|ing)?|products?|based|flour|powder|oils?|seeds?|sauce|paste|raw|roasted|dried|mixed|severe)\\b", "g");
 
 const isKnown = (allergen: string) => allergen in ALLERGEN_SYNONYMS;
+const NOTHING = ["", "none", "no", "nil"];
 
-/** Maps words to the ten known allergens. Unknown words are kept, not dropped. */
+/**
+ * Maps what people write to the ten known allergens. "Peanuts and milk powder"
+ * gives peanut and dairy. Words nobody knows are kept, not dropped.
+ */
 export function normalizeAllergens(input: string[]): string[] {
   const result = new Set<string>();
-  for (const raw of input) {
-    const word = raw.trim().toLowerCase().replace(/[\s-]+/g, " ").replace(/ allerg(y|ies)$/, "");
-    if (!word || word === "none") continue;
-    if (word === "nut" || word === "nuts") {
-      result.add("peanut").add("tree_nut");
-    } else {
-      result.add(CANONICAL.get(word) ?? word);
-    }
+  const entries = input.flatMap((text) =>
+    text.toLowerCase().replace(/[\s_-]+/g, " ").split(/[,;/&+]|\band\b|\bor\b/));
+
+  for (const raw of entries) {
+    const entry = raw.trim().replace(/ allerg(y|ies)$/, "");
+    if (NOTHING.includes(entry)) continue;
+    let known = false;
+    const rest = entry.replace(KNOWN_WORDS, (found, word: string) => {
+      const allergens = MEANINGS.get(word)!;
+      if (allergens.length === 0) return found;
+      known = true;
+      for (const allergen of allergens) result.add(allergen);
+      return " ";
+    });
+    const unknown = known ? rest.replace(FILLER, " ").replace(/\s+/g, " ").trim() : entry;
+    if (/[^\W_]|[^\x00-\x7f]/.test(unknown)) result.add(unknown);
   }
   return [...result].sort();
 }
@@ -90,7 +129,7 @@ export function tighten(base: Rules, extra: Partial<Rules>): Rules {
   );
   return {
     diet: DIETS[strictest]!,
-    allergens: [...new Set([...base.allergens, ...(extra.allergens ?? [])])].sort(),
+    allergens: normalizeAllergens([...base.allergens, ...(extra.allergens ?? [])]),
   };
 }
 
@@ -158,7 +197,9 @@ export function checkDish(dish: SafetyFields, rules: Rules): Problem | null {
   const name = dish.name.toLowerCase();
   const found = rules.allergens.filter(
     (allergen) =>
-      declared.includes(allergen) || (ALLERGEN_IN_NAME[allergen]?.test(name) ?? name.includes(allergen)),
+      declared.includes(allergen) ||
+      // For an unknown word, "mushrooms" must also find "Mushroom Masala".
+      (ALLERGEN_IN_NAME[allergen]?.test(name) ?? name.includes(allergen.replace(/(?<=...)e?s$/, ""))),
   );
   if (found.length > 0) {
     return { code: "ALLERGEN", message: `${dish.name} contains ${found.join(", ").replaceAll("_", " ")}.` };

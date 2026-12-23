@@ -53,6 +53,7 @@ const searchQuery = z.strictObject({
   food_type: z.enum(["jain", "veg", "egg", "nonveg"]).optional(),
   max_price: numeric.optional(),
   min_rating: numeric.max(5).optional(),
+  min_spice: numeric.max(3).optional(),
   max_spice: numeric.max(3).optional(),
   max_eta: numeric.optional(),
   include_closed: z.enum(["true", "false"]).transform((v) => v === "true").optional(),

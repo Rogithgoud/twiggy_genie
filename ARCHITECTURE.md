@@ -27,7 +27,8 @@ menu, adding to the cart, preview and placing all call it.
 - When a dish's label and name disagree, the stricter reading wins. A "veg" dish
   called Chicken Soup counts as non-veg.
 - Allergy words are mapped to ten known allergens ("groundnut" is peanut, "nuts"
-  is peanut and tree nut). Unknown words are kept, checked against dish names,
+  is peanut and tree nut, "seafood" is fish and shellfish), also inside longer
+  phrases such as "peanuts and milk powder". Unknown words are kept, checked against dish names,
   and shown as a warning, because restaurants do not declare them.
 - A dish with undeclared allergens is blocked for anyone who has an allergy.
 - Extra rules for one order can only make it stricter. They stay until the order

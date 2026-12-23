@@ -152,6 +152,10 @@ describe("preview is refused", () => {
     const { user } = await userWithPreview();
     await updateProfile(shop.context, user, { allergens: ["milk"] });
     await expect(preview(user)).rejects.toEqual(code("CART_HAS_PROBLEMS"));
+    await updateProfile(shop.context, user, { allergens: ["seafood"] });
+    expect((await preview(user)).cart.rules.allergens).toEqual(["fish", "shellfish"]);
+    await updateProfile(shop.context, user, { allergens: ["nuts and dairy"] });
+    await expect(preview(user)).rejects.toEqual(code("CART_HAS_PROBLEMS"));
   });
 });
 

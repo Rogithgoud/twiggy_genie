@@ -57,6 +57,24 @@ describe("allergens", () => {
     expect(normalizeAllergens(["Kiwi", " ", "none"])).toEqual(["kiwi"]);
   });
 
+  test.each([
+    ["seafood", ["fish", "shellfish"]], ["Sea Food", ["fish", "shellfish"]], ["shell fish", ["shellfish"]],
+    ["peanuts and milk", ["dairy", "peanut"]], ["milk/eggs & soya", ["dairy", "egg", "soy"]],
+    ["wheat, sesame", ["gluten", "sesame"]], ["peanut butter", ["peanut"]], ["sesame oil", ["sesame"]],
+    ["wheat flour", ["gluten"]], ["milk powder", ["dairy"]], ["nuts and dairy", ["dairy", "peanut", "tree_nut"]],
+    ["mixed nuts", ["peanut", "tree_nut"]], ["dry fruits", ["tree_nut"]], ["allergic to prawns", ["shellfish"]],
+    ["lactose-intolerant", ["dairy"]], ["almond milk", ["tree_nut"]], ["coconut milk", ["coconut milk"]],
+    ["coconut milk and milk", ["coconut milk", "dairy"]], ["strawberry milk", ["dairy", "strawberry"]],
+    ["red meat", ["red meat"]], ["eggplant", ["eggplant"]], ["nutmeg", ["nutmeg"]], ["coconut", ["coconut"]],
+  ])("%s means %j", (text, expected) => {
+    expect(normalizeAllergens([text])).toEqual(expected);
+    expect(normalizeAllergens(expected)).toEqual(expected); // cleaning twice changes nothing
+  });
+
+  test("an unknown word in the plural still finds the dish name", () => {
+    expect(problem(dish("Mushroom Masala"), "nonveg", ["mushrooms"])).toBe("ALLERGEN");
+  });
+
   test("declared allergens block a dish, also under another name", () => {
     expect(problem(dish("Curry", { allergens: ["peanut"] }), "nonveg", ["peanut"])).toBe("ALLERGEN");
     expect(problem(dish("Curry", { allergens: ["groundnut"] }), "nonveg", ["peanut"])).toBe("ALLERGEN");
