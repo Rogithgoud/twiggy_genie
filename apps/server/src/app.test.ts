@@ -43,7 +43,7 @@ describe("without a working database", () => {
 describe("API", () => {
   let shop: TestShop;
   let context: Context;
-  beforeAll(async () => { shop = await createTestShop(); context = shop.context; }, 30_000);
+  beforeAll(async () => { shop = await createTestShop(); context = shop.context; });
   afterAll(() => shop.close());
 
   const signUp = (email: string, app = createApp(context)) =>

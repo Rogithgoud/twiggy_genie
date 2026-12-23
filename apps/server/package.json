@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "data:build": "tsx src/dataset/standin/generate.ts",
-    "db:seed": "tsx src/dataset/run-seed.ts"
+    "db:seed": "tsx src/dataset/run-seed.ts",
+    "check:live": "tsx src/testing/live-check.ts"
   },
   "dependencies": {
     "express": "^5.3.0",

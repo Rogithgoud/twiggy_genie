@@ -144,7 +144,7 @@ describe("loader", () => {
   });
 });
 
-test("seeding twice gives the same rows", { timeout: 30_000 }, async () => {
+test("seeding twice gives the same rows", async () => {
   const db = new PGlite();
   const expected = { restaurants: 120, dishes: 3000 };
   expect(await seed(db, schemaSql, { restaurants, dishes })).toEqual(expected);

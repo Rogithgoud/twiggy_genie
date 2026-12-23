@@ -6,7 +6,7 @@ import { advanceOrders, cancelOrder, getOrder, listOrders } from "./orders.js";
 import { updateProfile } from "./profile.js";
 
 let shop: TestShop;
-beforeAll(async () => { shop = await createTestShop(); }, 30_000);
+beforeAll(async () => { shop = await createTestShop(); });
 afterAll(() => shop.close());
 beforeEach(() => shop.setTime(LUNCH));
 
