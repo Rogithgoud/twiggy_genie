@@ -8,6 +8,7 @@ import type { Context } from "../domain/context.js";
 import { cancelOrder, getOrder, listOrders } from "../domain/orders.js";
 import { getProfile, updateProfile } from "../domain/profile.js";
 import { AppError } from "../errors.js";
+import { openStream } from "./stream.js";
 import { rateLimit } from "./rate-limit.js";
 import { clearSessionCookie, readToken, requireUser, setSessionCookie, userIdOf } from "./session.js";
 
@@ -79,7 +80,7 @@ export function createRoutes(context: Context, { secureCookies, evalTokens }: Ro
   });
   router.post("/auth/logout", async (req, res) => {
     const token = readToken(req);
-    if (token) await auth.logOut(context, token);
+    if (token) await auth.removeToken(context, token);
     clearSessionCookie(res);
     res.json({ ok: true });
   });
@@ -152,6 +153,22 @@ export function createRoutes(context: Context, { secureCookies, evalTokens }: Ro
   });
   router.get("/orders/:id", user, async (req, res) => {
     res.json(await getOrder(context, userIdOf(res), word.parse(req.params.id)));
+  });
+  // Pushes the order whenever its status changes, and ends when it is finished.
+  router.get("/orders/:id/events", user, async (req, res) => {
+    const id = word.parse(req.params.id);
+    let order = await getOrder(context, userIdOf(res), id);
+    const send = openStream(res);
+    send(order);
+    const until = Date.now() + 10 * 60_000; // the browser connects again by itself
+    while (order.status !== "DELIVERED" && order.status !== "CANCELLED" && !res.destroyed && Date.now() < until) {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const next = await getOrder(context, userIdOf(res), id).catch(() => null);
+      if (!next) break;
+      if (next.status !== order.status) send(next);
+      order = next;
+    }
+    res.end();
   });
   router.post("/orders/:id/cancel", user, async (req, res) => {
     res.json(await cancelOrder(context, userIdOf(res), word.parse(req.params.id)));

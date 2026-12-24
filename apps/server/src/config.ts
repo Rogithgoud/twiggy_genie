@@ -32,7 +32,11 @@ const envSchema = z.object({
         "must be host names without https:// or a port, separated by commas"),
   ),
   NODE_ENV: z.string().optional(),
+  // Genie is switched off without a key.
   GEMINI_API_KEY: z.preprocess(emptyAsUnset, z.string().optional()),
+  GEMINI_MODEL: z.preprocess(emptyAsUnset, z.string().regex(/^[\w.-]+$/).default("gemini-3.5-flash-lite")),
+  // Used when the first model is out of its free limit or overloaded.
+  GEMINI_SPARE_MODEL: z.preprocess(emptyAsUnset, z.string().regex(/^[\w.-]+$/).default("gemini-3.1-flash-lite")),
 });
 
 export type Config = z.infer<typeof envSchema>;

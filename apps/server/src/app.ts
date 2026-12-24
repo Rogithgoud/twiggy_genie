@@ -2,11 +2,17 @@ import express, { type Express } from "express";
 import { getDatabaseState } from "./db.js";
 import type { Context } from "./domain/context.js";
 import { AppError } from "./errors.js";
+import type { LanguageModel } from "ai";
+import { createGenieRoutes } from "./genie/routes.js";
 import { handleErrors, notFound } from "./http/errors.js";
 import { createRoutes, type RouteOptions } from "./http/routes.js";
 import { createMcpEndpoint } from "./mcp/endpoint.js";
 
-export type AppOptions = RouteOptions & { allowedHosts?: string[] };
+export type AppOptions = RouteOptions & {
+  allowedHosts?: string[];
+  /** The model behind Genie. Without it the chat says it is switched off. */
+  model?: LanguageModel;
+};
 
 /** Without a context (no database) only the health check works. */
 export function createApp(
@@ -24,6 +30,7 @@ export function createApp(
   });
 
   if (context) {
+    app.use("/api/genie", createGenieRoutes(context, options.model));
     app.use("/api", createRoutes(context, options));
     app.all("/mcp", createMcpEndpoint(context, options.allowedHosts ?? []));
   } else {

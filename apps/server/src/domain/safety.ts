@@ -123,6 +123,9 @@ export function normalizeAllergens(input: string[]): string[] {
   return [...result].sort();
 }
 
+/** Only the allergens restaurants declare. Other words are left out. */
+export const knownAllergens = (text: string): string[] => normalizeAllergens([text]).filter(isKnown);
+
 /** Combines rules so that the result is at least as strict as each of them. */
 export function tighten(base: Rules, extra: Partial<Rules>): Rules {
   const strictest = Math.min(

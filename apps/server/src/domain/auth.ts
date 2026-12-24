@@ -6,13 +6,14 @@ import { lockCart } from "./cart-lock.js";
 import type { Context } from "./context.js";
 import { cleanProfile, saveProfile, type Profile, type ProfileInput } from "./profile.js";
 
-export type TokenKind = "session" | "mcp" | "eval";
+export type TokenKind = "session" | "mcp" | "eval" | "genie";
 
 const HOUR = 3_600_000;
 export const TOKEN_LIFETIME_MS: Record<TokenKind, number> = {
   session: 30 * 24 * HOUR,
   mcp: 30 * 24 * HOUR,
   eval: 24 * HOUR,
+  genie: HOUR / 12, // one answer; it is removed as soon as the answer is done
 };
 
 const derive = promisify(scrypt) as (
@@ -94,7 +95,7 @@ export async function logIn(
   return issueToken(db, now(), user.id, "session");
 }
 
-export async function logOut({ db }: Context, token: string): Promise<void> {
+export async function removeToken({ db }: Context, token: string): Promise<void> {
   await db.query("DELETE FROM tokens WHERE hash = $1", [hashToken(token)]);
 }
 

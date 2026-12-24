@@ -3,6 +3,7 @@ import { loadConfig } from "./config.js";
 import { applySchema, createDb, createPool } from "./db.js";
 import type { Context } from "./domain/context.js";
 import { startSimulator } from "./domain/orders.js";
+import { createGeminiModel } from "./genie/model.js";
 
 const config = loadConfig();
 let context: Context | undefined;
@@ -25,6 +26,9 @@ const app = createApp(context, {
   secureCookies: config.NODE_ENV === "production",
   evalTokens: config.EVAL_TOKENS === "on",
   allowedHosts: config.ALLOWED_HOSTS,
+  ...(config.GEMINI_API_KEY
+    ? { model: createGeminiModel(config.GEMINI_API_KEY, config.GEMINI_MODEL, config.GEMINI_SPARE_MODEL) }
+    : {}),
 });
 app.listen(config.PORT, (error?: Error) => {
   if (error) throw error;

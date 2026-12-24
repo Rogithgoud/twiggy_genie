@@ -21,7 +21,7 @@ export function createMcpEndpoint(context: Context, allowedHosts: string[]): Req
     async verifyAccessToken(token) {
       // A website session is not accepted: people make a separate token for an
       // assistant, and can take it back without logging out.
-      const found = await findToken(context, token, ["mcp", "eval"]);
+      const found = await findToken(context, token, ["mcp", "eval", "genie"]);
       if (!found) throw new OAuthError(OAuthErrorCode.InvalidToken, "The token is unknown or has expired.");
       return {
         token,

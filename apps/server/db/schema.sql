@@ -79,6 +79,8 @@ CREATE TABLE IF NOT EXISTS tokens (
 -- Lets the owner see and revoke a token without knowing its hash.
 ALTER TABLE tokens ADD COLUMN IF NOT EXISTS id uuid NOT NULL DEFAULT gen_random_uuid();
 ALTER TABLE tokens ADD COLUMN IF NOT EXISTS created_at timestamptz NOT NULL DEFAULT now();
+ALTER TABLE tokens DROP CONSTRAINT IF EXISTS tokens_kind_check;
+ALTER TABLE tokens ADD CONSTRAINT tokens_kind_check CHECK (kind IN ('session', 'mcp', 'eval', 'genie'));
 CREATE INDEX IF NOT EXISTS tokens_user_id_idx ON tokens (user_id);
 
 -- One row per user, never deleted while the user exists. Locking this row
@@ -148,3 +150,24 @@ CREATE TABLE IF NOT EXISTS order_events (
   at       timestamptz NOT NULL
 );
 CREATE INDEX IF NOT EXISTS order_events_order_id_idx ON order_events (order_id);
+
+-- Chats with Genie.
+CREATE TABLE IF NOT EXISTS conversations (
+  id         uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id    uuid NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  created_at timestamptz NOT NULL,
+  -- Limits read from the user's messages, and the preview a yes would confirm.
+  state      jsonb NOT NULL,
+  busy_until timestamptz -- set while Genie answers, so that turns never overlap
+);
+CREATE INDEX IF NOT EXISTS conversations_user_id_idx ON conversations (user_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS chat_messages (
+  id              bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  conversation_id uuid NOT NULL REFERENCES conversations (id) ON DELETE CASCADE,
+  role            text NOT NULL CHECK (role IN ('user', 'assistant')),
+  parts           jsonb NOT NULL, -- what the page shows
+  model_messages  jsonb NOT NULL, -- what the model reads next time
+  at              timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS chat_messages_conversation_idx ON chat_messages (conversation_id, id);
