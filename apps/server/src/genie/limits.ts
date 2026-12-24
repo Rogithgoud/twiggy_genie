@@ -6,7 +6,7 @@ import { knownAllergens, tighten, type Diet } from "../domain/safety.js";
  */
 
 const YES_WORDS =
-  "order kar do|theek hai|place the order|place it|go ahead|kar do|confirm|haan|sure|okay|yeah|please|yes|yep|ha|ji|ok";
+  "order kar do|theek hai|yup|yess|place the order|place it|go ahead|kar do|confirm|haan|sure|okay|yeah|please|yes|yep|ha|ji|ok";
 const PLAIN_YES = new RegExp(`^(?:(?:${YES_WORDS})(?![a-z])[\\s,.!]*)+$`);
 
 /** True only when every word says yes. "Yes but make it two" and "yes?" are not. */
@@ -14,6 +14,8 @@ export function isPlainYes(text: string): boolean {
   const clean = text.trim().toLowerCase();
   return PLAIN_YES.test(clean) && !/^(?:please[\s,.!]*)+$/.test(clean);
 }
+
+// "y" is left out of the list on purpose: in chats it is also short for "why".
 
 /** What the user asked for in this conversation, on top of their profile. */
 export type Limits = { diet: Diet | null; allergens: string[]; max_total: number | null };
@@ -29,6 +31,13 @@ const lastWords = (text: string, count: number) => text.trim().split(/\s+/).slic
 const STOP =
   /\b(so|please|pls|find|order|get|show|give|add|want|need|can|could|under|below|for|with|he|she|they|we|you|is|are|but|also|then|hai|hoon|hu|thanks)\b/;
 
+// People often leave out the apostrophe.
+const NOT = "(?:can'?t|cannot|can not|don'?t|do not|doesn'?t|does not|won'?t|will not|shouldn'?t|should not|never)";
+const AVOID = new RegExp(
+  `(?<!${NOT} )\\bhates?\\s+([^]*)|\\b(?:no|without|avoid|exclude|bina|zero|nothing with|free of|` +
+  `${NOT} (?:eat|have|take|add|put|include|want|use))\\s+([^]*)`, "g");
+const FILLER = /^(?:(?:any|added|extra|also|no|the|to|it|with|in|eat|have|add|put|include|use)\s+)+/;
+
 function readAllergens(clause: string): string[] {
   const found: string[] = [];
 
@@ -36,7 +45,7 @@ function readAllergens(clause: string): string[] {
   if (allergy) {
     const before = clause.slice(0, allergy.index);
     const after = clause.slice(allergy.index + allergy[0].length);
-    if (/\b(not|never|no longer|isn't|aren't|don't have( any)?|have no|has no)\s+(\w+\s+)?$/.test(before)) return [];
+    if (/\b(not|never|no longer|isn'?t|aren'?t|(?:don'?t|doesn'?t) have( any| an?)?|have no|has no)\s+(\w+\s+)?$/.test(before)) return [];
     const to = /^\s*(?:to|:|of|are|is)\s+(.*)/.exec(after)?.[1];
     if (to !== undefined) {
       const list = to.split(STOP)[0]!;
@@ -48,16 +57,16 @@ function readAllergens(clause: string): string[] {
   }
 
   // "no peanuts, eggs or milk": a list that ends at the first thing that is no allergen.
-  const negative =
-    /\b(?:no|without|avoid|exclude|bina|zero|nothing with|free of|(?:can't|cannot|can not|don't|do not|doesn't|does not|never) (?:eat|have|take))\s+([^]*)/g;
-  for (let match = negative.exec(clause); match; match = negative.exec(clause)) {
-    for (const item of match[1]!.split(/,|\/|&|\b(?:and|or|aur|ya|nor)\b/)) {
-      const start = item.trim().replace(/^((any|added|extra|also|no|eat)\s+)+/, "").split(/\s+/).slice(0, 2).join(" ");
+  AVOID.lastIndex = 0;
+  for (let match = AVOID.exec(clause); match; match = AVOID.exec(clause)) {
+    const list = (match[1] ?? match[2])!;
+    for (const item of list.split(/,|\/|&|\b(?:and|or|aur|ya|nor)\b/)) {
+      const start = item.trim().replace(FILLER, "").split(/\s+/).slice(0, 2).join(" ");
       const allergens = avoided(start);
       if (allergens.length > 0) found.push(...allergens);
       else if (knownAllergens(start).length === 0 && start.split(" ").length > 1) break;
     }
-    negative.lastIndex = match.index + match[0].length - match[1]!.length;
+    AVOID.lastIndex = match.index + match[0].length - list.length;
   }
 
   for (const match of clause.matchAll(/\b((?:tree )?\w+)[- ]free\b/g)) found.push(...knownAllergens(match[1]!));
@@ -83,8 +92,8 @@ const DIET_PATTERNS = [
 function readDiet(clause: string): { diet: Diet | null; allergens: string[] } {
   const none = { diet: null, allergens: [] };
   if (/\b(?:not|n't|isn't|nahi|nahin|nhi)\s+(?:a |an |pure |strictly )*(?:veg|vegetarian|vegan|jain|eggetarian)\b/.test(clause)) return none;
-  if (/\b(?:no|don't eat|do not eat|without|never eat)\s+(?:any )?non[- ]?veg/.test(clause)) return { ...none, diet: "veg" };
-  if (/\b(?:no|don't eat|do not eat|without|never eat)\s+(?:any )?meat\b/.test(clause)) return { ...none, diet: "eggetarian" };
+  if (/\b(?:no|don'?t eat|do not eat|without|never eat)\s+(?:any )?non[- ]?veg/.test(clause)) return { ...none, diet: "veg" };
+  if (/\b(?:no|don'?t eat|do not eat|without|never eat)\s+(?:any )?meat\b/.test(clause)) return { ...none, diet: "eggetarian" };
   for (const pattern of DIET_PATTERNS) {
     const word = pattern.exec(clause.replace(/\bnon[- ]?veg\w*/g, "nonveg"))?.[1];
     if (!word) continue;
