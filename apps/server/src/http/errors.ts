@@ -9,7 +9,8 @@ export const notFound: RequestHandler = () => {
 // Raised when the database cannot be reached, by Node or by Postgres.
 const CONNECTION_ERRORS = /^(ECONNREFUSED|ECONNRESET|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|EPIPE|08...|57P0.|53300)$/;
 
-function toAppError(error: unknown): AppError {
+/** Turns anything thrown into an error that is safe to show. */
+export function toAppError(error: unknown): AppError {
   if (error instanceof AppError) return error;
   if (error instanceof z.ZodError) {
     return new AppError(400, "INVALID_INPUT", "Some of the input is not valid.", {

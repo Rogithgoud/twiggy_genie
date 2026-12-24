@@ -1,5 +1,5 @@
 import type { Request, RequestHandler, Response } from "express";
-import { findUserByToken, TOKEN_LIFETIME_MS } from "../domain/auth.js";
+import { findToken, TOKEN_LIFETIME_MS } from "../domain/auth.js";
 import type { Context } from "../domain/context.js";
 import { AppError } from "../errors.js";
 
@@ -24,13 +24,16 @@ export function clearSessionCookie(res: Response): void {
   res.clearCookie(COOKIE, { path: "/" });
 }
 
-/** Lets only signed-in users through and puts their id in res.locals. */
+/**
+ * Lets only signed-in users through and puts their id in res.locals. A token
+ * made for an AI assistant works at /mcp only, so it cannot change the account.
+ */
 export function requireUser(context: Context): RequestHandler {
   return async (req, res, next) => {
     const token = readToken(req);
-    const userId = token && (await findUserByToken(context, token));
-    if (!userId) throw new AppError(401, "NOT_SIGNED_IN", "Please log in first.");
-    res.locals.userId = userId;
+    const found = token && (await findToken(context, token, ["session", "eval"]));
+    if (!found) throw new AppError(401, "NOT_SIGNED_IN", "Please log in first.");
+    res.locals.userId = found.userId;
     next();
   };
 }

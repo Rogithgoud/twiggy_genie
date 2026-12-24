@@ -1,8 +1,8 @@
 import { PGlite, type Transaction } from "@electric-sql/pglite";
-import type { Dish, Restaurant } from "../dataset/types.js";
+import type { Catalogue, Dish, Restaurant } from "../dataset/types.js";
 import { seed } from "../dataset/seed.js";
 import { schemaSql, type Db, type Queryable } from "../db.js";
-import { createEvalUser, findUserByToken } from "../domain/auth.js";
+import { createEvalUser, findToken } from "../domain/auth.js";
 import type { Context } from "../domain/context.js";
 import type { ProfileInput } from "../domain/profile.js";
 
@@ -46,9 +46,9 @@ const wrap = (client: PGlite | Transaction): Queryable => ({
 export const LUNCH = new Date("2026-01-10T07:30:00Z");
 
 /** A small shop in a real Postgres engine, with a clock the test controls. */
-export async function createTestShop() {
+export async function createTestShop(catalogue: Catalogue = { restaurants, dishes }) {
   const pglite = new PGlite();
-  await seed(pglite, schemaSql, { restaurants, dishes });
+  await seed(pglite, schemaSql, catalogue);
   const db: Db = { ...wrap(pglite), transaction: (run) => pglite.transaction((tx) => run(wrap(tx))) };
 
   let time = LUNCH;
@@ -60,7 +60,7 @@ export async function createTestShop() {
     wait: (seconds: number) => { time = new Date(time.getTime() + seconds * 1000); },
     async newUser(profile: Partial<ProfileInput> = {}): Promise<string> {
       const token = await createEvalUser(context, { diet: "nonveg", allergens: [], city: "Pune", budget: null, ...profile });
-      return (await findUserByToken(context, token))!;
+      return (await findToken(context, token, ["eval"]))!.userId;
     },
   };
 }

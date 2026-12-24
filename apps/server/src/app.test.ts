@@ -83,7 +83,7 @@ describe("API", () => {
 
   test("passwords and tokens are only stored as hashes", async () => {
     const { token } = (await signUp("c@example.test")).body;
-    const { rows } = await context.db.query("SELECT password_hash, hash FROM users JOIN tokens ON user_id = id");
+    const { rows } = await context.db.query("SELECT password_hash, hash FROM users JOIN tokens ON user_id = users.id");
     expect(JSON.stringify(rows)).not.toContain(token);
     expect(JSON.stringify(rows)).not.toContain("long enough");
   });

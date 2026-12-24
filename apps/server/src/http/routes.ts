@@ -58,6 +58,7 @@ const searchQuery = z.strictObject({
   max_eta: numeric.optional(),
   include_closed: z.enum(["true", "false"]).transform((v) => v === "true").optional(),
   sort: z.enum(["rating", "price", "eta"]).optional(),
+  limit: numeric.int().min(1).max(100).optional(),
   extra_diet: word.optional(),
   extra_allergens: z.string().max(500).transform((v) => v.split(",")).optional(),
 });
@@ -99,6 +100,17 @@ export function createRoutes(context: Context, { secureCookies, evalTokens }: Ro
     const changes = Object.fromEntries(
       Object.entries(profileChanges.parse(req.body)).filter(([, value]) => value !== undefined));
     res.json(await updateProfile(context, userIdOf(res), changes));
+  });
+
+  router.get("/tokens", user, async (_req, res) => {
+    res.json({ tokens: await auth.listAssistantTokens(context, userIdOf(res)) });
+  });
+  router.post("/tokens", user, rateLimit(30, 60), async (_req, res) => {
+    res.status(201).json({ token: await auth.createAssistantToken(context, userIdOf(res)) });
+  });
+  router.delete("/tokens/:id", user, async (req, res) => {
+    await auth.revokeAssistantToken(context, userIdOf(res), word.parse(req.params.id));
+    res.json({ ok: true });
   });
 
   router.get("/restaurants", user, async (req, res) => {

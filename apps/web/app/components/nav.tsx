@@ -34,6 +34,7 @@ export function Nav() {
           {link("/cart", "Cart")}
           {link("/orders", "Orders")}
           {link("/profile", "Profile")}
+          {link("/connect", "Connect an assistant")}
           <button type="button" className="plain" onClick={logOut}>
             Log out
           </button>
