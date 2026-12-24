@@ -15,7 +15,8 @@
     "test": "npm run test --workspaces --if-present",
     "data:build": "npm run data:build -w @twiggy/server",
     "db:seed": "npm run db:seed -w @twiggy/server",
-    "check:live": "npm run check:live -w @twiggy/server"
+    "check:live": "npm run check:live -w @twiggy/server",
+    "smoke:mcp": "npm run smoke:mcp -w @twiggy/server"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

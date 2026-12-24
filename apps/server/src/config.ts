@@ -24,6 +24,13 @@ const envSchema = z.object({
   ORDER_SPEED: z.preprocess(emptyAsUnset, z.coerce.number().min(0.1).max(1000).default(1)),
   // Anyone can make a test user with this on, so it can be switched off.
   EVAL_TOKENS: z.preprocess(emptyAsUnset, z.enum(["on", "off"]).default("on")),
+  // Host names this server is reached at, besides localhost. /mcp refuses others.
+  ALLOWED_HOSTS: z.preprocess(
+    emptyAsUnset,
+    z.string().default("").transform((text) => text.split(",").map((host) => host.trim().toLowerCase()).filter(Boolean))
+      .refine((hosts) => hosts.every((host) => /^[a-z0-9.-]+$/.test(host)),
+        "must be host names without https:// or a port, separated by commas"),
+  ),
   NODE_ENV: z.string().optional(),
   GEMINI_API_KEY: z.preprocess(emptyAsUnset, z.string().optional()),
 });

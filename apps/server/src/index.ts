@@ -24,6 +24,7 @@ if (config.DATABASE_URL) {
 const app = createApp(context, {
   secureCookies: config.NODE_ENV === "production",
   evalTokens: config.EVAL_TOKENS === "on",
+  allowedHosts: config.ALLOWED_HOSTS,
 });
 app.listen(config.PORT, (error?: Error) => {
   if (error) throw error;

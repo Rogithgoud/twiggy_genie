@@ -8,8 +8,12 @@ const nextConfig: NextConfig = {
   turbopack: { root: path.join(__dirname, "../..") },
 
   // The browser only talks to the web app, which passes /api calls on.
+  // AI assistants can use /mcp at the same address.
   async rewrites() {
-    return [{ source: "/api/:path*", destination: `${apiUrl}/api/:path*` }];
+    return [
+      { source: "/api/:path*", destination: `${apiUrl}/api/:path*` },
+      { source: "/mcp", destination: `${apiUrl}/mcp` },
+    ];
   },
 };
 

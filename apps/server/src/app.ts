@@ -4,11 +4,14 @@ import type { Context } from "./domain/context.js";
 import { AppError } from "./errors.js";
 import { handleErrors, notFound } from "./http/errors.js";
 import { createRoutes, type RouteOptions } from "./http/routes.js";
+import { createMcpEndpoint } from "./mcp/endpoint.js";
+
+export type AppOptions = RouteOptions & { allowedHosts?: string[] };
 
 /** Without a context (no database) only the health check works. */
 export function createApp(
   context?: Context,
-  options: RouteOptions = { secureCookies: false, evalTokens: true },
+  options: AppOptions = { secureCookies: false, evalTokens: true },
 ): Express {
   const app = express();
   app.disable("x-powered-by");
@@ -22,8 +25,9 @@ export function createApp(
 
   if (context) {
     app.use("/api", createRoutes(context, options));
+    app.all("/mcp", createMcpEndpoint(context, options.allowedHosts ?? []));
   } else {
-    app.use("/api", () => {
+    app.use(["/api", "/mcp"], () => {
       throw new AppError(503, "DATABASE_UNAVAILABLE", "The server has no database. Set DATABASE_URL.");
     });
   }
