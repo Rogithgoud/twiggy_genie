@@ -30,6 +30,7 @@ export function Nav() {
       </Link>
       {signedIn === true && (
         <>
+          {link("/genie", "Genie")}
           {link("/restaurants", "Restaurants")}
           {link("/cart", "Cart")}
           {link("/orders", "Orders")}

@@ -75,6 +75,31 @@ export type Order = {
   events: { status: string; at: string }[];
 };
 
+export type Limits = { diet: string | null; allergens: string[]; max_total: number | null };
+
+/** One piece of an answer from Genie. */
+export type Part =
+  | { type: "text"; text: string }
+  | { type: "tool"; id: string; name: string; label: string; status: "running" | "done" | "refused"; input: unknown; output?: unknown }
+  | { type: "preview"; preview: Omit<Preview, "confirmation_id">; confirmation_id: string; second: boolean }
+  | { type: "order"; order: Order }
+  | { type: "error"; code: string; message: string };
+
+export type ChatMessage = { id: string; role: "user" | "assistant"; parts: Part[] };
+
+export type GenieEvent =
+  | { type: "text"; delta: string }
+  | { type: "part"; part: Part }
+  | { type: "limits"; limits: Limits }
+  | { type: "cart" }
+  | { type: "done" };
+
+export type GenieHome = {
+  ready: boolean;
+  conversation: { id: string; limits: Limits; busy: boolean; preview_id: string | null; messages: ChatMessage[] } | null;
+  usual: { restaurant_name: string; open_now: boolean; orders: number; dishes: { name: string }[] } | null;
+};
+
 export type PlaceResult =
   | { status: "placed"; order: Order }
   | { status: "needs_second_confirmation"; message: string; preview: Preview };

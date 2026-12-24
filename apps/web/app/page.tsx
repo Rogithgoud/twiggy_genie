@@ -10,7 +10,7 @@ export default function HomePage() {
         and nothing is really delivered.
       </p>
       <p>
-        <Link href="/restaurants">Find food</Link>
+        <Link href="/genie">Ask Genie</Link> or <Link href="/restaurants">look around yourself</Link>
       </p>
       <ServerStatus />
     </>

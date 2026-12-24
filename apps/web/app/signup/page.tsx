@@ -16,7 +16,7 @@ export default function SignUpPage() {
         password: form.get("password"),
         profile: readProfileFields(form),
       });
-      router.push("/restaurants");
+      router.push("/genie");
     });
 
   return (

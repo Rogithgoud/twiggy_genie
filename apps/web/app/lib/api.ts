@@ -26,10 +26,13 @@ export async function api<T>(path: string, method = "GET", body?: unknown): Prom
   } catch {
     throw new ApiError(0, "OFFLINE", "The server cannot be reached.");
   }
-  const data = await response.json().catch(() => null);
-  if (response.ok) return data as T;
-  const error = data?.error;
-  throw new ApiError(
+  if (!response.ok) throw await readError(response);
+  return (await response.json().catch(() => null)) as T;
+}
+
+export async function readError(response: Response): Promise<ApiError> {
+  const error = (await response.json().catch(() => null))?.error;
+  return new ApiError(
     response.status,
     error?.code ?? "UNKNOWN",
     [error?.message ?? "The server cannot be reached.",

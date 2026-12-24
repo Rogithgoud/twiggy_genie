@@ -12,7 +12,7 @@ export default function LoginPage() {
   const submit = (form: FormData) =>
     run(async () => {
       await api("/auth/login", "POST", { email: form.get("email"), password: form.get("password") });
-      router.push("/restaurants");
+      router.push("/genie");
     });
 
   return (
