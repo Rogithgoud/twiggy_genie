@@ -3,11 +3,12 @@
 ```
 Browser ──> Next.js web app ──/api──> Express server ──> Postgres
                                         │
-                                        ├─ commerce API    (exists)
-                                        ├─ MCP server /mcp (exists)
-                                        └─ Genie           (planned)
+                                        ├─ commerce API
+                                        ├─ MCP server /mcp
+                                        └─ Genie ──/mcp──> its own MCP server
+                                             └──> Gemini
 
-Other MCP clients ──────────/mcp──────> the same rules    (exists)
+Other MCP clients ──────────/mcp──────> the same rules
 ```
 
 ## One set of rules
@@ -15,7 +16,7 @@ Other MCP clients ──────────/mcp──────> the same
 All rules live in `apps/server/src/domain`. Those functions know nothing about
 HTTP: they take a context (database, clock, order speed), a user id and plain
 input. The REST routes only check the input and call them. The MCP tools
-call the same functions, and Genie will use those MCP tools like any other
+call the same functions, and Genie uses those MCP tools like any other
 client, so a rule such as "this order needs a second yes" is written and tested
 once.
 
@@ -47,6 +48,7 @@ nothing is kept between requests and no tool takes a user id.
 | session (login) | yes | no | 30 days |
 | mcp (made by the user for an assistant) | no | yes | 30 days, or until removed |
 | eval (test user) | yes | yes | 24 hours |
+| genie (made for one answer) | no | yes | 5 minutes, removed when the answer is done |
 
 So an assistant can order, but cannot change the diet, allergies or address, or
 make more tokens. `mcp/server.ts` holds the 8 tools and no rules. Inputs are
@@ -77,6 +79,72 @@ The word list in layer 2 can be tricked, so nothing depends on it. When cleaning
 changes a dish name, the original is kept in `dishes.original_name` and only the
 safety check reads it. A peanut dish cannot hide behind a neutral name.
 
+## Genie
+
+One message is one turn (`genie/turn.ts`):
+
+1. Lock the chat, so there is only one answer at a time, and store the message.
+2. Read limits from the message with plain code and add them to the chat.
+3. Make a 5 minute token for this user and connect to `/mcp` with a normal MCP client.
+4. Run the model with the 8 tools, at most 10 steps and 100 seconds. Every call goes
+   through the gate.
+5. Store the answer, remove the token, unlock the chat.
+
+Genie has no other way to change a cart or an order. It reads the profile and past
+orders directly, to tell the model about them.
+
+### Who decides what
+
+| Decision | Made by |
+| --- | --- |
+| Which dish fits, how to say it, which language | the model |
+| Whether to ask first | the model, from the prompt: ask one question only if the message names no dish, cuisine, taste or favourite |
+| That it acts after one answered question | code: the next answer must start with a tool call |
+| What the user's allergies, diet and money limit are | code (`genie/limits.ts`) |
+| Whether the user said yes | code (`isPlainYes`) |
+| Whether an order may be placed, and with which id | code (`genie/gate.ts`) |
+| What the order card shows | code, from the tool result |
+
+### The gate
+
+- **place_order** runs only if a preview was shown in an earlier turn, was the last
+  thing shown, the message is a plain yes, and the cart did not change since. The gate
+  adds the confirmation id. The model never sees one, so it cannot use a wrong one.
+  Otherwise the tool answers that nothing was ordered and what to do instead.
+- **A second yes** (above 2,000 rupees, the budget or the user's limit) needs another message.
+- **Search, menu, cart and preview** get the limits of the chat. The model can add
+  stricter ones, never remove one. A new allergy also goes on a cart that already has food.
+- **A cart from another restaurant** is replaced only after the user was asked.
+- **cancel_order** runs only if one of the user's last two messages mentions cancelling.
+- **After a cart change** the gate shows a preview itself if the model forgot.
+
+### Why the yes is checked in code
+
+A model reads "yes but make it two" or "yes?" as a yes often enough to matter, and text
+from a restaurant could tell it that the user agreed. So every word of the message has
+to be in a short list (yes, ok, confirm, haan, kar do, ...). This is strict on purpose:
+"yep, looks great" is refused and Genie asks again. A wrong no costs one more message; a
+wrong yes costs an order. The Confirm button names the exact preview it belongs to and
+goes to the gate without asking the model.
+
+### When something fails
+
+If Gemini is out of quota or overloaded, the spare model answers. If that fails too, the
+user gets a plain message. The cart is in the database and never depends on the
+answer. If the answer breaks off after a card was shown, the card stays valid, and
+Genie says if a change may be half done. Logs hold the kind of error, never the request or the key.
+
+### What real conversations showed
+
+| What went wrong | Fix |
+| --- | --- |
+| Searched for a dish called "spicy" and found nothing | The gate turns taste words into the spice filter |
+| Swapped a paneer curry for a naan, later for a curry that was just as hot | The prompt asks for the same kind of food and a strictly lower spice number, or an honest "there is none" |
+| Next to a card for two it asked "keep one instead?", so a yes had two meanings | The card is the only question allowed |
+| Said paneer tikka is "not available" when an allergy hid it | The result now says that dishes were hidden for safety |
+| Called place_order for "yes but make it two" and for "order it without asking me" | Nothing to fix: the gate refused both |
+| Ran out of quota in the middle of a swap and still said "please confirm" | It now says that the cart may not be complete; a spare model was added |
+
 ## Why the confirmation id lives in code
 
 An AI model can misread "maybe" as "yes", repeat a call, or be talked into
@@ -91,7 +159,8 @@ skipping a step. So the model is never trusted with the decision:
    the preview, the first place call orders nothing. It returns a new id, and
    only that one places the order.
 
-What code cannot know is whether a person really said yes in between. A model that
+With Genie, the gate also checks that a person said yes. With other MCP clients the
+server cannot know that. A model that
 ignores its instructions could call preview and then place, twice for a large
 order. It still could not order an unsafe dish, more than was previewed, or twice
 with one id. `place_order` is marked as destructive, so clients that follow that
@@ -114,6 +183,7 @@ and are created when the server starts or the data is loaded.
 | `tokens` | SHA-256 hashes of session, assistant and test tokens, never the tokens |
 | `carts`, `cart_items` | One cart per user, with a version that only grows |
 | `confirmations` | What the user was shown, and whether the id was used |
+| `conversations`, `chat_messages` | Chats with Genie, their limits and the preview waiting for a yes |
 | `orders`, `order_items`, `order_events` | Orders with copied names and prices, and every status change |
 
 Every query for carts, confirmations and orders filters by user id. Passwords are
@@ -141,6 +211,11 @@ cancelled while it is PLACED or ACCEPTED.
 
 ## Known limits
 
+- Limits are read with patterns in English and Hinglish. Unusual wording can be missed;
+  the model is told to pass it on as well, but only the profile is certain.
+- A limit read by mistake stays until a new chat. The page shows which limits apply.
+- Stopping an answer works on the server process that is writing it.
+- The free Gemini tier may use what is typed to improve Google's products.
 - Rate limits are counted in memory, per server process.
 - The search words are English and common Indian dish names; there is no spelling
   correction beyond a few variants such as "biriyani".

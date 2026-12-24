@@ -1,24 +1,22 @@
 # Twiggy Genie
 
-A food ordering project with an AI assistant called Genie. The plan is that a
-user can browse restaurants, build a cart and place an order, either on the web
-page or by asking Genie.
+A food ordering project with an AI assistant called Genie. You can sign
+up, find food that fits your diet and allergies, fill a cart, confirm an order and
+follow it: by chatting with Genie, on the web pages, through the API, or from
+another AI assistant that speaks MCP.
 
-**Status: the shop and the MCP server work, Genie does not exist yet.** You can
-sign up, search for food that fits your diet and allergies, fill a cart, confirm
-an order and follow it, on the web pages, through the API, or from an AI
-assistant that speaks MCP. Everything marked "planned" below does
-not exist yet.
+**Status: the shop, the MCP server and Genie work.** Restaurants, orders and
+deliveries are made up, and nothing is really sold.
 
 ## Stack
 
 | Part | Technology | Status |
 | --- | --- | --- |
-| Web | Next.js (App Router), React, TypeScript | shop pages |
+| Web | Next.js (App Router), React, TypeScript | Genie chat and shop pages |
 | Server | Express, TypeScript | commerce API |
-| Database | PostgreSQL with the `pg` driver and plain SQL | all shop tables |
+| Database | PostgreSQL with the `pg` driver and plain SQL | shop and chat tables |
 | MCP server | Official MCP TypeScript SDK v2 | 8 tools at `/mcp` |
-| Genie | Vercel AI SDK with Gemini | planned |
+| Genie | Vercel AI SDK 7 with Gemini | chat with tools, using `/mcp` |
 
 ## Folders
 
@@ -27,6 +25,7 @@ apps/
   server/          Express server (port 4000)
     src/domain/      all the rules: safety, search, cart, checkout, orders
     src/mcp/         the MCP server: endpoint, 8 tools, error answers
+    src/genie/       Genie: message rules, order gate, prompt, chat
     src/http/        routes, sessions, rate limits and error answers
     src/dataset/     reads, checks and loads the restaurant data
     src/testing/     test shop and the live checks
@@ -73,7 +72,9 @@ Then open <http://localhost:3000>. The health check is at
 | `EVAL_TOKENS` | `off` switches the test tokens off. On by default. |
 | `ALLOWED_HOSTS` | Public host names of the server, separated by commas, for example `twiggy.example.com`. `/mcp` refuses all others except localhost. |
 | `NODE_ENV` | `production` marks the session cookie as Secure, so the site must use HTTPS. |
-| `GEMINI_API_KEY` | For Genie (planned). Not used yet. |
+| `GEMINI_API_KEY` | For Genie, from [Google AI Studio](https://aistudio.google.com/apikey). It stays on the server. Without it the chat says that it is switched off and the rest works. |
+| `GEMINI_MODEL` | The model Genie uses, `gemini-3.5-flash-lite` if empty. It must support tool calling. |
+| `GEMINI_SPARE_MODEL` | Used when the first model is out of its free limit or overloaded, `gemini-3.1-flash-lite` if empty. |
 | `PORT` | Server port, 4000 if empty. If you change it, also set `API_URL` for the web app in `apps/web/.env.local`, for example `API_URL=http://localhost:5000`. |
 
 `npm run check:live` runs whole orders with parallel requests against the
@@ -86,6 +87,28 @@ to be running. For another address: `npm run smoke:mcp -- http://localhost:3000`
 
 Other commands: `npm run build`, `npm run typecheck`, `npm test`, and
 `npm run data:build` to make the sample data again.
+
+## Genie
+
+Log in and open **Genie**. Things to try:
+
+- "order something spicy under 300 that arrives in 30 minutes, no peanuts, I'm vegetarian"
+- "make it two", then "yes": it is over your 300, so Genie asks once more
+- "swap it for something less spicy"
+- "I'm hungry": Genie asks one question, then acts on the answer
+- "bhai kuch teekha veg khana chahiye, 250 se kam"
+- "where is my order?" and "cancel it"
+
+Genie shows every order as a card and places it only after your yes in a later
+message, typed or with the Confirm button. "What Genie did" lists its steps, with
+the raw data one click away. The order card updates itself.
+
+Limits such as "no peanuts" or "under 300" hold for the whole chat and only get
+stricter; start a new chat to lift them. Your profile always applies.
+
+The free Gemini tier allowed 15 requests a minute per model when this was written, and
+one answer takes two to four. When both models are used up, Genie says so. The Confirm
+button does not need the model, so it still works.
 
 ## API
 
@@ -110,6 +133,11 @@ work at `/mcp` only.
 | `POST /orders/preview` | `{max_total?}` returns a `confirmation_id` |
 | `POST /orders` | `{confirmation_id}` places the order or asks for a second yes |
 | `GET /orders`, `GET /orders/:id` | List and follow orders |
+| `GET /orders/:id/events` | The order now and after every change, as server-sent events |
+| `GET /genie` | The newest chat, and what the user usually orders |
+| `POST /genie/conversations` | Starts a new chat |
+| `POST /genie/conversations/:id/messages` | `{text, confirmation_id?}`; the answer arrives as server-sent events |
+| `POST /genie/conversations/:id/stop` | Stops the answer |
 | `POST /orders/:id/cancel` | Works until the kitchen starts |
 
 Diets are `jain`, `veg`, `eggetarian` and `nonveg`. The total is the sum of the
@@ -225,9 +253,10 @@ what is real, what is generated and how to swap in the real files.
 2. Database tables and sample data: done
 3. Accounts, search, cart, orders and web pages: done
 4. MCP server: done
-5. Planned: Genie
+5. Genie: done
+6. Planned: tests with many conversations, putting it online
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for how the pieces will fit together.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for how the pieces fit together.
 
 ## AI use
 
