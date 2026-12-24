@@ -4,18 +4,18 @@
 Browser ──> Next.js web app ──/api──> Express server ──> Postgres
                                         │
                                         ├─ commerce API    (exists)
-                                        ├─ MCP server /mcp (planned)
+                                        ├─ MCP server /mcp (exists)
                                         └─ Genie           (planned)
 
-Other MCP clients ──────────/mcp──────> the same rules    (planned)
+Other MCP clients ──────────/mcp──────> the same rules    (exists)
 ```
 
 ## One set of rules
 
 All rules live in `apps/server/src/domain`. Those functions know nothing about
 HTTP: they take a context (database, clock, order speed), a user id and plain
-input. The REST routes only check the input and call them. The planned MCP tools
-will call the same functions, and Genie will use those MCP tools like any other
+input. The REST routes only check the input and call them. The MCP tools
+call the same functions, and Genie will use those MCP tools like any other
 client, so a rule such as "this order needs a second yes" is written and tested
 once.
 
@@ -36,6 +36,47 @@ menu, adding to the cart, preview and placing all call it.
 - Restaurant descriptions are untrusted text. They are stored, but search, menus
   and decisions never read them, so instructions hidden in one have no effect.
 
+## MCP server
+
+`mcp/endpoint.ts` handles a request in this order: host name, `Origin`, token,
+tools. Each request gets a fresh server for the user the token belongs to, so
+nothing is kept between requests and no tool takes a user id.
+
+| Token | Website and `/api` | `/mcp` | Lifetime |
+| --- | --- | --- | --- |
+| session (login) | yes | no | 30 days |
+| mcp (made by the user for an assistant) | no | yes | 30 days, or until removed |
+| eval (test user) | yes | yes | 24 hours |
+
+So an assistant can order, but cannot change the diet, allergies or address, or
+make more tokens. `mcp/server.ts` holds the 8 tools and no rules. Inputs are
+strict: a misspelled `exclude_allergens` is refused instead of ignored. Outputs
+have strict schemas too, so a new database field cannot slip out. Unexpected
+errors are logged and shown as `INTERNAL`.
+
+If `add_to_cart` brings an extra rule and its dish is refused, the rule stays on
+the cart, so it also protects the next dish.
+
+Search ranks dishes by how many words match instead of requiring all of them.
+Words such as "something" or "for two" are ignored, and "spicy", "mild", "veg" and
+"jain" look at the dish, not its name. `unmatched_words` says what was not found.
+
+## Untrusted text
+
+Restaurants write the text that a model later reads, so it could contain orders
+for the model. There are four layers:
+
+1. Descriptions are never read by any query that feeds a tool or a page.
+2. Names, areas and cuisines are cleaned once, when the data is loaded
+   (`dataset/clean.ts`): one line, no markup or invisible characters, at most 80
+   characters. A name that reads like an instruction becomes "Restaurant r012".
+3. The server tells clients that tool results are data, not instructions.
+4. If a model is fooled anyway, the rules in code still hold.
+
+The word list in layer 2 can be tricked, so nothing depends on it. When cleaning
+changes a dish name, the original is kept in `dishes.original_name` and only the
+safety check reads it. A peanut dish cannot hide behind a neutral name.
+
 ## Why the confirmation id lives in code
 
 An AI model can misread "maybe" as "yes", repeat a call, or be talked into
@@ -50,8 +91,11 @@ skipping a step. So the model is never trusted with the decision:
    the preview, the first place call orders nothing. It returns a new id, and
    only that one places the order.
 
-What code cannot know is whether a person really said yes in between. It can only
-guarantee that nothing is ordered without the right id for exactly this cart.
+What code cannot know is whether a person really said yes in between. A model that
+ignores its instructions could call preview and then place, twice for a large
+order. It still could not order an unsafe dish, more than was previewed, or twice
+with one id. `place_order` is marked as destructive, so clients that follow that
+hint ask the person themselves.
 
 Everything happens in one transaction that first locks the user's cart row. Cart
 and profile changes take the same lock, so for one user these steps run one after
@@ -67,7 +111,7 @@ and are created when the server starts or the data is loaded.
 | --- | --- |
 | `restaurants`, `dishes` | The catalogue. `allergens` is NULL when not declared, which is never treated as safe. |
 | `users`, `profiles` | Accounts, diet, allergies, city, address and budget |
-| `tokens` | SHA-256 hashes of session and test tokens, never the tokens |
+| `tokens` | SHA-256 hashes of session, assistant and test tokens, never the tokens |
 | `carts`, `cart_items` | One cart per user, with a version that only grows |
 | `confirmations` | What the user was shown, and whether the id was used |
 | `orders`, `order_items`, `order_events` | Orders with copied names and prices, and every status change |
@@ -98,4 +142,7 @@ cancelled while it is PLACED or ACCEPTED.
 ## Known limits
 
 - Rate limits are counted in memory, per server process.
+- The search words are English and common Indian dish names; there is no spelling
+  correction beyond a few variants such as "biriyani".
+- An extra rule on a cart can only be removed by placing the order.
 - `min_rating` and distances use the restaurant's data, which is made up.
