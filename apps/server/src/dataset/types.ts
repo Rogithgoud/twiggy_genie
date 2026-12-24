@@ -7,10 +7,12 @@ export const ALLERGENS = [
 export type Allergen = (typeof ALLERGENS)[number];
 
 const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+// Ids are shown to AI assistants too, so they cannot hold a sentence.
+const id = z.string().regex(/^[\w.:-]{1,64}$/);
 const rating = z.number().min(0).max(5);
 
 export const restaurantSchema = z.object({
-  id: z.string().min(1),
+  id,
   name: z.string().min(1),
   cuisines: z.array(z.string().min(1)).min(1),
   city: z.string().min(1),
@@ -25,8 +27,8 @@ export const restaurantSchema = z.object({
 });
 
 export const dishSchema = z.object({
-  id: z.string().min(1),
-  restaurant_id: z.string().min(1),
+  id,
+  restaurant_id: id,
   name: z.string().min(1),
   cuisine: z.string().min(1),
   // Safety fields. None has a default, so a file without them is rejected.

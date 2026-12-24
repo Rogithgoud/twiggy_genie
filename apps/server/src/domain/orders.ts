@@ -63,6 +63,14 @@ export async function getOrderWith(db: Queryable, userId: string, orderId: strin
 
 export const getOrder = ({ db }: Context, userId: string, orderId: string) => getOrderWith(db, userId, orderId);
 
+/** For "where is my order?", when nobody knows the id. */
+export async function latestOrderId({ db }: Context, userId: string): Promise<string> {
+  const { rows } = await db.query<{ id: string }>(
+    "SELECT id FROM orders WHERE user_id = $1 ORDER BY placed_at DESC LIMIT 1", [userId]);
+  if (!rows[0]) throw new AppError(404, "NO_ORDERS", "There are no orders yet.");
+  return rows[0].id;
+}
+
 export async function listOrders({ db }: Context, userId: string): Promise<OrderView[]> {
   const { rows } = await db.query<OrderRow>(
     `${ORDER_QUERY} WHERE user_id = $1 ORDER BY placed_at DESC LIMIT 50`, [userId]);

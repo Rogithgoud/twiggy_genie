@@ -13,6 +13,8 @@ export type Rules = { diet: Diet; allergens: string[] };
 
 export type SafetyFields = {
   name: string;
+  /** What the restaurant wrote, when cleaning changed the name. Never show it. */
+  original_name?: string | null;
   kind: "veg" | "egg" | "nonveg";
   jain: boolean;
   allergens: string[] | null;
@@ -162,11 +164,15 @@ const MOCK_MEAT = new RegExp(
 const NOT_JAIN_IN_NAME =
   /onion|\bpyaa?z|garlic|lehsun|ginger|adrak|potato|\baloo\b|batata|carrot|gajar|radish|\bmooli\b|beetroot|\byam\b|mushroom|honey/i;
 
+/** Both names count, so nothing can be hidden by the way a name is written. */
+const namesOf = (dish: Pick<SafetyFields, "name" | "original_name">) =>
+  dish.original_name ? `${dish.original_name} | ${dish.name}` : dish.name;
+
 const KINDS = ["veg", "egg", "nonveg"] as const;
 
 /** When label and name disagree, the stricter reading wins. */
-export function effectiveKind(dish: Pick<SafetyFields, "name" | "kind">): SafetyFields["kind"] {
-  const name = dish.name.replace(MOCK_MEAT, "");
+export function effectiveKind(dish: Pick<SafetyFields, "name" | "original_name" | "kind">): SafetyFields["kind"] {
+  const name = namesOf(dish).replace(MOCK_MEAT, "");
   const fromName = MEAT_IN_NAME.test(name) || /\bnon[- ]?veg/i.test(name)
     ? "nonveg"
     : ALLERGEN_IN_NAME.egg!.test(name) ? "egg" : "veg";
@@ -174,7 +180,7 @@ export function effectiveKind(dish: Pick<SafetyFields, "name" | "kind">): Safety
 }
 
 export function isJain(dish: SafetyFields): boolean {
-  const name = dish.name.replace(/\b(no|without)\s+(onion|garlic)\b/gi, "");
+  const name = namesOf(dish).replace(/\b(no|without)\s+(onion|garlic)\b/gi, "");
   return dish.jain && effectiveKind(dish) === "veg" && !NOT_JAIN_IN_NAME.test(name);
 }
 
@@ -194,7 +200,7 @@ export function checkDish(dish: SafetyFields, rules: Rules): Problem | null {
   if (rules.allergens.length === 0) return null;
 
   const declared = normalizeAllergens(dish.allergens ?? []);
-  const name = dish.name.toLowerCase();
+  const name = namesOf(dish).toLowerCase();
   const found = rules.allergens.filter(
     (allergen) =>
       declared.includes(allergen) ||

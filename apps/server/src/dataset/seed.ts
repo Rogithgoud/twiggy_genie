@@ -1,3 +1,4 @@
+import { cleanCatalogue } from "./clean.js";
 import type { Catalogue } from "./types.js";
 
 /** The part of a database client the seed needs; pg and PGlite both fit. */
@@ -11,7 +12,7 @@ export type SeedClient = {
 const RESTAURANT_COLUMNS =
   "id, name, cuisines, city, area, lat, lng, rating, is_open, opens_at, closes_at, description";
 const DISH_COLUMNS =
-  "id, restaurant_id, name, cuisine, kind, jain, spice, allergens, price, prep_minutes, rating, available";
+  "id, restaurant_id, name, original_name, cuisine, kind, jain, spice, allergens, price, prep_minutes, rating, available";
 
 const upsert = (table: string, columns: string) => `
   INSERT INTO ${table} (${columns})
@@ -26,8 +27,9 @@ const upsert = (table: string, columns: string) => `
 export async function seed(
   client: SeedClient,
   schemaSql: string,
-  { restaurants, dishes }: Catalogue,
+  catalogue: Catalogue,
 ): Promise<{ restaurants: number; dishes: number }> {
+  const { restaurants, dishes } = cleanCatalogue(catalogue);
   await client.exec("BEGIN");
   try {
     await client.exec(schemaSql);

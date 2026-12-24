@@ -39,6 +39,10 @@ CREATE TABLE IF NOT EXISTS dishes (
   CONSTRAINT jain_dishes_are_veg CHECK (NOT jain OR kind = 'veg')
 );
 
+-- The name as the restaurant wrote it, kept only when cleaning changed it.
+-- Safety checks read it; it is never shown.
+ALTER TABLE dishes ADD COLUMN IF NOT EXISTS original_name text;
+
 CREATE INDEX IF NOT EXISTS restaurants_city_idx ON restaurants (city);
 CREATE INDEX IF NOT EXISTS dishes_restaurant_id_idx ON dishes (restaurant_id);
 
@@ -71,6 +75,11 @@ CREATE TABLE IF NOT EXISTS tokens (
   kind       text NOT NULL CHECK (kind IN ('session', 'mcp', 'eval')),
   expires_at timestamptz NOT NULL
 );
+
+-- Lets the owner see and revoke a token without knowing its hash.
+ALTER TABLE tokens ADD COLUMN IF NOT EXISTS id uuid NOT NULL DEFAULT gen_random_uuid();
+ALTER TABLE tokens ADD COLUMN IF NOT EXISTS created_at timestamptz NOT NULL DEFAULT now();
+CREATE INDEX IF NOT EXISTS tokens_user_id_idx ON tokens (user_id);
 
 -- One row per user, never deleted while the user exists. Locking this row
 -- puts everything that touches a user's cart or order in a queue.

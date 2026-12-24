@@ -36,8 +36,11 @@ export type Restaurant = {
 export type SearchResult = {
   city: string;
   hidden_by_safety: number;
+  unmatched_words: string[];
   restaurants: (Restaurant & { matching_dishes: number; dishes: Dish[] })[];
 };
+
+export type AssistantToken = { id: string; created_at: string; expires_at: string };
 
 export type Menu = { restaurant: Restaurant; hidden_by_safety: number; dishes: Dish[] };
 

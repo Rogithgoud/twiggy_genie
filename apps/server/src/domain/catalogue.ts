@@ -4,6 +4,7 @@ import type { CartRow } from "./cart-lock.js";
 import type { Context } from "./context.js";
 import { distanceKm, etaMinutes, isOpenAt, travelMinutes, userLocation } from "./delivery.js";
 import { getProfile, type Profile } from "./profile.js";
+import { matchedWords, scoreMatch, searchWords } from "./search-words.js";
 import {
   checkDish, effectiveKind, isJain, normalizeAllergens, normalizeDiet, tighten,
   type Rules, type SafetyFields,
@@ -39,7 +40,7 @@ export type DishRow = SafetyFields & {
 export const RESTAURANT_COLUMNS =
   "id, name, cuisines, city, area, lat, lng, rating::float8 AS rating, is_open, opens_at::text, closes_at::text";
 export const DISH_COLUMNS =
-  "id, restaurant_id, name, cuisine, kind, jain, spice, allergens, price, prep_minutes, rating::float8 AS rating, available";
+  "id, restaurant_id, name, original_name, cuisine, kind, jain, spice, allergens, price, prep_minutes, rating::float8 AS rating, available";
 
 export type ExtraRules = { extra_diet?: string; extra_allergens?: string[] };
 
@@ -77,6 +78,8 @@ export type SearchInput = ExtraRules & {
   max_eta?: number;
   include_closed?: boolean;
   sort?: "rating" | "price" | "eta";
+  /** The most restaurants to return. The totals still count all of them. */
+  limit?: number;
 };
 
 const DISHES_SHOWN = 5;
@@ -109,7 +112,11 @@ function describeRestaurant(restaurant: RestaurantRow, profile: Profile, now: Da
   };
 }
 
-/** Dishes in the user's city that match and are safe, grouped by restaurant. */
+/**
+ * Dishes in the user's city that match and are safe, grouped by restaurant.
+ * Every filter must fit. For the text, one word is enough, and dishes that
+ * match more words come first.
+ */
 export async function searchDishes({ db, now }: Context, userId: string, input: SearchInput) {
   const { profile, rules } = await loadRules(db, userId, input);
   const [restaurants, dishes] = await Promise.all([
@@ -121,10 +128,16 @@ export async function searchDishes({ db, now }: Context, userId: string, input: 
     ),
   ]);
 
-  const words = (input.text ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+  const words = searchWords(input.text ?? "");
+  const unmatched = new Set(words);
   const cuisine = input.cuisine?.trim().toLowerCase();
   const at = now();
   let hidden = 0;
+  type Shown = ReturnType<typeof describeDish>;
+  const bySort = (a: Shown, b: Shown) =>
+    input.sort === "price" ? a.price - b.price
+    : input.sort === "eta" ? a.eta_minutes - b.eta_minutes
+    : b.rating - a.rating;
 
   const results = restaurants.rows.flatMap((row) => {
     const restaurant = describeRestaurant(row, profile, at);
@@ -135,10 +148,12 @@ export async function searchDishes({ db, now }: Context, userId: string, input: 
 
     const matching = dishes.rows.flatMap((dish) => {
       if (dish.restaurant_id !== row.id) return [];
-      const searchable = `${dish.name} ${dish.cuisine} ${row.name}`.toLowerCase();
+      const target = { ...dish, food_type: effectiveKind(dish), jain: isJain(dish), restaurant_name: row.name };
+      const found = matchedWords(words, target);
+      for (const word of found) unmatched.delete(word);
       const eta = etaMinutes([dish.prep_minutes], travel);
       const matches =
-        words.every((word) => searchable.includes(word)) &&
+        (words.length === 0 || found.length > 0) &&
         (!cuisine || dish.cuisine.toLowerCase() === cuisine) &&
         (!input.food_type ||
           (input.food_type === "jain" ? isJain(dish) : effectiveKind(dish) === input.food_type)) &&
@@ -151,28 +166,39 @@ export async function searchDishes({ db, now }: Context, userId: string, input: 
         hiddenHere++;
         return [];
       }
-      return [describeDish(dish, eta)];
+      return [{ words: found.length, score: scoreMatch(words, target), dish: describeDish(dish, eta) }];
     });
     hidden += hiddenHere;
     if (matching.length === 0) return [];
 
-    if (input.sort === "price") matching.sort((a, b) => a.price - b.price);
-    else if (input.sort === "eta") matching.sort((a, b) => a.eta_minutes - b.eta_minutes);
-    else matching.sort((a, b) => b.rating - a.rating);
+    // The best text match first; the chosen order decides between equals.
+    matching.sort((a, b) => b.words - a.words || bySort(a.dish, b.dish) || b.score - a.score);
+    const best = matching[0]!;
     return [{
-      ...restaurant,
-      matching_dishes: matching.length,
-      hidden_by_safety: hiddenHere,
-      dishes: matching.slice(0, DISHES_SHOWN),
+      best,
+      restaurant: {
+        ...restaurant,
+        matching_dishes: matching.length,
+        hidden_by_safety: hiddenHere,
+        dishes: matching.slice(0, DISHES_SHOWN).map((match) => match.dish),
+      },
     }];
   });
 
-  results.sort((a, b) => {
-    if (input.sort === "price") return a.dishes[0]!.price - b.dishes[0]!.price;
-    if (input.sort === "eta") return a.dishes[0]!.eta_minutes - b.dishes[0]!.eta_minutes;
-    return b.rating - a.rating;
-  });
-  return { city: profile.city, rules, hidden_by_safety: hidden, restaurants: results };
+  results.sort((a, b) =>
+    b.best.words - a.best.words ||
+    (input.sort === "price" || input.sort === "eta"
+      ? bySort(a.best.dish, b.best.dish)
+      : b.restaurant.rating - a.restaurant.rating));
+  return {
+    city: profile.city,
+    rules,
+    total_restaurants: results.length,
+    hidden_by_safety: hidden,
+    /** Words from the text that none of the dishes looked at match. */
+    unmatched_words: [...unmatched],
+    restaurants: results.slice(0, input.limit).map((result) => result.restaurant),
+  };
 }
 
 export async function getMenu({ db, now }: Context, userId: string, restaurantId: string, extra: ExtraRules = {}) {

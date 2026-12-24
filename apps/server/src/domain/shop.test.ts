@@ -62,8 +62,13 @@ describe("search", () => {
 
     const allergic = await shop.newUser({ allergens: ["groundnut"] });
     expect(await found(allergic, { text: "chaat" })).toEqual([]);
-    expect(await found(allergic, { text: "house rice" })).toEqual([]); // not declared
-    expect(await found(await shop.newUser(), { text: "house rice" })).toEqual(["mystery"]);
+    expect(await found(allergic, { text: "house" })).toEqual([]); // not declared
+    expect(await found(await shop.newUser(), { text: "house" })).toEqual(["mystery"]);
+  });
+
+  test("dishes that match more words come first", async () => {
+    const { restaurants } = await searchDishes(shop.context, await shop.newUser(), { text: "house rice", sort: "price" });
+    expect(restaurants[0]!.dishes.map((d) => d.id)).toEqual(["mystery", "eggrice"]);
   });
 
   test("the restaurant description is never used or returned", async () => {

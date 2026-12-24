@@ -121,6 +121,9 @@ export type ItemInput = {
 };
 
 export function changeItem(context: Context, userId: string, input: ItemInput): Promise<CartView> {
+  if (input.mode === "add" && input.quantity < 1) {
+    throw new AppError(422, "INVALID_QUANTITY", "Add at least 1. To remove a dish, set its quantity to 0.");
+  }
   return changeCart(context, userId, async (tx, cart, profile) => {
     if (input.mode === "set" && input.quantity === 0) {
       await tx.query("DELETE FROM cart_items WHERE user_id = $1 AND dish_id = $2", [userId, input.dish_id]);

@@ -65,6 +65,7 @@ export default function RestaurantsPage() {
           {data.hidden_by_safety} dishes are hidden because they do not fit your diet or allergies.
         </p>
       )}
+      {data && data.unmatched_words.length > 0 && <p>Nothing found for: {data.unmatched_words.join(", ")}.</p>}
       {data?.restaurants.length === 0 && <p>Nothing matches. Try fewer filters.</p>}
       {data?.restaurants.map((restaurant) => (
         <section key={restaurant.id}>
