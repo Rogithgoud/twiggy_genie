@@ -4,6 +4,7 @@ import type { CartRow } from "./cart-lock.js";
 import type { Clock, Context } from "./context.js";
 import { distanceKm, etaMinutes, isOpen, travelMinutes, userLocation } from "./delivery.js";
 import { getProfile, type Profile } from "./profile.js";
+import { explainNoMatch, type Candidate } from "./no-match.js";
 import { matchedWords, scoreMatch, searchWords } from "./search-words.js";
 import {
   checkDish, effectiveAllergens, effectiveKind, isJain, normalizeAllergens, normalizeDiet, tighten,
@@ -133,6 +134,11 @@ export async function searchDishes(context: Context, userId: string, input: Sear
   const unmatched = new Set(words);
   const cuisine = input.cuisine?.trim().toLowerCase();
   let hidden = 0;
+  const candidates: Candidate[] = restaurants.rows.flatMap((restaurant) => {
+    const travel = travelMinutes(restaurant, userLocation(profile));
+    return dishes.rows.filter((dish) => dish.restaurant_id === restaurant.id).map((dish) => (
+      { dish, restaurant, open: isOpen(context, restaurant), eta: etaMinutes([dish.prep_minutes], travel) }));
+  });
   type Shown = ReturnType<typeof describeDish>;
   const bySort = (a: Shown, b: Shown) =>
     input.sort === "price" ? a.price - b.price
@@ -197,6 +203,8 @@ export async function searchDishes(context: Context, userId: string, input: Sear
     hidden_by_safety: hidden,
     /** Words from the text that none of the dishes looked at match. */
     unmatched_words: [...unmatched],
+    /** Set when no dish fits the whole request. Then the restaurants only match a part of it, or are none. */
+    no_match: explainNoMatch(input, words, candidates, rules, profile.city),
     restaurants: results.slice(0, input.limit).map((result) => result.restaurant),
   };
 }

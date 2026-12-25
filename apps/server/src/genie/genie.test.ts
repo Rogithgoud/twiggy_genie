@@ -8,6 +8,7 @@ import { createEvalUser, findToken } from "../domain/auth.js";
 import { listOrders } from "../domain/orders.js";
 import type { ProfileInput } from "../domain/profile.js";
 import { createTestShop, type TestShop } from "../testing/shop.js";
+import { isVague } from "./limits.js";
 import { withSpare } from "./model.js";
 import type { GenieEvent, Part } from "./parts.js";
 
@@ -102,7 +103,7 @@ type Chat = Awaited<ReturnType<typeof newChat>>;
 
 /** Puts a dish in the cart and shows the preview. */
 const previewDish = (chat: Chat, dish_id = "paneer", quantity = 1) =>
-  chat.say("get me that", [call("add_to_cart", { dish_id, quantity }), call("preview_order"), "Shall I order it?"]);
+  chat.say("get me this for dinner", [call("add_to_cart", { dish_id, quantity }), call("preview_order"), "Shall I order it?"]);
 const codeOf = (turn: Turn, tool: string) => turn.tools.filter((part) => part.name === tool).at(-1)?.output.error?.code;
 
 describe("placing an order", () => {
@@ -262,7 +263,7 @@ describe("limits from messages", () => {
     [{ text: "dosa" }, { text: "dosa" }],
   ])("taste words become a filter: %j", async (asked, sent) => {
     const chat = await newChat();
-    const turn = await chat.say("food", [call("search_restaurants", asked), "Here."]);
+    const turn = await chat.say("dinner", [call("search_restaurants", asked), "Here."]);
     expect(turn.tools[0].input).toEqual(sent);
   });
 
@@ -270,7 +271,7 @@ describe("limits from messages", () => {
     const chat = await newChat({ allergens: ["dairy"] });
     const turn = await chat.say("paneer tikka", [call("search_restaurants", { text: "paneer tikka" }), "Not safe for you."]);
     expect(turn.tools[0].label).toContain("0 restaurants, 1 dish hidden by diet or allergies");
-    expect(turn.tools[0].output.note).toContain("allergies");
+    expect(turn.tools[0].output.note).toContain("ruled out by the allergy to dairy");
   });
 
   test("the profile cannot be loosened", async () => {
@@ -455,6 +456,48 @@ describe("the chat", () => {
     const statuses = (await stream).split("\n\n").filter(Boolean).map((line) => JSON.parse(line.slice(6)).status);
     expect(statuses).toEqual(["PLACED", "CANCELLED"]);
   });
+});
+
+describe("requests Genie cannot simply fill", () => {
+  test("a request that names no food gets a question and no tools", async () => {
+    const chat = await newChat();
+    await chat.say("get me something good", ["What are you in the mood for?"]);
+    expect(requests[0].toolChoice).toEqual({ type: "none" });
+    expect(JSON.stringify(requests[0].prompt)).toContain("does not say what food they want");
+    // The answer to the question is acted on, and later messages are normal.
+    await chat.say("curry", [call("search_restaurants", { text: "curry" }), "Chicken Curry for 300?"]);
+    expect(requests[1].toolChoice).toEqual({ type: "required" });
+    await chat.say("ok get me that one", ["Added."]);
+    expect(requests.at(-1).toolChoice).not.toEqual({ type: "none" });
+  });
+  test("a missing dish is not replaced before the user agrees", async () => {
+    const chat = await newChat();
+    const turn = await chat.say("order 2 paneer biryanis", [
+      call("search_restaurants", { text: "paneer biryani" }), call("search_restaurants", { text: "paneer" }),
+      call("add_to_cart", { dish_id: "paneer", quantity: 2 }), "There is no paneer biryani in Pune. Paneer Tikka for 250 instead?"]);
+    expect(turn.tools[0].output.no_match.code).toBe("NOT_SOLD_HERE");
+    expect(codeOf(turn, "add_to_cart")).toBe("ASK_FIRST");
+    expect(turn.preview).toBeUndefined();
+    const next = await chat.say("yes, the tikka", [call("add_to_cart", { dish_id: "paneer", quantity: 2 }), "Shall I order it?"]);
+    expect(next.preview.preview.cart.total).toBe(500);
+  });
+  test("several dishes in one message are not a missing dish", async () => {
+    const chat = await newChat();
+    const turn = await chat.say("paneer tikka and an idli", [
+      call("search_restaurants", { text: "paneer tikka idli" }), call("search_restaurants", { text: "paneer tikka" }),
+      call("add_to_cart", { dish_id: "paneer", quantity: 1 }), "Shall I order it?"]);
+    expect(turn.tools[0].output.note).toContain("search for each one separately");
+    expect(turn.preview).toBeDefined();
+  });
+  test("with only a diet or allergy the model is told to name dishes", async () => {
+    const turn = await (await newChat()).say("jain and gluten free", [call("search_restaurants"), "Jain Dal for 100."]);
+    expect(turn.tools[0].output.note).toContain("Name 2 or 3 of these dishes");
+  });
+  test.each([
+    ["something nice", true], ["I'm hungry", true], ["get me anything", true], ["make it two", true], ["surprise me", false],
+    ["a light dinner", false], ["show me restaurants", false], ["something under 200", false], ["something vegan", false],
+    ["something spicy", false], ["idli", false], ["the usual", false], ["yes", false], ["🍕", false],
+  ])("%s names no food: %s", (text, vague) => expect(isVague(text)).toBe(vague));
 });
 
 test("without a model the chat says it is switched off", async () => {

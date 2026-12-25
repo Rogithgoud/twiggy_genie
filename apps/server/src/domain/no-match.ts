@@ -1,0 +1,66 @@
+import type { DishRow, RestaurantRow, SearchInput } from "./catalogue.js";
+import { MEANING, startsWord } from "./search-words.js";
+import { checkDish, effectiveKind, isJain, type Rules } from "./safety.js";
+
+/**
+ * Why a search did not find what was asked for. Worked out from the data, so
+ * that nobody, and no AI model, has to guess a reason.
+ */
+export type NoMatch = {
+  code: "NOT_SOLD_HERE" | "CLOSED" | "DIET_OR_ALLERGY" | "TOO_EXPENSIVE" | "TOO_SLOW" | "OTHER_FILTERS";
+  message: string;
+};
+/** One available dish in the city, with everything the reasons need. */
+export type Candidate = { dish: DishRow; restaurant: RestaurantRow; open: boolean; eta: number };
+
+const list = (words: Iterable<string>) => [...words].join(" and ").replaceAll("_", " ");
+
+/**
+ * Null when a dish that fits the whole request can be ordered. Otherwise the
+ * first thing in its way, checked in a fixed order: is it sold, open, safe,
+ * cheap enough, fast enough.
+ */
+export function explainNoMatch(input: SearchInput, words: string[], all: Candidate[], rules: Rules, city: string): NoMatch | null {
+  // "Biryani Express" may not sell biryani. A word that names dishes has to be
+  // in the dish, unless the request is the name of a restaurant.
+  const namesDishes = new Set(words.filter((word) => all.some(({ dish }) => startsWord(dish.name, word)) || COMMON_DISHES.test(word)));
+  const cuisine = input.cuisine?.trim().toLowerCase();
+  const wanted = all.filter(({ dish, restaurant }) => {
+    const wholeRestaurant = words.length > 1 && words.every((word) => startsWord(restaurant.name, word));
+    return (wholeRestaurant || words.every((word) => MEANING[word]
+        ? MEANING[word]({ ...dish, food_type: effectiveKind(dish), jain: isJain(dish), restaurant_name: restaurant.name })
+        : startsWord(dish.name, word) || startsWord(dish.cuisine, word) || (!namesDishes.has(word) && startsWord(restaurant.name, word)))) &&
+      (!cuisine || dish.cuisine.toLowerCase() === cuisine) &&
+      (!input.food_type || (input.food_type === "jain" ? isJain(dish) : effectiveKind(dish) === input.food_type));
+  });
+  const what = input.text ? `"${input.text}"` : input.cuisine ? `${input.cuisine} food` : "this kind of food";
+  if (wanted.length === 0) {
+    return { code: "NOT_SOLD_HERE", message: `No restaurant in ${city} has ${what}, at any price. Dishes in the result match only a part of it.` };
+  }
+
+  const open = wanted.filter((one) => one.open || input.include_closed);
+  if (open.length === 0) return { code: "CLOSED", message: `Every restaurant in ${city} that has ${what} is closed.` };
+
+  const problems = new Set<string>();
+  const safe = open.filter(({ dish }) => {
+    const problem = checkDish(dish, rules);
+    if (problem) problems.add({ DIET: `the ${rules.diet} diet`, ALLERGEN: `the allergy to ${list(rules.allergens)}`, ALLERGENS_NOT_DECLARED: "undeclared allergens" }[problem.code]);
+    return !problem;
+  });
+  if (safe.length === 0) {
+    return { code: "DIET_OR_ALLERGY", message: `${city} has ${what}, but all of it is ruled out by ${list(problems)}.` };
+  }
+
+  const { max_price = Infinity, max_eta = Infinity, min_rating = 0, min_spice = 0, max_spice = Infinity } = input;
+  const fits = ({ dish, restaurant, eta }: Candidate) => dish.price <= max_price && eta <= max_eta &&
+    restaurant.rating >= min_rating && dish.spice >= min_spice && dish.spice <= max_spice;
+  if (safe.some(fits)) return null;
+  const cheapest = Math.min(...safe.map(({ dish }) => dish.price));
+  if (cheapest > max_price) return { code: "TOO_EXPENSIVE", message: `${city} has ${what}, but the cheapest that fits the diet and allergies costs ₹${cheapest}.` };
+  const fastest = Math.min(...safe.map(({ eta }) => eta));
+  if (fastest > max_eta) return { code: "TOO_SLOW", message: `${city} has ${what}, but the fastest delivery takes ${fastest} minutes.` };
+  return { code: "OTHER_FILTERS", message: `${city} has ${what}, but no dish fits price, time, spice and rating together.` };
+}
+
+/** Dishes everyone knows, also in a city where no restaurant sells one. */
+const COMMON_DISHES = /^(biryani|dosa|idli|noodle|pizza|burger|momo|roll|curry|thali|paratha|naan|roti|chaat|salad|soup|sandwich|pasta|rice)$/;

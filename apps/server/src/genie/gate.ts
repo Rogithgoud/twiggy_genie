@@ -2,6 +2,7 @@ import type { Client } from "@modelcontextprotocol/client";
 import type { CartView } from "../domain/cart.js";
 import type { OrderView } from "../domain/orders.js";
 import { DIETS, tighten, type Diet } from "../domain/safety.js";
+import { searchWords } from "../domain/search-words.js";
 import { SPICY } from "../domain/spice.js";
 import { isPlainYes } from "./limits.js";
 import { describeCall, type Emit, type Part } from "./parts.js";
@@ -32,6 +33,9 @@ export class Gate {
   closing: string | null = null;
   private readonly mayReplace: boolean;
   private hadItems = false;
+  private inCart = new Set<string>();
+  /** The named food that a search of this turn could not find, and why. */
+  private missing: string | null = null;
 
   constructor(
     private readonly mcp: Client,
@@ -77,6 +81,7 @@ export class Gate {
     const missing = wanted.diet !== cart.rules.diet || wanted.allergens.length > cart.rules.allergens.length;
     const first = cart.items[0];
     this.hadItems = first !== undefined;
+    this.inCart = new Set(cart.items.map((item) => item.dish_id));
     if (!missing || !first) return cart;
     // Dishes added before "no peanuts" was said must be checked again too. Even
     // when this dish is refused, the rules stay on the cart.
@@ -108,15 +113,32 @@ export class Gate {
     }
     const card = this.afterwards(name, output);
     const visible = hideConfirmation(output);
-    if (output.total_restaurants === 0 && (output.hidden_by_safety as number) > 0) {
-      visible.note = "Matching dishes exist, but all of them break the user's diet or allergies. Tell the user that this is the reason.";
-    }
+    if (name === "search_restaurants" && !output.error) this.learnFrom(shown, output, visible);
     const part: Part = {
       type: "tool", id, name, label: describeCall(name, shown, visible), status: output.error ? "refused" : "done", input: shown, output: visible,
     };
     this.emit({ type: "part", part });
     if (card) this.emit({ type: "part", part: card });
     return visible;
+  }
+
+  /** Notes for the model about a search, and what the user has to hear before anything else is added. */
+  private learnFrom(input: Input, output: Output, visible: Output): void {
+    const reason = output.no_match as { code: string; message: string } | null;
+    const text = typeof input.text === "string" ? input.text.toLowerCase() : "";
+    if (reason?.code === "NOT_SOLD_HERE" && /,|&|\+|\b(and|aur|with|plus)\b/i.test(this.message.text) &&
+        searchWords(text).length > 1 && !this.message.text.toLowerCase().includes(text)) {
+      visible.note = "No single dish matches all these words. If the user named several dishes, search for each one separately.";
+    } else if (reason) {
+      visible.note = `${reason.message} Tell the user exactly this reason, and no other.`;
+      // Only the user's own words count, not a synonym the model tried.
+      const asked = searchWords(this.message.text);
+      const named = searchWords(text).some((word) => asked.includes(word));
+      if (named && ["NOT_SOLD_HERE", "CLOSED", "DIET_OR_ALLERGY"].includes(reason.code)) this.missing = reason.message;
+    } else if (!input.text && !input.cuisine) {
+      visible.note = "The user named no dish. Name 2 or 3 of these dishes with price and restaurant, or add the best one if they " +
+        "asked you to order. Do not ask for a cuisine first.";
+    }
   }
 
   /** Changes or refuses what the model asked for. */
@@ -133,6 +155,14 @@ export class Gate {
         // The user's cart is only emptied for another restaurant after they were
         // asked. Without replace_cart the shop refuses, and the model has to ask.
         const { replace_cart, ...rest } = input;
+        // Instead of the food the user named, nothing else goes in before they agree.
+        if (this.missing && input.quantity !== 0 && !this.inCart.has(String(input.dish_id))) {
+          return {
+            input: this.withLimits(rest),
+            refusal: refuse("ASK_FIRST", `Nothing was added. ${this.missing}`,
+              "Tell the user this reason, name one or two similar dishes with their price, and ask whether they want one. Then end your turn."),
+          };
+        }
         const allowed = replace_cart === true && (this.mayReplace || !this.hadItems);
         return { input: this.withLimits(allowed ? input : rest) };
       }
@@ -176,6 +206,7 @@ export class Gate {
       const items = (output as Partial<Cart>).items;
       const problems = (output as Partial<Cart>).problems;
       if (items) {
+        this.inCart = new Set(items.map((item) => item.dish_id));
         this.cartChanged = true;
         this.closing = "Your cart is updated.";
         this.needsPreview = items.length > 0 && problems?.length === 0;

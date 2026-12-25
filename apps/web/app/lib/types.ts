@@ -36,7 +36,7 @@ export type Restaurant = {
 export type SearchResult = {
   city: string;
   hidden_by_safety: number;
-  unmatched_words: string[];
+  no_match: { message: string } | null;
   restaurants: (Restaurant & { matching_dishes: number; dishes: Dish[] })[];
 };
 

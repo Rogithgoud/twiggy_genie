@@ -1,3 +1,4 @@
+import { searchWords } from "../domain/search-words.js";
 import { knownAllergens, tighten, type Diet } from "../domain/safety.js";
 
 /**
@@ -120,6 +121,17 @@ function readMoney(text: string): number | null {
       return isMoney ? [Math.floor(amount)] : [];
     }));
   return amounts.length > 0 ? Math.min(...amounts) : null;
+}
+
+/**
+ * True for a message that wants food but says nothing about it: no dish, taste,
+ * cuisine, place, price or diet. A list of dishes or a meal is something to act on.
+ */
+export function isVague(message: string): boolean {
+  const { diet, allergens, max_total } = readLimits(message);
+  return diet === null && allergens.length === 0 && max_total === null && /\p{L}/u.test(message) &&
+    searchWords(message).length === 0 &&
+    !/\b(show|see|list|menu|restaurants?|places?|options?|what|whats|which|breakfast|brunch|lunch|dinner|supper|snacks?|cheap|quick(ly)?|fast|near(by)?|light)\b/i.test(message);
 }
 
 /** The limits one message mentions, in English or Hinglish. */

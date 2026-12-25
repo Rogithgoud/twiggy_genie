@@ -6,7 +6,7 @@ import { MILD, SPICY } from "./spice.js";
  */
 
 const FILLER = new Set((
-  "a an and any anything are around at be best bring buy can cheap cuisine could craving crave deliver delivered " +
+  "a an and any anything are light around at be best bring buy can cheap cuisine could craving crave deliver delivered " +
   "delicious delivery dinner breakfast brunch lunch supper snack snacks dish dishes do eat eating fast feel find food " +
   "foods for from get give good great have hungry i im in is it item items just kind like lot lots love main make me " +
   "meal meals menu my near nearby need new nice now of on or order ordering our people per person persons place places " +
@@ -25,7 +25,7 @@ type Target = {
   food_type: "veg" | "egg" | "nonveg";
   jain: boolean;
 };
-const MEANING: Record<string, (dish: Target) => boolean> = {
+export const MEANING: Record<string, (dish: Target) => boolean> = {
   spicy: (dish) => dish.spice >= SPICY,
   mild: (dish) => dish.spice <= MILD,
   veg: (dish) => dish.food_type === "veg",
@@ -57,7 +57,7 @@ export function searchWords(text: string): string[] {
 }
 
 /** A word counts from its start: "egg" finds "Eggs" but not "Veggie". */
-const startsWord = (text: string, word: string) =>
+export const startsWord = (text: string, word: string) =>
   text.toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).some((part) => part.startsWith(word) || singular(part).startsWith(word));
 
 const weight = (word: string, dish: Target): number => {

@@ -7,7 +7,7 @@ import type { Context } from "../domain/context.js";
 import { getProfile } from "../domain/profile.js";
 import { getUsual } from "../domain/usual.js";
 import { Gate } from "./gate.js";
-import { addLimits, readLimits } from "./limits.js";
+import { addLimits, isVague, readLimits } from "./limits.js";
 import type { Emit, Part } from "./parts.js";
 import { writeInstructions } from "./prompt.js";
 import { beginTurn, endTurn, TURN_SECONDS, type ChatState } from "./store.js";
@@ -126,6 +126,7 @@ async function answer(input: TurnInput, state: ChatState, history: ModelMessage[
     }];
   } else {
     const said = parts.some((part) => part.type === "text" && part.text.includes("?"));
+    state.open_question = said;
     const acted = parts.some((part) => part.type === "tool");
     // With an order waiting for a yes, a question is about that order.
     state.asked = said && !acted && !state.preview;
@@ -168,10 +169,13 @@ async function askModel(
   })]));
 
   const wasAsked = state.asked;
+  // With an empty cart and no question open, "that one" or "two of it" means nothing yet.
+  const mustAsk = cart.items.length === 0 && !state.preview && isVague(text) &&
+    (history.length === 0 || state.open_question === false);
   return streamText({
     model,
     instructions: writeInstructions({
-      now: context.now(), profile, cart, usual, state, confirmable: gate.canPlace,
+      now: context.now(), profile, cart, usual, state, confirmable: gate.canPlace, mustAsk,
     }),
     messages: [...history, { role: "user", content: text }],
     tools,
@@ -182,6 +186,7 @@ async function askModel(
     timeout: { totalMs: TURN_SECONDS * 1000, firstChunkMs: 40_000 },
     abortSignal: stop,
     prepareStep: ({ stepNumber }) => {
+      if (mustAsk) return { toolChoice: "none", activeTools: [] };
       // After one answered question Genie has to do something.
       if (stepNumber === 0 && wasAsked) return { toolChoice: "required", activeTools: ["search_restaurants", "get_menu", "view_cart", "track_order"] };
       return {};

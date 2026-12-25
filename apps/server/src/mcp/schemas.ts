@@ -46,6 +46,12 @@ export const searchOutput = z.strictObject({
   hidden_by_safety: hiddenBySafety,
   unmatched_words: z.array(z.string()).describe(
     "Words from text that matched nothing. If your main word is here, tell the user it was not found"),
+  no_match: z.strictObject({
+    code: z.enum(["NOT_SOLD_HERE", "CLOSED", "DIET_OR_ALLERGY", "TOO_EXPENSIVE", "TOO_SLOW", "OTHER_FILTERS"]),
+    message: z.string(),
+  }).nullable().describe(
+    "Not null: no dish fits the whole request, and this is the true reason. Tell the user this reason and no other. Any " +
+    "restaurants listed match only a part of the request: offer them as an alternative, and add one only after the user agrees"),
   restaurants: z.array(restaurant.extend({
     matching_dishes: z.number().int().describe("All matching dishes here; at most 5 are listed. Use get_menu for the rest"),
     hidden_by_safety: hiddenBySafety,

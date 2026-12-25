@@ -49,6 +49,22 @@ describe("search", () => {
 
   test("sorting", async () => {
     const user = await shop.newUser();
+    const why = async (input: SearchInput, who = user) => {
+      const { no_match } = await searchDishes(shop.context, who, input);
+      return no_match && `${no_match.code} ${no_match.message}`;
+    };
+    expect(await why({ text: "paneer tikka" })).toBeNull();
+    expect(await why({ text: "something nice" })).toBeNull();
+    expect(await why({ text: "spicy curry" })).toBeNull();
+    expect(await why({ text: "paneer biryani" })).toContain('NOT_SOLD_HERE No restaurant in Pune has "paneer biryani"');
+    expect(await why({ text: "sushi", max_price: 50 })).toContain("NOT_SOLD_HERE"); // not "too expensive"
+    expect(await why({ text: "night curry" })).toContain("NOT_SOLD_HERE");
+    expect(await why({ text: "plain rice" })).toContain("CLOSED");
+    expect(await why({ text: "paneer", max_price: 100 })).toContain("TOO_EXPENSIVE Pune has \"paneer\", but the cheapest that fits the diet and allergies costs ₹250");
+    expect(await why({ text: "paneer", max_eta: 5 })).toContain("TOO_SLOW");
+    expect(await why({ text: "paneer", max_spice: 1 })).toContain("OTHER_FILTERS");
+    expect(await why({ text: "paneer" }, await shop.newUser({ allergens: ["milk"] }))).toContain("DIET_OR_ALLERGY Pune has \"paneer\", but all of it is ruled out by the allergy to dairy");
+    expect(await why({ text: "chicken curry" }, await shop.newUser({ diet: "veg" }))).toContain("the veg diet");
     const byPrice = await searchDishes(shop.context, user, { sort: "price" });
     expect(byPrice.restaurants[0]!.dishes[0]!.id).toBe("idli");
     const byEta = await searchDishes(shop.context, user, { sort: "eta" });

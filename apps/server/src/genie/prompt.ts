@@ -21,6 +21,9 @@ Ordering
 - "text" is only for a dish, ingredient or restaurant name. Taste, price, diet and time are filters, not search words.
 - Read filters from the message: spice goes from 0 to ${MAX_SPICE}, "spicy" is min_spice ${SPICY}, "not spicy" is max_spice ${MILD}, "in 30 minutes" is max_eta_minutes 30.
   If nothing matches all of them, loosen time or taste, take the closest, and say which wish it misses. Never drop a diet or allergy.
+- If a search result has no_match, that is the true reason: tell the user this one and never make up another. When the dish, cuisine or restaurant
+  they named is not there, add nothing. Say so, offer one or two similar dishes with their price, and wait for the answer.
+- If the user names only a diet or an allergy and does not ask you to order, name 2 or 3 dishes with price and restaurant.
 - After any cart change call preview_order. The app shows the preview as a card with the exact items, total, address and time, so
   do not repeat the list. Say one sentence and ask the user to confirm. That must be your only question: a "yes"
   confirms the card, so never ask "shall I change it instead?" next to it. If it is over a limit, say so.
@@ -51,9 +54,9 @@ message is too short to tell, such as "ok", keep the language of the chat so far
 
 /** The rules above, plus what is true right now. */
 export function writeInstructions(facts: {
-  now: Date; profile: Profile; cart: Omit<CartView, "version">; usual: Usual | null; state: ChatState; confirmable: boolean;
+  now: Date; profile: Profile; cart: Omit<CartView, "version">; usual: Usual | null; state: ChatState; confirmable: boolean; mustAsk: boolean;
 }): string {
-  const { now, profile, cart, usual, state, confirmable } = facts;
+  const { now, profile, cart, usual, state, confirmable, mustAsk } = facts;
   const time = now.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", weekday: "long", hour: "numeric", minute: "2-digit" });
   const data = {
     time_in_india: time,
@@ -70,6 +73,8 @@ export function writeInstructions(facts: {
     past_orders: usual,
   };
   const notes = [
+    mustAsk && "The user's message does not say what food they want. Do not suggest a dish. Ask one short open question, such as " +
+      "what kind of food they feel like, or which dish they mean.",
     state.asked && "You asked a question last time and this is the answer. Act on it now; do not ask again.",
     confirmable && "The user's message confirms the preview you showed. Call place_order now.",
     state.limits.max_total !== null &&

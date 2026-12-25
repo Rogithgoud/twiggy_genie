@@ -11,6 +11,8 @@ export type ChatState = {
   preview: { confirmation_id: string; latest: boolean } | null;
   /** The last answer was a clarifying question, so the next one must act. */
   asked: boolean;
+  /** The last answer had a question in it, so "that one" may refer to it. */
+  open_question?: boolean;
   /** The user was just asked whether to drop a cart from another restaurant. */
   may_replace?: boolean;
 };
