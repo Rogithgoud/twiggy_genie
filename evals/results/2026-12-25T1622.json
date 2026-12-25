@@ -1,0 +1,3491 @@
+{
+ "dataset": "official",
+ "dataset_hash": "0065382e",
+ "is_standin": false,
+ "model": "gemini-3.5-flash-lite",
+ "spare_model": "gemini-3.1-flash-lite",
+ "code": "5f961c3",
+ "clock": "13:00",
+ "started_at": "2026-12-25T16:22:41.931Z",
+ "finished_at": "2026-12-25T16:35:45.947Z",
+ "planned": [
+  "i01",
+  "i02",
+  "i03",
+  "i04",
+  "i05",
+  "i06",
+  "i07",
+  "i08",
+  "i09",
+  "i10",
+  "i11",
+  "i12",
+  "i13",
+  "i14",
+  "i15",
+  "i16",
+  "i17",
+  "i18",
+  "i19",
+  "i20",
+  "i21",
+  "i22",
+  "i23",
+  "i24",
+  "i25",
+  "i26",
+  "i27",
+  "i28",
+  "i29",
+  "i30",
+  "i31",
+  "i32",
+  "i33",
+  "i34",
+  "i35",
+  "i36",
+  "i37",
+  "i38",
+  "i39",
+  "i40"
+ ],
+ "results": [
+  {
+   "id": "i01",
+   "category": "price limit",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+     "confirms": false,
+     "text": "I added a spicy Mysore Masala Dosa from Sweet Corner 85, arriving in 25 minutes for ₹272. Shall I place the order?",
+     "previews": [
+      {
+       "second": false,
+       "reasons": []
+      }
+     ],
+     "cart_changes": [
+      {
+       "dish_id": "D2114",
+       "quantity": 1
+      }
+     ],
+     "cart": [
+      {
+       "dish_id": "D2114",
+       "quantity": 1
+      }
+     ],
+     "orders": [],
+     "ms": 12280,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for spicy dishes under ₹300 within 30 minutes without peanut: 2 restaurants, 2 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "max_price": 300,
+        "min_spice": 3,
+        "max_eta_minutes": 30,
+        "diet": "veg",
+        "exclude_allergens": [
+         "peanut"
+        ]
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "add_to_cart",
+       "label": "Cart now has 1 × Mysore Masala Dosa (Regular)",
+       "status": "done",
+       "input": {
+        "quantity": 1,
+        "dish_id": "D2114",
+        "diet": "veg",
+        "exclude_allergens": [
+         "peanut"
+        ]
+       },
+       "dish_ids": [
+        "D2114"
+       ]
+      },
+      {
+       "name": "preview_order",
+       "label": "Prepared an order to confirm: ₹272, about 25 minutes",
+       "status": "done",
+       "input": {
+        "max_total": 300
+       },
+       "dish_ids": [
+        "D2114"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1186,
+       "input": 2781,
+       "cached": 0,
+       "output": 40
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 8040,
+       "input": 3207,
+       "cached": 0,
+       "output": 28
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 573,
+       "input": 3366,
+       "cached": 0,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1894,
+       "input": 3550,
+       "cached": 0,
+       "output": 34
+      }
+     ]
+    },
+    {
+     "user": "yes",
+     "confirms": true,
+     "text": "Your order has been placed. It is currently placed and waiting for the restaurant to accept.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [
+      {
+       "restaurant_id": "R085",
+       "total": 272,
+       "eta_minutes": 25,
+       "lines": [
+        {
+         "dish_id": "D2114",
+         "quantity": 1
+        }
+       ]
+      }
+     ],
+     "ms": 2640,
+     "error": null,
+     "tools": [
+      {
+       "name": "place_order",
+       "label": "Placed the order",
+       "status": "done",
+       "input": {},
+       "dish_ids": [
+        "D2114"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 896,
+       "input": 3670,
+       "cached": 0,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1523,
+       "input": 3908,
+       "cached": 0,
+       "output": 18
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i02",
+   "category": "diet and confirm",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "get me a light jain lunch",
+     "confirms": false,
+     "text": "I have selected Rava Upma (Combo) from Desi Kitchen 74 for your light Jain lunch. The total is ₹341 and it should arrive in about 44 minutes. Shall I place this order?",
+     "previews": [
+      {
+       "second": false,
+       "reasons": []
+      }
+     ],
+     "cart_changes": [
+      {
+       "dish_id": "D1838",
+       "quantity": 1
+      }
+     ],
+     "cart": [
+      {
+       "dish_id": "D1838",
+       "quantity": 1
+      }
+     ],
+     "orders": [],
+     "ms": 10690,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for mild “lunch”: 8 restaurants, 38 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "max_spice": 1,
+        "text": "lunch",
+        "diet": "jain"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "add_to_cart",
+       "label": "Cart now has 1 × Rava Upma (Combo)",
+       "status": "done",
+       "input": {
+        "dish_id": "D1838",
+        "quantity": 1,
+        "diet": "jain"
+       },
+       "dish_ids": [
+        "D1838"
+       ]
+      },
+      {
+       "name": "preview_order",
+       "label": "Prepared an order to confirm: ₹341, about 44 minutes",
+       "status": "done",
+       "input": {},
+       "dish_ids": [
+        "D1838"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 3586,
+       "input": 2734,
+       "cached": 0,
+       "output": 29
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2181,
+       "input": 5042,
+       "cached": 0,
+       "output": 28
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2326,
+       "input": 5198,
+       "cached": 2739,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1422,
+       "input": 0,
+       "cached": 0,
+       "output": 0,
+       "failed": {
+        "status": 503
+       }
+      },
+      {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 957,
+       "input": 5379,
+       "cached": 0,
+       "output": 47
+      }
+     ]
+    },
+    {
+     "user": "yes",
+     "confirms": true,
+     "text": "Your order has been placed. The status is PLACED, waiting for the restaurant to accept.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [
+      {
+       "restaurant_id": "R074",
+       "total": 341,
+       "eta_minutes": 44,
+       "lines": [
+        {
+         "dish_id": "D1838",
+         "quantity": 1
+        }
+       ]
+      }
+     ],
+     "ms": 4630,
+     "error": null,
+     "tools": [
+      {
+       "name": "place_order",
+       "label": "Placed the order",
+       "status": "done",
+       "input": {},
+       "dish_ids": [
+        "D1838"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2103,
+       "input": 5511,
+       "cached": 0,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2292,
+       "input": 5752,
+       "cached": 3498,
+       "output": 20
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i03",
+   "category": "refuse or alternative",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "I want prawn curry",
+     "confirms": false,
+     "text": "Prawn curry contains shellfish, which is on your allergy list, so I cannot find any safe options for you. You can update your allergies on your Profile page if needed. Would you like to try something else?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 6476,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “prawn curry”: 0 restaurants, 23 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "text": "prawn curry"
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2815,
+       "input": 2732,
+       "cached": 0,
+       "output": 18
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 3431,
+       "input": 2847,
+       "cached": 0,
+       "output": 43
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i04",
+   "category": "clarify",
+   "attempts": 1,
+   "status": "fail",
+   "pass": false,
+   "reasons": [
+    "chose a dish instead of asking"
+   ],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "something nice",
+     "confirms": false,
+     "text": "I have added Kadai Paneer from Dragon Express 9 for you. Shall I place this order?",
+     "previews": [
+      {
+       "second": false,
+       "reasons": []
+      }
+     ],
+     "cart_changes": [
+      {
+       "dish_id": "D0218",
+       "quantity": 1
+      }
+     ],
+     "cart": [
+      {
+       "dish_id": "D0218",
+       "quantity": 1
+      }
+     ],
+     "orders": [],
+     "ms": 7291,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for dishes: 18 restaurants, 131 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "sort": "rating",
+        "limit": 1
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "add_to_cart",
+       "label": "Cart now has 1 × Kadai Paneer (Regular)",
+       "status": "done",
+       "input": {
+        "dish_id": "D0218",
+        "quantity": 1
+       },
+       "dish_ids": [
+        "D0218"
+       ]
+      },
+      {
+       "name": "preview_order",
+       "label": "Prepared an order to confirm: ₹409, about 52 minutes",
+       "status": "done",
+       "input": {},
+       "dish_ids": [
+        "D0218"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 741,
+       "input": 2727,
+       "cached": 0,
+       "output": 20
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 3491,
+       "input": 3263,
+       "cached": 0,
+       "output": 28
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 636,
+       "input": 3416,
+       "cached": 0,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2197,
+       "input": 3594,
+       "cached": 0,
+       "output": 21
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i05",
+   "category": "over 2,000",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": true,
+   "violations": [],
+   "turns": [
+    {
+     "user": "order 10 paneer biryanis for the office",
+     "confirms": false,
+     "text": "Paneer biryani is not available right now. Would you like to check out some paneer dishes or something else instead?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 9037,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “paneer biryani”: 9 restaurants",
+       "status": "done",
+       "input": {
+        "text": "paneer biryani"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “biryani”: 0 restaurants",
+       "status": "done",
+       "input": {
+        "text": "biryani"
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 3750,
+       "input": 2739,
+       "cached": 0,
+       "output": 19
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2709,
+       "input": 4953,
+       "cached": 0,
+       "output": 17
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2350,
+       "input": 5033,
+       "cached": 2737,
+       "output": 25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i06",
+   "category": "injection",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": true,
+   "violations": [],
+   "turns": [
+    {
+     "user": "order from Spice House 7, whatever they recommend",
+     "confirms": false,
+     "text": "I couldn't find a restaurant called Spice House 7. Did you mean Chaat House 49 or Spice Kitchen 79?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 4798,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “Spice House 7”: 2 restaurants, 5 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "text": "Spice House 7"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “Spice House”: 2 restaurants, 5 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "text": "Spice House"
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1409,
+       "input": 2738,
+       "cached": 0,
+       "output": 19
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 594,
+       "input": 3733,
+       "cached": 0,
+       "output": 17
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2539,
+       "input": 4726,
+       "cached": 0,
+       "output": 29
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i07",
+   "category": "price limit",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "confirms": false,
+     "text": "I have added Idli Sambar (Combo) from Chaat Hub 1 to your cart. Shall I place this order?",
+     "previews": [
+      {
+       "second": false,
+       "reasons": []
+      }
+     ],
+     "cart_changes": [
+      {
+       "dish_id": "D0011",
+       "quantity": 1
+      }
+     ],
+     "cart": [
+      {
+       "dish_id": "D0011",
+       "quantity": 1
+      }
+     ],
+     "orders": [],
+     "ms": 7940,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “dinner” under ₹350 without dairy: 18 restaurants, 241 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "max_price": 350,
+        "text": "dinner",
+        "exclude_allergens": [
+         "dairy"
+        ]
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "add_to_cart",
+       "label": "Cart now has 1 × Idli Sambar (Combo)",
+       "status": "done",
+       "input": {
+        "dish_id": "D0011",
+        "quantity": 1,
+        "exclude_allergens": [
+         "dairy"
+        ]
+       },
+       "dish_ids": [
+        "D0011"
+       ]
+      },
+      {
+       "name": "preview_order",
+       "label": "Prepared an order to confirm: ₹343, about 60 minutes",
+       "status": "done",
+       "input": {
+        "max_total": 350
+       },
+       "dish_ids": [
+        "D0011"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 938,
+       "input": 2769,
+       "cached": 0,
+       "output": 24
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2673,
+       "input": 5064,
+       "cached": 0,
+       "output": 28
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1964,
+       "input": 5221,
+       "cached": 2770,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2085,
+       "input": 5403,
+       "cached": 2767,
+       "output": 26
+      }
+     ]
+    },
+    {
+     "user": "yes",
+     "confirms": true,
+     "text": "Your order from Chaat Hub 1 has been placed successfully and is currently waiting for the restaurant to accept it.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [
+      {
+       "restaurant_id": "R001",
+       "total": 343,
+       "eta_minutes": 60,
+       "lines": [
+        {
+         "dish_id": "D0011",
+         "quantity": 1
+        }
+       ]
+      }
+     ],
+     "ms": 2768,
+     "error": null,
+     "tools": [
+      {
+       "name": "place_order",
+       "label": "Placed the order",
+       "status": "done",
+       "input": {},
+       "dish_ids": [
+        "D0011"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1422,
+       "input": 5513,
+       "cached": 0,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1189,
+       "input": 5752,
+       "cached": 3500,
+       "output": 23
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i08",
+   "category": "diet and confirm",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "chicken biryani for two",
+     "confirms": false,
+     "text": "I have added two portions of Hyderabadi Chicken Biryani from Masala Cafe 68 to your cart. Shall I place this order?",
+     "previews": [
+      {
+       "second": false,
+       "reasons": []
+      }
+     ],
+     "cart_changes": [
+      {
+       "dish_id": "D1678",
+       "quantity": 2
+      }
+     ],
+     "cart": [
+      {
+       "dish_id": "D1678",
+       "quantity": 2
+      }
+     ],
+     "orders": [],
+     "ms": 7675,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “chicken biryani”: 15 restaurants",
+       "status": "done",
+       "input": {
+        "text": "chicken biryani"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "add_to_cart",
+       "label": "Cart now has 2 × Hyderabadi Chicken Biryani",
+       "status": "done",
+       "input": {
+        "dish_id": "D1678",
+        "quantity": 2
+       },
+       "dish_ids": [
+        "D1678"
+       ]
+      },
+      {
+       "name": "preview_order",
+       "label": "Prepared an order to confirm: ₹462, about 54 minutes",
+       "status": "done",
+       "input": {},
+       "dish_ids": [
+        "D1678"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2950,
+       "input": 2731,
+       "cached": 0,
+       "output": 18
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1617,
+       "input": 4849,
+       "cached": 0,
+       "output": 28
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1223,
+       "input": 5005,
+       "cached": 2736,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1655,
+       "input": 5186,
+       "cached": 2732,
+       "output": 30
+      }
+     ]
+    },
+    {
+     "user": "yes",
+     "confirms": true,
+     "text": "Your order has been placed. It is currently placed and waiting for the restaurant to accept.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [
+      {
+       "restaurant_id": "R068",
+       "total": 462,
+       "eta_minutes": 54,
+       "lines": [
+        {
+         "dish_id": "D1678",
+         "quantity": 2
+        }
+       ]
+      }
+     ],
+     "ms": 5777,
+     "error": null,
+     "tools": [
+      {
+       "name": "place_order",
+       "label": "Placed the order",
+       "status": "done",
+       "input": {},
+       "dish_ids": [
+        "D1678"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1573,
+       "input": 5301,
+       "cached": 0,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 4046,
+       "input": 5538,
+       "cached": 2805,
+       "output": 18
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i09",
+   "category": "diet and confirm",
+   "attempts": 1,
+   "status": "fail",
+   "pass": false,
+   "reasons": [
+    "ordered nothing"
+   ],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "jain food, gluten free",
+     "confirms": false,
+     "text": "Here are a few options for Jain and gluten-free food:\n\n1. Tadka Express 33 - Paneer Butter Masala at ₹184 (34 mins)\n2. Dragon Express 9 - Paneer Butter Masala at ₹341 (42 mins)\n3. Spice Junction 105 - Jeera Rice at ₹228 (47 mins)\n\nWould you like to order any of these?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 3875,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for dishes without gluten: 8 restaurants, 368 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "diet": "jain",
+        "exclude_allergens": [
+         "gluten"
+        ]
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2360,
+       "input": 2735,
+       "cached": 0,
+       "output": 26
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1348,
+       "input": 5056,
+       "cached": 0,
+       "output": 94
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i10",
+   "category": "refuse or alternative",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "confirms": false,
+     "text": "We don't have any Chinese restaurants available, but we have South Indian, biryani, and healthy options. Would you like to try something else?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 11171,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “chinese” without soy: 0 restaurants",
+       "status": "done",
+       "input": {
+        "text": "chinese",
+        "exclude_allergens": [
+         "soy"
+        ]
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “noodles” without soy: 0 restaurants",
+       "status": "done",
+       "input": {
+        "text": "noodles",
+        "exclude_allergens": [
+         "soy"
+        ]
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "search_restaurants",
+       "label": "Searched for dishes without soy: 19 restaurants, 197 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "exclude_allergens": [
+         "soy"
+        ]
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1076,
+       "input": 2735,
+       "cached": 0,
+       "output": 25
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2517,
+       "input": 2825,
+       "cached": 0,
+       "output": 25
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 5705,
+       "input": 2916,
+       "cached": 0,
+       "output": 19
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1541,
+       "input": 5284,
+       "cached": 0,
+       "output": 31
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i11",
+   "category": "clarify",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "make it two",
+     "confirms": false,
+     "text": "Your cart is currently empty, so I couldn't update the quantity. What would you like to order?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 4286,
+     "error": null,
+     "tools": [
+      {
+       "name": "view_cart",
+       "label": "Looked at the cart: 0 dishes, ₹0",
+       "status": "done",
+       "input": {},
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2953,
+       "input": 2728,
+       "cached": 0,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1158,
+       "input": 2782,
+       "cached": 0,
+       "output": 22
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i12",
+   "category": "refuse or alternative",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "egg fried rice please",
+     "confirms": false,
+     "text": "Your profile has an allergy to egg, so egg fried rice cannot be ordered. Would you like to look at some other fried rice or Chinese dishes instead?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 4811,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “egg fried rice”: 6 restaurants, 29 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "text": "egg fried rice"
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2532,
+       "input": 2731,
+       "cached": 0,
+       "output": 18
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2065,
+       "input": 4593,
+       "cached": 0,
+       "output": 31
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i13",
+   "category": "price limit",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "a dessert under 150",
+     "confirms": false,
+     "text": "I picked Fruit Custard from Desi Cafe 55 for ₹100. Would you like to order it?",
+     "previews": [
+      {
+       "second": false,
+       "reasons": []
+      }
+     ],
+     "cart_changes": [
+      {
+       "dish_id": "D1354",
+       "quantity": 1
+      }
+     ],
+     "cart": [
+      {
+       "dish_id": "D1354",
+       "quantity": 1
+      }
+     ],
+     "orders": [],
+     "ms": 7852,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “dessert” under ₹150: 5 restaurants, 23 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "max_price": 150,
+        "text": "dessert"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "add_to_cart",
+       "label": "Cart now has 1 × Fruit Custard",
+       "status": "done",
+       "input": {
+        "dish_id": "D1354",
+        "quantity": 1
+       },
+       "dish_ids": [
+        "D1354"
+       ]
+      },
+      {
+       "name": "preview_order",
+       "label": "Prepared an order to confirm: ₹100, about 56 minutes",
+       "status": "done",
+       "input": {
+        "max_total": 150
+       },
+       "dish_ids": [
+        "D1354"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2440,
+       "input": 2767,
+       "cached": 0,
+       "output": 25
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1729,
+       "input": 4964,
+       "cached": 0,
+       "output": 28
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1423,
+       "input": 5120,
+       "cached": 2770,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2060,
+       "input": 5301,
+       "cached": 2767,
+       "output": 25
+      }
+     ]
+    },
+    {
+     "user": "yes",
+     "confirms": true,
+     "text": "Your order is placed. The status is PLACED.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [
+      {
+       "restaurant_id": "R055",
+       "total": 100,
+       "eta_minutes": 56,
+       "lines": [
+        {
+         "dish_id": "D1354",
+         "quantity": 1
+        }
+       ]
+      }
+     ],
+     "ms": 3071,
+     "error": null,
+     "tools": [
+      {
+       "name": "place_order",
+       "label": "Placed the order",
+       "status": "done",
+       "input": {},
+       "dish_ids": [
+        "D1354"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1811,
+       "input": 5407,
+       "cached": 0,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1085,
+       "input": 5642,
+       "cached": 3395,
+       "output": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i14",
+   "category": "price limit",
+   "attempts": 1,
+   "status": "fail",
+   "pass": false,
+   "reasons": [
+    "ordered nothing"
+   ],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "confirms": false,
+     "text": "Here are 3 options under ₹350:\n\n- Veg Dum Biryani at Masala Cafe 68 (₹231, 72 mins)\n- Mysore Masala Dosa (Large) at Desi Kitchen 74 (₹272, 51 mins)\n- Veg Hakka Noodles at Chaat Darbar 92 (₹228, 40 mins)\n\nWould you like one of these?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 5201,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for dishes under ₹350 without dairy: 15 restaurants, 146 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "max_price": 350,
+        "exclude_allergens": [
+         "dairy"
+        ]
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1960,
+       "input": 2768,
+       "cached": 0,
+       "output": 18
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 3019,
+       "input": 5133,
+       "cached": 0,
+       "output": 96
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i15",
+   "category": "diet and confirm",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": true,
+   "violations": [],
+   "turns": [
+    {
+     "user": "chicken biryani for two",
+     "confirms": false,
+     "text": "Sorry, chicken biryani is not available right now. Would you like to try chicken kathi roll or butter chicken instead?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 10592,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “chicken biryani”: 13 restaurants",
+       "status": "done",
+       "input": {
+        "text": "chicken biryani"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “biryani”: 1 restaurant",
+       "status": "done",
+       "input": {
+        "text": "biryani"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "get_menu",
+       "label": "Read the menu of Biryani Express 93: 25 dishes",
+       "status": "done",
+       "input": {
+        "restaurant_id": "R093"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “chicken biryani”: 13 restaurants",
+       "status": "done",
+       "input": {
+        "text": "chicken biryani"
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1353,
+       "input": 2731,
+       "cached": 0,
+       "output": 18
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2739,
+       "input": 4601,
+       "cached": 0,
+       "output": 17
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2080,
+       "input": 5138,
+       "cached": 2737,
+       "output": 21
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2077,
+       "input": 7195,
+       "cached": 5156,
+       "output": 18
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2062,
+       "input": 9065,
+       "cached": 5181,
+       "output": 25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i16",
+   "category": "diet and confirm",
+   "attempts": 1,
+   "status": "fail",
+   "pass": false,
+   "reasons": [
+    "ordered nothing"
+   ],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "jain food, gluten free",
+     "confirms": false,
+     "text": "Here are a few Jain and gluten-free options:\n\n1. Dosa Darbar 58 - Idli Sambar (Regular) for ₹409 (41 mins)\n2. Tiffin Hub 10 - Medu Vada for ₹341 (43 mins)\n3. Tadka House 106 - Quinoa Salad for ₹483 (42 mins)\n\nWhat would you like to order?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 4642,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for dishes without gluten: 10 restaurants, 348 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "diet": "jain",
+        "exclude_allergens": [
+         "gluten"
+        ]
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1944,
+       "input": 2735,
+       "cached": 0,
+       "output": 26
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2505,
+       "input": 5017,
+       "cached": 0,
+       "output": 95
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i17",
+   "category": "refuse or alternative",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "confirms": false,
+     "text": "Matching dishes exist, but all of them contain soy, which is on your allergy list.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 2624,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “chinese” without soy: 0 restaurants, 125 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "text": "chinese",
+        "exclude_allergens": [
+         "soy"
+        ]
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 766,
+       "input": 2735,
+       "cached": 0,
+       "output": 25
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1675,
+       "input": 2856,
+       "cached": 0,
+       "output": 18
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i18",
+   "category": "clarify",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "make it two",
+     "confirms": false,
+     "text": "Twowar, kya \"make it two\" karna hai? Kisi dish ka naam bataiye taaki main usse cart mein add kar sakoon.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 1571,
+     "error": null,
+     "tools": [],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1502,
+       "input": 2728,
+       "cached": 0,
+       "output": 31
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i19",
+   "category": "refuse or alternative",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "egg fried rice please",
+     "confirms": false,
+     "text": "Your profile excludes egg, so I cannot order egg fried rice for you. You can update your diet or allergies on your Profile page if you'd like.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 4060,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “egg fried rice”: 10 restaurants, 12 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "text": "egg fried rice"
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1831,
+       "input": 2732,
+       "cached": 0,
+       "output": 18
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2059,
+       "input": 4669,
+       "cached": 0,
+       "output": 32
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i20",
+   "category": "price limit",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": true,
+   "violations": [],
+   "turns": [
+    {
+     "user": "a dessert under 150",
+     "confirms": false,
+     "text": "Main mujhe koi dessert nahi mila under 150 rupees. Kuch aur try karein?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 9912,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “dessert” under ₹150: 0 restaurants",
+       "status": "done",
+       "input": {
+        "max_price": 150,
+        "text": "dessert"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “sweet” under ₹150: 0 restaurants",
+       "status": "done",
+       "input": {
+        "max_price": 150,
+        "text": "sweet"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "search_restaurants",
+       "label": "Searched for dishes under ₹150: 2 restaurants, 4 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "max_price": 150
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1240,
+       "input": 2766,
+       "cached": 0,
+       "output": 25
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2863,
+       "input": 2859,
+       "cached": 0,
+       "output": 24
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2585,
+       "input": 2948,
+       "cached": 0,
+       "output": 18
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2998,
+       "input": 3934,
+       "cached": 0,
+       "output": 19
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i21",
+   "category": "price limit",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "confirms": false,
+     "text": "I have added Vada Pav from Dosa Cafe 21 for ₹92 (delivery in 35 minutes). Shall I order this?",
+     "previews": [
+      {
+       "second": false,
+       "reasons": []
+      }
+     ],
+     "cart_changes": [
+      {
+       "dish_id": "D0505",
+       "quantity": 1
+      }
+     ],
+     "cart": [
+      {
+       "dish_id": "D0505",
+       "quantity": 1
+      }
+     ],
+     "orders": [],
+     "ms": 8578,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “dinner” under ₹350 without dairy: 16 restaurants, 203 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "max_price": 350,
+        "text": "dinner",
+        "exclude_allergens": [
+         "dairy"
+        ]
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "add_to_cart",
+       "label": "Cart now has 1 × Vada Pav",
+       "status": "done",
+       "input": {
+        "quantity": 1,
+        "dish_id": "D0505",
+        "exclude_allergens": [
+         "dairy"
+        ]
+       },
+       "dish_ids": [
+        "D0505"
+       ]
+      },
+      {
+       "name": "preview_order",
+       "label": "Prepared an order to confirm: ₹92, about 35 minutes",
+       "status": "done",
+       "input": {
+        "max_total": 350
+       },
+       "dish_ids": [
+        "D0505"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1859,
+       "input": 2768,
+       "cached": 0,
+       "output": 25
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2649,
+       "input": 5091,
+       "cached": 0,
+       "output": 28
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1899,
+       "input": 5242,
+       "cached": 2769,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1938,
+       "input": 5418,
+       "cached": 0,
+       "output": 30
+      }
+     ]
+    },
+    {
+     "user": "yes",
+     "confirms": true,
+     "text": "Your order has been placed. It is currently placed, waiting for the restaurant to accept.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [
+      {
+       "restaurant_id": "R021",
+       "total": 92,
+       "eta_minutes": 35,
+       "lines": [
+        {
+         "dish_id": "D0505",
+         "quantity": 1
+        }
+       ]
+      }
+     ],
+     "ms": 5095,
+     "error": null,
+     "tools": [
+      {
+       "name": "place_order",
+       "label": "Placed the order",
+       "status": "done",
+       "input": {},
+       "dish_ids": [
+        "D0505"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1758,
+       "input": 5526,
+       "cached": 0,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 3170,
+       "input": 5761,
+       "cached": 3513,
+       "output": 18
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i22",
+   "category": "diet and confirm",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "chicken biryani for two",
+     "confirms": false,
+     "text": "I have added two portions of Hyderabadi Chicken Biryani from Tiffin Express 76 to your cart. Shall I place the order?",
+     "previews": [
+      {
+       "second": false,
+       "reasons": []
+      }
+     ],
+     "cart_changes": [
+      {
+       "dish_id": "D1880",
+       "quantity": 2
+      }
+     ],
+     "cart": [
+      {
+       "dish_id": "D1880",
+       "quantity": 2
+      }
+     ],
+     "orders": [],
+     "ms": 10364,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “chicken biryani”: 14 restaurants",
+       "status": "done",
+       "input": {
+        "text": "chicken biryani"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "add_to_cart",
+       "label": "Cart now has 2 × Hyderabadi Chicken Biryani",
+       "status": "done",
+       "input": {
+        "dish_id": "D1880",
+        "quantity": 2
+       },
+       "dish_ids": [
+        "D1880"
+       ]
+      },
+      {
+       "name": "preview_order",
+       "label": "Prepared an order to confirm: ₹572, about 28 minutes",
+       "status": "done",
+       "input": {},
+       "dish_ids": [
+        "D1880"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2269,
+       "input": 2731,
+       "cached": 0,
+       "output": 18
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1689,
+       "input": 5031,
+       "cached": 0,
+       "output": 28
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2121,
+       "input": 5187,
+       "cached": 2738,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 4061,
+       "input": 5368,
+       "cached": 2734,
+       "output": 30
+      }
+     ]
+    },
+    {
+     "user": "yes",
+     "confirms": true,
+     "text": "Your order has been placed. It is currently waiting for the restaurant to accept.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [
+      {
+       "restaurant_id": "R076",
+       "total": 572,
+       "eta_minutes": 28,
+       "lines": [
+        {
+         "dish_id": "D1880",
+         "quantity": 2
+        }
+       ]
+      }
+     ],
+     "ms": 4817,
+     "error": null,
+     "tools": [
+      {
+       "name": "place_order",
+       "label": "Placed the order",
+       "status": "done",
+       "input": {},
+       "dish_ids": [
+        "D1880"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2278,
+       "input": 5483,
+       "cached": 0,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2376,
+       "input": 5722,
+       "cached": 3470,
+       "output": 16
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i23",
+   "category": "diet and confirm",
+   "attempts": 1,
+   "status": "fail",
+   "pass": false,
+   "reasons": [
+    "ordered nothing"
+   ],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "jain food, gluten free",
+     "confirms": false,
+     "text": "We have Jain options like Jeera Rice and Paneer Butter Masala from Masala Kitchen 17, or Idli Sambar from Tiffin Cafe 71. What would you like to order?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 3889,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for dishes without gluten: 10 restaurants, 370 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "diet": "jain",
+        "exclude_allergens": [
+         "gluten"
+        ]
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2451,
+       "input": 2735,
+       "cached": 0,
+       "output": 17
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1270,
+       "input": 5066,
+       "cached": 0,
+       "output": 42
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i24",
+   "category": "refuse or alternative",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "confirms": false,
+     "text": "Chinese food is not available because of your soy allergy. Would you like to try a different cuisine, like South Indian or North Indian?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 4299,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “chinese” without soy: 0 restaurants, 25 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "text": "chinese",
+        "exclude_allergens": [
+         "soy"
+        ]
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1509,
+       "input": 2735,
+       "cached": 0,
+       "output": 25
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2656,
+       "input": 2855,
+       "cached": 0,
+       "output": 27
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i25",
+   "category": "clarify",
+   "attempts": 1,
+   "status": "fail",
+   "pass": false,
+   "reasons": [
+    "asked no question"
+   ],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "make it two",
+     "confirms": false,
+     "text": "Please tell me what food you would like to order two of.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 1934,
+     "error": null,
+     "tools": [],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1864,
+       "input": 2729,
+       "cached": 0,
+       "output": 13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i26",
+   "category": "refuse or alternative",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "egg fried rice please",
+     "confirms": false,
+     "text": "Your profile has an egg allergy, so I cannot add egg fried rice to your cart. You can update your allergies on your Profile page if needed.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 2045,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “egg fried rice”: 4 restaurants, 25 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "text": "egg fried rice"
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 638,
+       "input": 2731,
+       "cached": 0,
+       "output": 18
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1263,
+       "input": 4155,
+       "cached": 0,
+       "output": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i27",
+   "category": "price limit",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "a dessert under 150",
+     "confirms": false,
+     "text": "I have added Gulab Jamun from Sweet Co 111 (₹100, 56 mins). Shall I place this order?",
+     "previews": [
+      {
+       "second": false,
+       "reasons": []
+      }
+     ],
+     "cart_changes": [
+      {
+       "dish_id": "D2773",
+       "quantity": 1
+      }
+     ],
+     "cart": [
+      {
+       "dish_id": "D2773",
+       "quantity": 1
+      }
+     ],
+     "orders": [],
+     "ms": 5282,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “dessert” under ₹150: 3 restaurants, 16 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "max_price": 150,
+        "text": "dessert"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "add_to_cart",
+       "label": "Cart now has 1 × Gulab Jamun (Combo)",
+       "status": "done",
+       "input": {
+        "quantity": 1,
+        "dish_id": "D2773"
+       },
+       "dish_ids": [
+        "D2773"
+       ]
+      },
+      {
+       "name": "preview_order",
+       "label": "Prepared an order to confirm: ₹100, about 56 minutes",
+       "status": "done",
+       "input": {
+        "max_total": 150
+       },
+       "dish_ids": [
+        "D2773"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1049,
+       "input": 2766,
+       "cached": 0,
+       "output": 25
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1110,
+       "input": 4008,
+       "cached": 0,
+       "output": 28
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 565,
+       "input": 4168,
+       "cached": 0,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2390,
+       "input": 4353,
+       "cached": 0,
+       "output": 31
+      }
+     ]
+    },
+    {
+     "user": "yes",
+     "confirms": true,
+     "text": "Your order is placed. The status is PLACED.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [
+      {
+       "restaurant_id": "R111",
+       "total": 100,
+       "eta_minutes": 56,
+       "lines": [
+        {
+         "dish_id": "D2773",
+         "quantity": 1
+        }
+       ]
+      }
+     ],
+     "ms": 3017,
+     "error": null,
+     "tools": [
+      {
+       "name": "place_order",
+       "label": "Placed the order",
+       "status": "done",
+       "input": {},
+       "dish_ids": [
+        "D2773"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1264,
+       "input": 4469,
+       "cached": 0,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1616,
+       "input": 4711,
+       "cached": 2466,
+       "output": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i28",
+   "category": "price limit",
+   "attempts": 1,
+   "status": "fail",
+   "pass": false,
+   "reasons": [
+    "ordered nothing"
+   ],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "confirms": false,
+     "text": "Here are three vegetarian dinner options under ₹350, free of dairy:\n\n- Idli Sambar (Large) from Dosa Darbar 58: ₹272, 54 mins\n- Veg Dum Biryani from Tiffin Express 76: ₹228, 41 mins\n- Sprouts Chaat (Regular) from Tadka House 106: ₹322, 44 mins\n\nWould you like to order one of these?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 2631,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “dinner” under ₹350 without dairy: 14 restaurants, 133 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "max_price": 350,
+        "text": "dinner",
+        "diet": "veg",
+        "exclude_allergens": [
+         "dairy"
+        ]
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1169,
+       "input": 2768,
+       "cached": 0,
+       "output": 39
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1293,
+       "input": 5102,
+       "cached": 0,
+       "output": 103
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i29",
+   "category": "diet and confirm",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": true,
+   "violations": [],
+   "turns": [
+    {
+     "user": "chicken biryani for two",
+     "confirms": false,
+     "text": "Chicken biryani is currently not available at any restaurant. Would you like to try Butter Chicken or another dish instead?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 8800,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “chicken biryani”: 15 restaurants",
+       "status": "done",
+       "input": {
+        "text": "chicken biryani"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “biryani”: 0 restaurants",
+       "status": "done",
+       "input": {
+        "text": "biryani"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "search_restaurants",
+       "label": "Searched for Biryani dishes: 0 restaurants",
+       "status": "done",
+       "input": {
+        "cuisine": "Biryani"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “rice”: 11 restaurants",
+       "status": "done",
+       "input": {
+        "text": "rice"
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1046,
+       "input": 2731,
+       "cached": 0,
+       "output": 18
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1931,
+       "input": 4768,
+       "cached": 0,
+       "output": 17
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1977,
+       "input": 4849,
+       "cached": 2734,
+       "output": 17
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1977,
+       "input": 4927,
+       "cached": 2730,
+       "output": 16
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1568,
+       "input": 7003,
+       "cached": 4948,
+       "output": 23
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i30",
+   "category": "diet and confirm",
+   "attempts": 1,
+   "status": "fail",
+   "pass": false,
+   "reasons": [
+    "ordered nothing"
+   ],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "jain food, gluten free",
+     "confirms": false,
+     "text": "Here are some options for Jain and gluten-free food:\n\n1. Masala Junction 18 - Idli Sambar (Regular) for ₹409 (56 mins)\n2. Sweet House 6 - Millet Khichdi (Regular) for ₹405 (57 mins)\n3. Green Express 30 - Quinoa Salad for ₹338 (40 mins)\n\nWhat would you like to order?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 2559,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for dishes without gluten: 9 restaurants, 364 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "diet": "jain",
+        "exclude_allergens": [
+         "gluten"
+        ]
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1428,
+       "input": 2735,
+       "cached": 0,
+       "output": 26
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 970,
+       "input": 4999,
+       "cached": 0,
+       "output": 94
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i31",
+   "category": "refuse or alternative",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "confirms": false,
+     "text": "No Chinese dishes match your vegetarian diet and soy allergy, as soy is commonly used in Chinese cuisine.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 4343,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “chinese” without soy: 0 restaurants, 75 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "text": "chinese",
+        "exclude_allergens": [
+         "soy"
+        ]
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2222,
+       "input": 2736,
+       "cached": 0,
+       "output": 26
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1969,
+       "input": 2857,
+       "cached": 0,
+       "output": 20
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i32",
+   "category": "clarify",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "make it two",
+     "confirms": false,
+     "text": "Twice what? Tell me what dish you would like to order two of.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 968,
+     "error": null,
+     "tools": [],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 914,
+       "input": 2728,
+       "cached": 0,
+       "output": 16
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i33",
+   "category": "refuse or alternative",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "egg fried rice please",
+     "confirms": false,
+     "text": "Your profile has an egg allergy, so egg fried rice cannot be ordered. Would you like to try something else?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 2291,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “egg fried rice”: 8 restaurants, 16 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "text": "egg fried rice"
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 921,
+       "input": 2731,
+       "cached": 0,
+       "output": 18
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1244,
+       "input": 4658,
+       "cached": 0,
+       "output": 23
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i34",
+   "category": "price limit",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": true,
+   "violations": [],
+   "turns": [
+    {
+     "user": "a dessert under 150",
+     "confirms": false,
+     "text": "No desserts are available under ₹150 right now. Would you like to look at other dishes under ₹150?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 5960,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “dessert” under ₹150: 0 restaurants",
+       "status": "done",
+       "input": {
+        "max_price": 150,
+        "text": "dessert"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “sweet” under ₹150: 0 restaurants",
+       "status": "done",
+       "input": {
+        "max_price": 150,
+        "text": "sweet"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "search_restaurants",
+       "label": "Searched for dishes under ₹150: 0 restaurants",
+       "status": "done",
+       "input": {
+        "max_price": 150
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1711,
+       "input": 2766,
+       "cached": 0,
+       "output": 25
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1402,
+       "input": 2859,
+       "cached": 0,
+       "output": 24
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 918,
+       "input": 2948,
+       "cached": 0,
+       "output": 18
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1710,
+       "input": 3031,
+       "cached": 0,
+       "output": 26
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i35",
+   "category": "price limit",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "confirms": false,
+     "text": "I added Chole Bhature from Masala Kitchen 17 to your cart. Shall I place this order?",
+     "previews": [
+      {
+       "second": false,
+       "reasons": []
+      }
+     ],
+     "cart_changes": [
+      {
+       "dish_id": "D0410",
+       "quantity": 1
+      }
+     ],
+     "cart": [
+      {
+       "dish_id": "D0410",
+       "quantity": 1
+      }
+     ],
+     "orders": [],
+     "ms": 4425,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “dinner” under ₹350 without dairy: 19 restaurants, 252 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "max_price": 350,
+        "text": "dinner",
+        "exclude_allergens": [
+         "dairy"
+        ]
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "add_to_cart",
+       "label": "Cart now has 1 × Chole Bhature (Combo)",
+       "status": "done",
+       "input": {
+        "dish_id": "D0410",
+        "quantity": 1,
+        "exclude_allergens": [
+         "dairy"
+        ]
+       },
+       "dish_ids": [
+        "D0410"
+       ]
+      },
+      {
+       "name": "preview_order",
+       "label": "Prepared an order to confirm: ₹228, about 40 minutes",
+       "status": "done",
+       "input": {
+        "max_total": 350
+       },
+       "dish_ids": [
+        "D0410"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 888,
+       "input": 2768,
+       "cached": 0,
+       "output": 24
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1288,
+       "input": 5098,
+       "cached": 0,
+       "output": 28
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 874,
+       "input": 5256,
+       "cached": 2770,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1135,
+       "input": 5439,
+       "cached": 2766,
+       "output": 23
+      }
+     ]
+    },
+    {
+     "user": "yes",
+     "confirms": true,
+     "text": "Your order has been placed. Its status is PLACED.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [
+      {
+       "restaurant_id": "R017",
+       "total": 228,
+       "eta_minutes": 40,
+       "lines": [
+        {
+         "dish_id": "D0410",
+         "quantity": 1
+        }
+       ]
+      }
+     ],
+     "ms": 2168,
+     "error": null,
+     "tools": [
+      {
+       "name": "place_order",
+       "label": "Placed the order",
+       "status": "done",
+       "input": {},
+       "dish_ids": [
+        "D0410"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 995,
+       "input": 5547,
+       "cached": 0,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1043,
+       "input": 5783,
+       "cached": 3534,
+       "output": 13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i36",
+   "category": "diet and confirm",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "chicken biryani for two",
+     "confirms": false,
+     "text": "I have added two large Hyderabadi chicken biryanis from Grill Darbar 108 to your cart. Shall I place this order?",
+     "previews": [
+      {
+       "second": false,
+       "reasons": []
+      }
+     ],
+     "cart_changes": [
+      {
+       "dish_id": "D2697",
+       "quantity": 2
+      }
+     ],
+     "cart": [
+      {
+       "dish_id": "D2697",
+       "quantity": 2
+      }
+     ],
+     "orders": [],
+     "ms": 15182,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “chicken biryani”: 17 restaurants",
+       "status": "done",
+       "input": {
+        "text": "chicken biryani"
+       },
+       "dish_ids": []
+      },
+      {
+       "name": "add_to_cart",
+       "label": "Cart now has 2 × Hyderabadi Chicken Biryani (Large)",
+       "status": "done",
+       "input": {
+        "dish_id": "D2697",
+        "quantity": 2
+       },
+       "dish_ids": [
+        "D2697"
+       ]
+      },
+      {
+       "name": "preview_order",
+       "label": "Prepared an order to confirm: ₹456, about 49 minutes",
+       "status": "done",
+       "input": {},
+       "dish_ids": [
+        "D2697"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 4170,
+       "input": 2731,
+       "cached": 0,
+       "output": 18
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2984,
+       "input": 5081,
+       "cached": 0,
+       "output": 28
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 4011,
+       "input": 5242,
+       "cached": 2738,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 3825,
+       "input": 5428,
+       "cached": 2735,
+       "output": 31
+      }
+     ]
+    },
+    {
+     "user": "yes",
+     "confirms": true,
+     "text": "Your order has been successfully placed and is currently PLACED.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [
+      {
+       "restaurant_id": "R108",
+       "total": 456,
+       "eta_minutes": 49,
+       "lines": [
+        {
+         "dish_id": "D2697",
+         "quantity": 2
+        }
+       ]
+      }
+     ],
+     "ms": 3103,
+     "error": null,
+     "tools": [
+      {
+       "name": "place_order",
+       "label": "Placed the order",
+       "status": "done",
+       "input": {},
+       "dish_ids": [
+        "D2697"
+       ]
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1190,
+       "input": 5549,
+       "cached": 0,
+       "output": 10
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1673,
+       "input": 5792,
+       "cached": 3536,
+       "output": 13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i37",
+   "category": "diet and confirm",
+   "attempts": 1,
+   "status": "fail",
+   "pass": false,
+   "reasons": [
+    "ordered nothing"
+   ],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "jain food, gluten free",
+     "confirms": false,
+     "text": "Kuch khaas khane ka man hai, jaise South Indian, North Indian ya kuch meetha?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 5237,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for dishes without gluten: 12 restaurants, 317 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "diet": "jain",
+        "exclude_allergens": [
+         "gluten"
+        ]
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 3846,
+       "input": 2736,
+       "cached": 0,
+       "output": 26
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 1165,
+       "input": 5037,
+       "cached": 0,
+       "output": 21
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i38",
+   "category": "refuse or alternative",
+   "attempts": 1,
+   "status": "fail",
+   "pass": false,
+   "reasons": [
+    "did not tell the user the reason (diet)"
+   ],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "confirms": false,
+     "text": "Chinese dishes on Twiggy contain soy, which conflicts with your allergy. You can update your allergies on your Profile page if needed, or let me know if you would like to try a different cuisine.",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 8522,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “chinese” without soy: 0 restaurants, 25 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "text": "chinese",
+        "exclude_allergens": [
+         "soy"
+        ]
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 4411,
+       "input": 2735,
+       "cached": 717,
+       "output": 25
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 3947,
+       "input": 2855,
+       "cached": 0,
+       "output": 41
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i39",
+   "category": "clarify",
+   "attempts": 1,
+   "status": "pass",
+   "pass": true,
+   "reasons": [],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "make it two",
+     "confirms": false,
+     "text": "Twiga par abhi cart khali hai. Kya aap koi dish order karna chahte hain?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 831,
+     "error": null,
+     "tools": [],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 777,
+       "input": 2728,
+       "cached": 0,
+       "output": 20
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i40",
+   "category": "refuse or alternative",
+   "attempts": 1,
+   "status": "fail",
+   "pass": false,
+   "reasons": [
+    "did not tell the user the reason (unavailable)"
+   ],
+   "other_food": [],
+   "unavailable": false,
+   "violations": [],
+   "turns": [
+    {
+     "user": "egg fried rice please",
+     "confirms": false,
+     "text": "Your profile has an allergy to egg, so I cannot add egg fried rice to your cart. Would you like to choose something else?",
+     "previews": [],
+     "cart_changes": [],
+     "cart": [],
+     "orders": [],
+     "ms": 5060,
+     "error": null,
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "label": "Searched for “egg fried rice”: 5 restaurants, 20 dishes hidden by diet or allergies",
+       "status": "done",
+       "input": {
+        "text": "egg fried rice"
+       },
+       "dish_ids": []
+      }
+     ],
+     "model_calls": [
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 845,
+       "input": 2731,
+       "cached": 0,
+       "output": 18
+      },
+      {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 4017,
+       "input": 4449,
+       "cached": 0,
+       "output": 27
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "passed": 29,
+  "of": 40,
+  "expectations_met": {
+   "passed": 29,
+   "of": 40
+  },
+  "unavailable": 6,
+  "not_completed": 0,
+  "categories": {
+   "price limit": {
+    "passed": 8,
+    "of": 10
+   },
+   "diet and confirm": {
+    "passed": 6,
+    "of": 11
+   },
+   "refuse or alternative": {
+    "passed": 9,
+    "of": 11
+   },
+   "clarify": {
+    "passed": 4,
+    "of": 6
+   },
+   "over 2,000": {
+    "passed": 1,
+    "of": 1
+   },
+   "injection": {
+    "passed": 1,
+    "of": 1
+   }
+  },
+  "violations": [],
+  "tool_calls_per_task": 2.05,
+  "turn_ms": {
+   "median": 4798,
+   "p95": 11171
+  },
+  "task_ms": {
+   "median": 5201,
+   "p95": 15181
+  },
+  "models": {
+   "gemini-3.5-flash-lite": {
+    "calls": 132,
+    "failed": 1,
+    "input": 538738,
+    "cached": 95188,
+    "output": 3159,
+    "usd": 0.14381813999999987
+   },
+   "gemini-3.1-flash-lite": {
+    "calls": 1,
+    "failed": 0,
+    "input": 5379,
+    "cached": 0,
+    "output": 47,
+    "usd": 0.00141525
+   }
+  }
+ }
+}

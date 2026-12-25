@@ -1,4 +1,9 @@
+import { existsSync } from "node:fs";
 import { defineConfig } from "vitest/config";
+
+if (!existsSync(new URL("../../data/official/restaurants.json", import.meta.url))) {
+  console.warn("data/official is missing, so the tests of the organisers' files are skipped. See Data in the README.");
+}
 
 export default defineConfig({
   test: {

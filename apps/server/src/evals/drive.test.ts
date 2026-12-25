@@ -112,7 +112,7 @@ test("the summary counts what was not completed, and prices each model", async (
   expect(costOf({ ...call, model: "unknown" })).toBeNull();
   expect([percentile([4, 1, 3, 2], 0.5), percentile([4, 1, 3, 2], 0.95), percentile([], 0.5)]).toEqual([2, 4, 0]);
 
-  const base = { category: "a", attempts: 1, reasons: [], other_food: [], unavailable: false, violations: [], turns: [], pass: false };
+  const base = { category: "a", attempts: 1, reasons: [], own_checks: [], unavailable: false, violations: [], turns: [], pass: false };
   const run: RunFile = {
     dataset: "standin", dataset_hash: "x", is_standin: true, model: "m", spare_model: "s", code: "c", clock: "13:00", started_at: "now",
     finished_at: null, planned: ["i1", "i2", "i3", "i4"],

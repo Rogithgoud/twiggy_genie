@@ -60,7 +60,6 @@ describe("the organisers' format", () => {
 
 const official = path.join(dataDir, "official");
 const missing = !existsSync(path.join(official, "restaurants.json"));
-if (missing) console.warn("data/official is missing, so the tests of the organisers' files are skipped. See the README.");
 
 describe.skipIf(missing)("the organisers' files (skipped when data/official is missing)", () => {
   const { restaurants, dishes } = missing ? { restaurants: [], dishes: [] } : loadCatalogue(official);

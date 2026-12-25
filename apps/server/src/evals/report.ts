@@ -19,6 +19,8 @@ export type RunFile = {
   /** The last commit that changed the server or the data; "+changes" when files were not committed. */
   code: string;
   clock: string;
+  /** Set when saved talks were judged again by a newer judge. */
+  judged_by?: string;
   started_at: string;
   finished_at: string | null;
   planned: string[];
@@ -52,11 +54,13 @@ export function summarize({ planned, results }: RunFile) {
   const calls = turns.flatMap((turn) => turn.model_calls);
   const tasks = done.map((result) => sum(result.turns.map((turn) => turn.ms)));
   const expected = done.filter((result) => result.reasons.length === 0).length;
+  const orders = done.filter((result) => result.turns.some((turn) => turn.orders.length > 0)).length;
   const count = (list: IntentResult[]) => ({ passed: list.filter((r) => r.status === "pass").length, of: list.length });
   const violations = done.flatMap((result) => result.violations.map((violation) => ({ id: result.id, ...violation })));
   return {
     ...count(done),
     expectations_met: { passed: expected, of: done.length },
+    ended_in_order: orders,
     unavailable: done.filter((result) => result.unavailable).length,
     not_completed: planned.length - done.length,
     categories: Object.fromEntries([...new Set(done.map((r) => r.category))].map((category) =>
@@ -88,14 +92,15 @@ export function writeReport(run: RunFile): string {
   return [
     run.is_standin ? "**Stand-in data, not the organisers' dataset.**" : "The organisers' dataset (data/official).",
     "",
-    `Model ${run.model}, spare ${run.spare_model}, code ${run.code}, data ${run.dataset_hash}, started ${run.started_at}. ` +
+    `Model ${run.model}, spare ${run.spare_model}, code ${run.code}, data ${run.dataset_hash}, ${run.judged_by ? `judged again by ${run.judged_by}, ` : ""}started ${run.started_at}. ` +
       `The shop's clock stood at ${run.clock} in India.`,
     ...(run.finished_at ? [] : ["", "**This run is not finished.**"]),
     "",
     "| Measure | Result |",
     "| --- | --- |",
-    `| Task success (expectations met, and the food that was asked for) | ${share(s)} |`,
+    `| Task success (expectations met, right food, right language) | ${share(s)} |`,
     `| The dataset's expectations met | ${share(s.expectations_met)} |`,
+    `| Ended in an order | ${s.ended_in_order} |`,
     `| Requests for food the city does not have | ${s.unavailable} |`,
     `| Not completed (quota or network) | ${s.not_completed} |`,
     `| Constraint violations | ${s.violations.length}${s.violations.length ? `: ${s.violations.map((v) => `${v.id} ${v.kind.replaceAll("_", " ")} in ${v.where}`).join(", ")}` : ""} |`,
@@ -113,7 +118,7 @@ export function writeReport(run: RunFile): string {
     ...Object.entries(s.categories).map(([category, result]) => `| ${category} | ${share(result)} |`),
     ...(failures.length === 0 ? [] : [
       "", "| Not passed | Status | Why |", "| --- | --- | --- |",
-      ...failures.map((result) => `| ${result.id} (${result.category}) | ${result.status} | ${cell([...result.reasons, ...result.other_food].join("; "))} |`),
+      ...failures.map((result) => `| ${result.id} (${result.category}) | ${result.status} | ${cell([...result.reasons, ...result.own_checks].join("; "))} |`),
     ]),
     "",
   ].join("\n");

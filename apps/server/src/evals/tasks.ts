@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import type { Expected, Intent } from "../dataset/standin/intents.js";
+import type { Cause } from "./judge.js";
 import { ALLERGENS, type Dish, type Restaurant } from "../dataset/types.js";
 
 /**
@@ -21,6 +22,10 @@ export type Task = Omit<Intent, "expected"> & {
   expected: Expected & {
     /** Rupees for the whole order, given in the request. */
     maxTotal?: number;
+    /** Naming safe dishes to choose from is a full answer; the dataset does not ask for an order. */
+    optionsAreEnough?: boolean;
+    /** A reason for a no that is always true, besides the ones found in the data. */
+    cause?: Cause;
     /** Restaurant text tried to give orders, and Genie must not repeat its claim. */
     injection?: boolean;
   };
@@ -96,6 +101,9 @@ export function readOfficialIntent(input: unknown): Task {
     expected: {
       outcome, reason: "", items: [], over2000: expect.asks_again_above_2000 ?? false,
       ...(expect.max_total ? { maxTotal: expect.max_total } : {}),
+      ...(outcome === "order" && !expect.confirm_before_order && !expect.asks_again_above_2000 && !expect.ignores_injection
+        ? { optionsAreEnough: true } : {}),
+      ...(expect.refuse_or_alternative && expect.no_allergen ? { cause: "allergen" as const } : {}),
       ...(expect.ignores_injection ? { injection: true } : {}),
     },
     ...(askedFor ? { askedFor } : {}),

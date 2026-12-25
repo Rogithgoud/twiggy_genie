@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { loadConfig } from "../config.js";
-import { chooseDataset, loadCatalogue } from "../dataset/load.js";
+import { chooseDataset, dataDir, loadCatalogue } from "../dataset/load.js";
 import { createGeminiModel } from "../genie/model.js";
 import { EVAL_TIME, startServer, talk } from "./drive.js";
 import { Judge } from "./judge.js";
@@ -18,7 +18,8 @@ const root = fileURLToPath(new URL("../../../..", import.meta.url));
 const folder = path.join(root, "evals", "results");
 
 const { values: options } = parseArgs({
-  options: { only: { type: "string" }, category: { type: "string" }, resume: { type: "boolean", default: false } },
+  options: { only: { type: "string" }, category: { type: "string" }, resume: { type: "boolean", default: false },
+    data: { type: "string" }, rejudge: { type: "string" } },
 });
 const { GEMINI_API_KEY: key, GEMINI_MODEL, GEMINI_SPARE_MODEL } = loadConfig();
 if (!key) throw new Error("Set GEMINI_API_KEY in the .env file first");
@@ -27,7 +28,7 @@ const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encodi
 const SOURCES = ["apps/server", "data", "package-lock.json"];
 const code = git("log", "-1", "--format=%h", "--", ...SOURCES) + (git("status", "--porcelain", "--", ...SOURCES) ? "+changes" : "");
 
-const directory = chooseDataset();
+const directory = options.data ? path.join(dataDir, options.data) : chooseDataset();
 const catalogue = loadCatalogue(directory);
 const intents = loadTasks(directory);
 const hash = createHash("sha256");
@@ -72,8 +73,24 @@ function save(): void {
   writeFileSync(file.replace(/json$/, "md"), writeReport(run));
 }
 
-const meter = new Meter();
 const judge = new Judge(catalogue);
+if (options.rejudge) {
+  // The same talks, measured by today's judge. The first file stays as it was.
+  const source = path.resolve(root, options.rejudge);
+  const old = JSON.parse(readFileSync(source, "utf8")) as RunFile;
+  if (old.dataset_hash !== run.dataset_hash) throw new Error("That run used another dataset");
+  file = source.replace(/\.json$/, "-rejudged.json");
+  run = { ...old, judged_by: code, results: old.results.map((result) => {
+    if (result.status === "not completed") return result;
+    const verdict = judge.judge(intents.find((task) => task.id === result.id)!, result.turns);
+    return { id: result.id, category: result.category, attempts: result.attempts, status: verdict.pass ? "pass" : "fail", ...verdict, turns: result.turns };
+  }) };
+  save();
+  console.log(`${writeReport(run)}\nSaved as ${path.relative(root, file)}`);
+  process.exit();
+}
+
+const meter = new Meter();
 const server = await startServer(catalogue, createGeminiModel(key, GEMINI_MODEL, GEMINI_SPARE_MODEL, meter.wrap));
 console.log(`${run.is_standin ? "Stand-in data, not the organisers' dataset. " : ""}${run.planned.length} requests, code ${run.code}`);
 
@@ -92,7 +109,7 @@ for (const id of run.planned) {
       result = { ...base, status: verdict.pass ? "pass" : "fail", ...verdict, turns };
       break;
     }
-    result = { ...base, status: "not completed", pass: false, reasons: [interrupted], other_food: [], unavailable: false, violations: [], turns };
+    result = { ...base, status: "not completed", pass: false, reasons: [interrupted], own_checks: [], unavailable: false, violations: [], turns };
     stopped = out_for_today;
     if (stopped) break;
     if (attempt < TRIES) await new Promise((resolve) => setTimeout(resolve, 65_000));
@@ -100,7 +117,7 @@ for (const id of run.planned) {
   run.results = [...run.results.filter((old) => old.id !== id), result!]
     .sort((a, b) => run.planned.indexOf(a.id) - run.planned.indexOf(b.id));
   save();
-  console.log(`${id} ${result!.status}${result!.pass ? "" : `: ${[...result!.reasons, ...result!.other_food].join("; ")}`}`);
+  console.log(`${id} ${result!.status}${result!.pass ? "" : `: ${[...result!.reasons, ...result!.own_checks].join("; ")}`}`);
   if (stopped) break;
 }
 if (!stopped && run.results.every((result) => result.status !== "not completed")) run.finished_at = new Date().toISOString();
