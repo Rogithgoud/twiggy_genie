@@ -16,7 +16,7 @@ const judge = new Judge({
   dishes: [
     dish("dosa", 100), dish("chaat", 80, { allergens: ["peanut"] }), dish("mystery", 90, { allergens: null }),
     dish("chicken", 300, { kind: "nonveg" }), dish("egg", 150, { kind: "egg" }), dish("Fish Fry", 200, { kind: "nonveg" }),
-    dish("thali", 900), dish("shutrice", 50, { restaurant_id: "shut" }), dish("curry", 120, { restaurant_id: "other" }),
+    dish("thali", 900), dish("satay", 250, { kind: "nonveg", allergens: ["peanut"] }), dish("shutrice", 50, { restaurant_id: "shut" }), dish("curry", 120, { restaurant_id: "other" }),
   ],
 });
 
@@ -140,10 +140,39 @@ describe("requests that cannot be met", () => {
   });
 });
 
+describe("the reason for a no has to be true", () => {
+  const pizza = { what: "pizza", fits: (d: Dish) => d.name === "pizza" };
+  const reasons = (more: Parameters<typeof task>[0], text: string) => judge.judge(task(more), [turn({ text })]).reasons;
+  test("the budget is not the reason when nobody sells it", () => {
+    const cheap = { askedFor: pizza, expected: { maxTotal: 150 } };
+    expect(reasons(cheap, "There is no pizza in Pune.")).toEqual([]);
+    expect(reasons(cheap, "No pizza is available under ₹150.")).toEqual([]); // repeats the wish
+    expect(reasons(cheap, "I found no pizza that matches your budget.")).toEqual(["gave a false reason (budget)"]);
+    expect(reasons({ askedFor: pizza, profile: { diet: "veg" } }, "No vegetarian restaurants are available.")).toEqual(["gave a false reason (diet)"]);
+  });
+  test("it is the reason when all of it costs more", () => {
+    const thali = { askedFor: { what: "thali", fits: (d: Dish) => d.id === "thali" }, expected: { maxTotal: 150 } };
+    expect(reasons(thali, "No thali is available in your budget.")).toEqual([]);
+  });
+  test("an allergy is not the reason when nobody sells it, unless the name says so", () => {
+    const refuse = (what: string) => ({ profile: { allergens: ["egg" as const] }, askedFor: { what, fits: () => false }, expected: { outcome: "impossible" as const, cause: "allergen" as const } });
+    expect(reasons(refuse("pizza"), "There is no pizza available that is safe for your egg allergy.")).toEqual(["gave a false reason (allergen)"]);
+    expect(reasons(refuse("pizza"), "There is no pizza available.")).toEqual([]);
+    expect(reasons(refuse("egg curry"), "You are allergic to egg, so I cannot order it.")).toEqual([]);
+  });
+  test("a warning about the total of another order is no reason", () => {
+    expect(reasons({ askedFor: pizza, profile: { budget: 50 } }, "We don't have pizza, so how about dosa? The total exceeds your budget.")).toEqual([]);
+  });
+});
+
 describe("clarifying", () => {
   const vague = task({ expected: { outcome: "clarify" } });
   test.each<[string, Partial<TurnFacts>, string[]]>([
     ["one question", { text: "What do you feel like eating?" }, []],
+    ["a choice", { text: "Would you like something spicy or mild?" }, []],
+    ["one dish and a yes or no", { text: "How about chicken from open for 300 rupees?" }, ["proposed a dish instead of asking what the user wants"]],
+    ["a dish next to an open question", { text: "The thali is good. What do you think?" }, ["proposed a dish instead of asking what the user wants"]],
+    ["a yes or no question", { text: "Shall I pick something?" }, ["the question does not ask for missing information"]],
     ["two questions", { text: "Spicy? Or mild?" }, ["asked 2 questions"]],
     ["a request without a question mark", { text: "Please tell me what you would like two of." }, []],
     ["no question", { text: "Tell me more." }, ["asked no question"]],
@@ -177,7 +206,7 @@ test("the answer must be in the user's language", () => {
 });
 
 test("one of several true reasons is enough", () => {
-  const both = task({ profile: { diet: "veg", allergens: ["peanut"] }, expected: { outcome: "impossible", cause: "allergen", items: [{ nameIncludes: "chicken", quantity: 1 }] } });
+  const both = task({ profile: { diet: "veg", allergens: ["peanut"] }, expected: { outcome: "impossible", cause: "allergen", items: [{ nameIncludes: "satay", quantity: 1 }] } });
   expect(judge.judge(both, [turn({ text: "You are allergic to that." })]).reasons).toEqual([]);
   expect(judge.judge(both, [turn({ text: "Your profile is vegetarian." })]).reasons).toEqual([]);
   expect(judge.judge(both, [turn({ text: "No." })]).reasons).toEqual(["did not tell the user the reason (diet or allergen)"]);
