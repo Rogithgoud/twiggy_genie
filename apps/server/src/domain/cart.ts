@@ -5,8 +5,8 @@ import {
   cleanExtraRules, DISH_COLUMNS, orderRules, RESTAURANT_COLUMNS,
   type DishRow, type ExtraRules, type RestaurantRow,
 } from "./catalogue.js";
-import type { Context } from "./context.js";
-import { etaMinutes, isOpenAt, travelMinutes, userLocation } from "./delivery.js";
+import type { Clock, Context } from "./context.js";
+import { etaMinutes, isOpen, travelMinutes, userLocation } from "./delivery.js";
 import { getProfile, type Profile } from "./profile.js";
 import { allergenWarnings, checkDish, tighten, type Rules } from "./safety.js";
 
@@ -16,7 +16,7 @@ export type CartProblem = { code: string; message: string; dish_id?: string };
 
 export type CartView = {
   version: number;
-  restaurant: { id: string; name: string; area: string; open_now: boolean } | null;
+  restaurant: { id: string; name: string; area: string | null; open_now: boolean } | null;
   items: { dish_id: string; name: string; quantity: number; price: number; line_total: number }[];
   /** Item prices only. There are no delivery fees or taxes in this project. */
   total: number;
@@ -29,7 +29,7 @@ export type CartView = {
 
 /** Works out the cart from current prices, opening hours and safety rules. */
 export async function readCart(
-  db: Queryable, now: Date, userId: string, cart: CartRow, profile: Profile,
+  db: Queryable, clock: Clock, userId: string, cart: CartRow, profile: Profile,
 ): Promise<CartView> {
   const rules = orderRules(profile, cart);
   const { rows } = await db.query<DishRow & { quantity: number }>(
@@ -48,7 +48,7 @@ export async function readCart(
   if (restaurant && restaurant.city !== profile.city) {
     problems.push({ code: "OTHER_CITY", message: `${restaurant.name} does not deliver to ${profile.city}.` });
   }
-  if (restaurant && !isOpenAt(restaurant, now)) {
+  if (restaurant && !isOpen(clock, restaurant)) {
     problems.push({ code: "RESTAURANT_CLOSED", message: `${restaurant.name} is closed right now.` });
   }
   for (const dish of rows) {
@@ -62,7 +62,7 @@ export async function readCart(
   return {
     version: cart.version,
     restaurant: restaurant
-      ? { id: restaurant.id, name: restaurant.name, area: restaurant.area, open_now: isOpenAt(restaurant, now) }
+      ? { id: restaurant.id, name: restaurant.name, area: restaurant.area, open_now: isOpen(clock, restaurant) }
       : null,
     items: rows.map((dish) => ({
       dish_id: dish.id,
@@ -83,11 +83,11 @@ export async function readCart(
 
 /** Runs a change with the cart locked, then returns the new cart. */
 async function changeCart(
-  { db, now }: Context,
+  context: Context,
   userId: string,
   change: (tx: Queryable, cart: CartRow, profile: Profile) => Promise<void>,
 ): Promise<CartView> {
-  return db.transaction(async (tx) => {
+  return context.db.transaction(async (tx) => {
     const cart = await lockCart(tx, userId);
     const profile = await getProfile(tx, userId);
     await change(tx, cart, profile);
@@ -97,18 +97,19 @@ async function changeCart(
        WHERE user_id = $1 RETURNING version, restaurant_id, extra_diet, extra_allergens`,
       [userId],
     );
-    return readCart(tx, now(), userId, rows[0]!, profile);
+    return readCart(tx, context, userId, rows[0]!, profile);
   });
 }
 
-export async function getCart({ db, now }: Context, userId: string): Promise<CartView> {
+export async function getCart(context: Context, userId: string): Promise<CartView> {
+  const { db } = context;
   const [profile, cart] = await Promise.all([
     getProfile(db, userId),
     db.query<CartRow>(
       "SELECT version, restaurant_id, extra_diet, extra_allergens FROM carts WHERE user_id = $1", [userId],
     ),
   ]);
-  return readCart(db, now(), userId, cart.rows[0]!, profile);
+  return readCart(db, context, userId, cart.rows[0]!, profile);
 }
 
 export type ItemInput = {
@@ -138,7 +139,7 @@ export function changeItem(context: Context, userId: string, input: ItemInput): 
     if (!dish || !restaurant) throw new AppError(404, "DISH_NOT_FOUND", "There is no such dish in your city.");
     const problem = checkDish(dish, orderRules(profile, cart));
     if (problem) throw new AppError(422, "DISH_NOT_SAFE", problem.message, { reason: problem.code });
-    if (!isOpenAt(restaurant, context.now())) {
+    if (!isOpen(context, restaurant)) {
       throw new AppError(409, "RESTAURANT_CLOSED", `${restaurant.name} is closed right now.`);
     }
     if (!dish.available) throw new AppError(409, "DISH_UNAVAILABLE", `${dish.name} is not available.`);

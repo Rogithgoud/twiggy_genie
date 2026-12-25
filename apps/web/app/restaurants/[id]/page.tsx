@@ -35,7 +35,7 @@ export default function MenuPage() {
     <>
       <h1>{restaurant.name}</h1>
       <p className="muted">
-        {restaurant.cuisines.join(", ")} · {restaurant.area} · open {restaurant.opens_at} to {restaurant.closes_at}
+        {[...restaurant.cuisines, restaurant.area].filter(Boolean).join(" · ")} · hours {restaurant.opens_at} to {restaurant.closes_at}
       </p>
       {!restaurant.open_now && <p className="status bad">This restaurant is closed right now.</p>}
       {hidden_by_safety > 0 && (

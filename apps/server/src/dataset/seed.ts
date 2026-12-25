@@ -23,6 +23,13 @@ const upsert = (table: string, columns: string) => `
     .map((column) => `${column} = excluded.${column}`)
     .join(", ")}`;
 
+// For a database made before the 0 to 5 spice scale. Only loading data changes
+// these tables, so starting the server never does.
+const UPGRADE = `
+  ALTER TABLE restaurants ALTER COLUMN area DROP NOT NULL;
+  ALTER TABLE dishes DROP CONSTRAINT IF EXISTS dishes_spice_check;
+  ALTER TABLE dishes ADD CONSTRAINT dishes_spice_check CHECK (spice BETWEEN 0 AND 5);`;
+
 /** Makes the catalogue tables match the dataset. Running it again is safe. */
 export async function seed(
   client: SeedClient,
@@ -33,6 +40,7 @@ export async function seed(
   await client.exec("BEGIN");
   try {
     await client.exec(schemaSql);
+    await client.exec(UPGRADE);
     await client.query(upsert("restaurants", RESTAURANT_COLUMNS), [JSON.stringify(restaurants)]);
     await client.query(upsert("dishes", DISH_COLUMNS), [JSON.stringify(dishes)]);
     // Remove rows left over from a previous dataset, dishes first.

@@ -10,3 +10,6 @@ next-env.d.ts
 
 logs/
 *.log
+
+# The organisers' dataset, until it is clear that it may be published.
+data/official/

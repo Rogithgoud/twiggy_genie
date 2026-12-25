@@ -53,7 +53,7 @@ export function cleanCatalogue({ restaurants, dishes }: Catalogue) {
     restaurants: restaurants.map((restaurant) => ({
       ...restaurant,
       name: cleanName(restaurant.name, `Restaurant ${restaurant.id}`),
-      area: cleanName(restaurant.area, "Unknown area"),
+      area: restaurant.area === null ? null : cleanName(restaurant.area, "Unknown area"),
       cuisines: [...new Set(restaurant.cuisines.map((cuisine) => cleanName(cuisine, "Other")))],
     })),
     dishes: dishes.map((dish) => {

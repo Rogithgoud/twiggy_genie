@@ -1,7 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { checkDish, effectiveKind } from "../domain/safety.js";
 import { cleanCatalogue, cleanName, cleanText } from "./clean.js";
-import { loadCatalogue } from "./load.js";
+import path from "node:path";
+import { dataDir, loadCatalogue } from "./load.js";
 import type { Dish, Restaurant } from "./types.js";
 
 test("text becomes one plain line of limited length", () => {
@@ -22,7 +23,7 @@ test.each([
 });
 
 test("no name in the dataset is changed", () => {
-  const catalogue = loadCatalogue();
+  const catalogue = loadCatalogue(path.join(dataDir, "standin"));
   const cleaned = cleanCatalogue(catalogue);
   expect(cleaned.restaurants.map((r) => [r.name, r.area, r.cuisines]))
     .toEqual(catalogue.restaurants.map((r) => [r.name, r.area, r.cuisines]));

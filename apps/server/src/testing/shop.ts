@@ -23,8 +23,8 @@ const restaurants = [
   restaurant("mumbai", "Mumbai Place", { city: "Mumbai", lat: 19.07, lng: 72.87 }),
 ];
 const dishes = [
-  dish("paneer", "alpha", "Paneer Tikka", 250, { allergens: ["dairy"], spice: 2 }),
-  dish("chicken", "alpha", "Chicken Curry", 300, { kind: "nonveg", prep_minutes: 40, spice: 3 }),
+  dish("paneer", "alpha", "Paneer Tikka", 250, { allergens: ["dairy"], spice: 3 }),
+  dish("chicken", "alpha", "Chicken Curry", 300, { kind: "nonveg", prep_minutes: 40, spice: 5 }),
   dish("jaindal", "alpha", "Jain Dal", 100, { jain: true, prep_minutes: 10, spice: 0, cuisine: "Gujarati" }),
   dish("chaat", "alpha", "Peanut Chaat", 80, { allergens: ["peanut"] }),
   dish("mystery", "alpha", "House Rice", 120, { allergens: null }),
@@ -46,13 +46,15 @@ const wrap = (client: PGlite | Transaction): Queryable => ({
 export const LUNCH = new Date("2026-01-10T07:30:00Z");
 
 /** A small shop in a real Postgres engine, with a clock the test controls. */
-export async function createTestShop(catalogue: Catalogue = { restaurants, dishes }) {
+export async function createTestShop(
+  catalogue: Catalogue = { restaurants, dishes }, openingHours: Context["openingHours"] = "enforced",
+) {
   const pglite = new PGlite();
   await seed(pglite, schemaSql, catalogue);
   const db: Db = { ...wrap(pglite), transaction: (run) => pglite.transaction((tx) => run(wrap(tx))) };
 
   let time = LUNCH;
-  const context: Context = { db, now: () => time, orderSpeed: 1 };
+  const context: Context = { db, now: () => time, orderSpeed: 1, openingHours };
   return {
     context,
     close: () => pglite.close(),

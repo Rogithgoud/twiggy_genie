@@ -1,4 +1,5 @@
 import { cityCentre } from "./cities.js";
+import type { Clock } from "./context.js";
 
 type Point = { lat: number; lng: number };
 
@@ -32,8 +33,15 @@ export function userLocation(profile: { city: string; lat: number | null; lng: n
 
 const toMinutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
 
+type Hours = { is_open: boolean; opens_at: string; closes_at: string };
+
+/** Every open or closed decision comes from here. */
+export const isOpen = ({ now, openingHours }: Clock, restaurant: Hours): boolean =>
+  openingHours === "enforced" ? isOpenAt(restaurant, now()) : restaurant.is_open;
+
+/** Open by the flag and by the hours. */
 export function isOpenAt(
-  restaurant: { is_open: boolean; opens_at: string; closes_at: string },
+  restaurant: Hours,
   now: Date,
 ): boolean {
   if (!restaurant.is_open) return false;

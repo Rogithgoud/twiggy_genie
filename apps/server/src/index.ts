@@ -10,7 +10,7 @@ let context: Context | undefined;
 
 if (config.DATABASE_URL) {
   const pool = createPool(config.DATABASE_URL);
-  context = { db: createDb(pool), now: () => new Date(), orderSpeed: config.ORDER_SPEED };
+  context = { db: createDb(pool), now: () => new Date(), orderSpeed: config.ORDER_SPEED, openingHours: config.OPENING_HOURS };
   try {
     await applySchema(pool);
   } catch (error) {

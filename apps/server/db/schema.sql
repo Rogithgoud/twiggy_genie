@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS restaurants (
   name        text NOT NULL,
   cuisines    text[] NOT NULL CHECK (cardinality(cuisines) > 0),
   city        text NOT NULL,
-  area        text NOT NULL,
+  area        text,
   lat         double precision NOT NULL CHECK (lat BETWEEN -90 AND 90),
   lng         double precision NOT NULL CHECK (lng BETWEEN -180 AND 180),
   rating      numeric(2, 1) NOT NULL CHECK (rating BETWEEN 0 AND 5),
@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS dishes (
   cuisine       text NOT NULL,
   kind          text NOT NULL CHECK (kind IN ('veg', 'egg', 'nonveg')),
   jain          boolean NOT NULL,
-  spice         smallint NOT NULL CHECK (spice BETWEEN 0 AND 3),
+  spice         smallint NOT NULL CHECK (spice BETWEEN 0 AND 5),
   -- NULL means "not declared". An empty array means "declared, none".
   allergens     jsonb CHECK (
     allergens IS NULL OR (

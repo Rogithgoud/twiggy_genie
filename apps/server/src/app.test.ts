@@ -20,7 +20,7 @@ describe("without a working database", () => {
   test("errors are safe when it cannot be reached", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     const pool = createPool(unreachable);
-    const app = createApp({ db: createDb(pool), now: () => LUNCH, orderSpeed: 1 });
+    const app = createApp({ db: createDb(pool), now: () => LUNCH, orderSpeed: 1, openingHours: "enforced" });
     expect((await request(app).get("/api/health")).body).toEqual({ ok: true, database: "disconnected" });
     const response = await request(app).post("/api/eval/token").send(EVAL);
     expect(response.status).toBe(503);
@@ -107,6 +107,7 @@ describe("API", () => {
 
     expect((await ask({ ...EVAL, email: "x" })).status).toBe(400);
     expect((await ask({ diet: "veg" })).status).toBe(400);
+    expect((await ask({ diet: "veg", allergens: [], city: "Pune" })).status).toBe(201); // no budget
     const badCity = await ask({ ...EVAL, city: "Paris" });
     expect(badCity.body.error).toMatchObject({ code: "UNKNOWN_CITY", details: { valid_cities: expect.arrayContaining(["Pune"]) } });
     const off = createApp(context, { secureCookies: false, evalTokens: false });

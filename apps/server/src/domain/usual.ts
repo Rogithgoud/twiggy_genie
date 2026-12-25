@@ -1,5 +1,5 @@
 import type { Context } from "./context.js";
-import { isOpenAt } from "./delivery.js";
+import { isOpen } from "./delivery.js";
 import { getProfile } from "./profile.js";
 import { checkDish, tighten, type Rules } from "./safety.js";
 import { DISH_COLUMNS, RESTAURANT_COLUMNS, type DishRow, type RestaurantRow } from "./catalogue.js";
@@ -18,7 +18,8 @@ export type Usual = {
  * Only dishes that are safe and available today, so an old order cannot bring
  * back something a newer allergy forbids. This is a suggestion, never an order.
  */
-export async function getUsual({ db, now }: Context, userId: string, extra: Partial<Rules> = {}): Promise<Usual | null> {
+export async function getUsual(context: Context, userId: string, extra: Partial<Rules> = {}): Promise<Usual | null> {
+  const { db } = context;
   const profile = await getProfile(db, userId);
   const { rows: restaurants } = await db.query<RestaurantRow & { orders: number }>(
     `SELECT r.*, o.orders FROM (SELECT ${RESTAURANT_COLUMNS} FROM restaurants) r
@@ -44,7 +45,7 @@ export async function getUsual({ db, now }: Context, userId: string, extra: Part
   return {
     restaurant_id: restaurant.id,
     restaurant_name: restaurant.name,
-    open_now: isOpenAt(restaurant, now()),
+    open_now: isOpen(context, restaurant),
     orders: restaurant.orders,
     dishes: dishes.map(({ id, name, price, times_ordered }) => ({ dish_id: id, name, price, times_ordered })),
   };

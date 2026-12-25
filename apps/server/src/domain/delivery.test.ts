@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { normalizeCity } from "./cities.js";
-import { distanceKm, etaMinutes, isOpenAt, travelMinutes } from "./delivery.js";
+import { distanceKm, etaMinutes, isOpen, isOpenAt, travelMinutes } from "./delivery.js";
 
 const india = (time: string) => new Date(`2026-01-10T${time}:00+05:30`);
 
@@ -30,6 +30,12 @@ test.each([
 ])("open %s to %s, at %s India time: %s", (opens_at, closes_at, time, open) => {
   expect(isOpenAt({ is_open: true, opens_at, closes_at }, india(time))).toBe(open);
   expect(isOpenAt({ is_open: false, opens_at, closes_at }, india(time))).toBe(false);
+});
+
+test("with hours only shown, the is_open flag decides alone", () => {
+  const at = (is_open: boolean, openingHours: "shown" | "enforced") =>
+    isOpen({ now: () => india("03:00"), openingHours }, { is_open, opens_at: "10:00", closes_at: "23:00" });
+  expect([at(true, "shown"), at(false, "shown"), at(true, "enforced")]).toEqual([true, false, false]);
 });
 
 test("city aliases", () => {

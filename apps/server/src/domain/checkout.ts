@@ -3,7 +3,7 @@ import type { Queryable } from "../db.js";
 import { AppError } from "../errors.js";
 import { lockCart, type CartRow } from "./cart-lock.js";
 import { readCart, type CartView } from "./cart.js";
-import type { Context } from "./context.js";
+import type { Clock, Context } from "./context.js";
 import { FIRST_STAGE_SECONDS, getOrderWith, type OrderView } from "./orders.js";
 import { getProfile, type Profile } from "./profile.js";
 
@@ -70,9 +70,9 @@ const sameLines = (a: Line[], b: Line[]) =>
 
 /** Reads the cart and refuses if it cannot be ordered as it is. */
 async function readOrderableCart(
-  tx: Queryable, now: Date, userId: string, row: CartRow, profile: Profile,
+  tx: Queryable, clock: Clock, userId: string, row: CartRow, profile: Profile,
 ): Promise<{ cart: CartView; address: string }> {
-  const cart = await readCart(tx, now, userId, row, profile);
+  const cart = await readCart(tx, clock, userId, row, profile);
   if (cart.items.length === 0) throw refuse("CART_EMPTY", "Your cart is empty.");
   if (cart.problems.length > 0) {
     throw refuse("CART_HAS_PROBLEMS", "Some things in your cart need fixing first.", { problems: cart.problems });
@@ -105,12 +105,13 @@ async function createConfirmation(
 
 /** Shows what would be ordered and returns the id that place needs. */
 export function previewOrder(
-  { db, now }: Context, userId: string, input: { max_total?: number },
+  context: Context, userId: string, input: { max_total?: number },
 ): Promise<Preview> {
+  const { db, now } = context;
   return db.transaction(async (tx) => {
     const row = await lockCart(tx, userId);
     const profile = await getProfile(tx, userId);
-    const { cart, address } = await readOrderableCart(tx, now(), userId, row, profile);
+    const { cart, address } = await readOrderableCart(tx, context, userId, row, profile);
     return createConfirmation(tx, now(), userId, cart, address, profile.budget, input.max_total ?? null, false);
   });
 }
@@ -121,8 +122,9 @@ export function previewOrder(
  * after the other and the second one finds the id already used.
  */
 export function placeOrder(
-  { db, now, orderSpeed }: Context, userId: string, input: { confirmation_id: string },
+  context: Context, userId: string, input: { confirmation_id: string },
 ): Promise<PlaceResult> {
+  const { db, now, orderSpeed } = context;
   return db.transaction(async (tx) => {
     const row = await lockCart(tx, userId);
     const at = now();
@@ -154,7 +156,7 @@ export function placeOrder(
     }
 
     const profile = await getProfile(tx, userId);
-    const { cart, address } = await readOrderableCart(tx, at, userId, row, profile);
+    const { cart, address } = await readOrderableCart(tx, context, userId, row, profile);
     if (address !== confirmation.address) throw refuse("ADDRESS_CHANGED", `Your address changed. ${PREVIEW_AGAIN}`);
     if (cart.total !== confirmation.total || !sameLines(toLines(cart), confirmation.lines)) {
       throw refuse("PRICE_CHANGED", `A price changed. ${PREVIEW_AGAIN}`);

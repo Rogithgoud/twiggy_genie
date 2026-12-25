@@ -40,9 +40,9 @@ describe("search", () => {
     expect(await found(user, { max_price: 80 })).toEqual(["chaat", "idli"]);
     expect(await found(user, { min_rating: 3.5, max_price: 80 })).toEqual(["chaat"]);
     expect(await found(user, { max_spice: 0 })).toEqual(["jaindal"]);
-    expect(await found(user, { min_spice: 2 })).toEqual(["chicken", "paneer"]);
-    expect(await found(user, { min_spice: 2, max_spice: 2 })).toEqual(["paneer"]);
-    expect(await found(user, { min_spice: 3 })).toEqual(["chicken"]);
+    expect(await found(user, { min_spice: 3 })).toEqual(["chicken", "paneer"]);
+    expect(await found(user, { min_spice: 2, max_spice: 3 })).toEqual(["paneer"]);
+    expect(await found(user, { min_spice: 4 })).toEqual(["chicken"]);
     expect(await found(user, { max_eta: 25 })).toEqual(["jaindal"]);
     expect(await found(user, { text: "sold" })).toEqual([]);
   });

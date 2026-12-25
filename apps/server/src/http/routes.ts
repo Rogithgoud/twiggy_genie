@@ -7,6 +7,7 @@ import { placeOrder, previewOrder } from "../domain/checkout.js";
 import type { Context } from "../domain/context.js";
 import { cancelOrder, getOrder, listOrders } from "../domain/orders.js";
 import { getProfile, updateProfile } from "../domain/profile.js";
+import { MAX_SPICE } from "../domain/spice.js";
 import { AppError } from "../errors.js";
 import { openStream } from "./stream.js";
 import { rateLimit } from "./rate-limit.js";
@@ -36,7 +37,8 @@ const signUpInput = z.strictObject({
   profile: profileInput,
 });
 const logInInput = z.strictObject({ email: z.string().max(200), password: z.string().max(200) });
-const evalInput = z.strictObject({ diet: word, allergens, city: word, budget: rupees.nullable() });
+// The organisers' sample profiles leave the budget out when there is none.
+const evalInput = z.strictObject({ diet: word, allergens, city: word, budget: rupees.nullable().default(null) });
 
 const extraRules = { extra_diet: word.optional(), extra_allergens: allergens.optional() };
 const itemInput = z.strictObject({
@@ -54,8 +56,8 @@ const searchQuery = z.strictObject({
   food_type: z.enum(["jain", "veg", "egg", "nonveg"]).optional(),
   max_price: numeric.optional(),
   min_rating: numeric.max(5).optional(),
-  min_spice: numeric.max(3).optional(),
-  max_spice: numeric.max(3).optional(),
+  min_spice: numeric.max(MAX_SPICE).optional(),
+  max_spice: numeric.max(MAX_SPICE).optional(),
   max_eta: numeric.optional(),
   include_closed: z.enum(["true", "false"]).transform((v) => v === "true").optional(),
   sort: z.enum(["rating", "price", "eta"]).optional(),

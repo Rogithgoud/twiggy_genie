@@ -2,6 +2,7 @@ import type { Client } from "@modelcontextprotocol/client";
 import type { CartView } from "../domain/cart.js";
 import type { OrderView } from "../domain/orders.js";
 import { DIETS, tighten, type Diet } from "../domain/safety.js";
+import { SPICY } from "../domain/spice.js";
 import { isPlainYes } from "./limits.js";
 import { describeCall, type Emit, type Part } from "./parts.js";
 import type { ChatState } from "./store.js";
@@ -251,7 +252,7 @@ function tasteToFilter(input: Input): Input {
   const left = text.replace(/\b(spicy|teekh?[aie]|tikha|something|kuch|food|khana|dish(es)?|veg(etarian)?)\b/gi, " ").replace(/\s+/g, " ").trim();
   const spicy = /\b(spicy|teekh?[aie]|tikha)\b/i.test(text) && !/\b(not|less|non|kam)\b/i.test(text);
   const hasFilter = rest.min_spice !== undefined || rest.max_spice !== undefined;
-  return { ...rest, ...(left ? { text: left } : {}), ...(spicy && !hasFilter ? { min_spice: 2 } : {}) };
+  return { ...rest, ...(left ? { text: left } : {}), ...(spicy && !hasFilter ? { min_spice: SPICY } : {}) };
 }
 
 /** The model never sees a confirmation id, so it cannot use or repeat one. */

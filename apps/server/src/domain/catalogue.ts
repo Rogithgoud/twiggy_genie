@@ -1,12 +1,12 @@
 import type { Queryable } from "../db.js";
 import { AppError } from "../errors.js";
 import type { CartRow } from "./cart-lock.js";
-import type { Context } from "./context.js";
-import { distanceKm, etaMinutes, isOpenAt, travelMinutes, userLocation } from "./delivery.js";
+import type { Clock, Context } from "./context.js";
+import { distanceKm, etaMinutes, isOpen, travelMinutes, userLocation } from "./delivery.js";
 import { getProfile, type Profile } from "./profile.js";
 import { matchedWords, scoreMatch, searchWords } from "./search-words.js";
 import {
-  checkDish, effectiveKind, isJain, normalizeAllergens, normalizeDiet, tighten,
+  checkDish, effectiveAllergens, effectiveKind, isJain, normalizeAllergens, normalizeDiet, tighten,
   type Rules, type SafetyFields,
 } from "./safety.js";
 
@@ -15,7 +15,7 @@ export type RestaurantRow = {
   name: string;
   cuisines: string[];
   city: string;
-  area: string;
+  area: string | null;
   lat: number;
   lng: number;
   rating: number;
@@ -91,13 +91,13 @@ const describeDish = (dish: DishRow, eta: number) => ({
   food_type: effectiveKind(dish),
   jain: isJain(dish),
   spice: dish.spice,
-  allergens: dish.allergens, // null means "not declared"
+  allergens: effectiveAllergens(dish), // null means "not declared"
   price: dish.price,
   rating: dish.rating,
   eta_minutes: eta,
 });
 
-function describeRestaurant(restaurant: RestaurantRow, profile: Profile, now: Date) {
+function describeRestaurant(restaurant: RestaurantRow, profile: Profile, clock: Clock) {
   const location = userLocation(profile);
   return {
     id: restaurant.id,
@@ -105,7 +105,7 @@ function describeRestaurant(restaurant: RestaurantRow, profile: Profile, now: Da
     cuisines: restaurant.cuisines,
     area: restaurant.area,
     rating: restaurant.rating,
-    open_now: isOpenAt(restaurant, now),
+    open_now: isOpen(clock, restaurant),
     opens_at: restaurant.opens_at.slice(0, 5),
     closes_at: restaurant.closes_at.slice(0, 5),
     distance_km: Number(distanceKm(restaurant, location).toFixed(1)),
@@ -117,7 +117,8 @@ function describeRestaurant(restaurant: RestaurantRow, profile: Profile, now: Da
  * Every filter must fit. For the text, one word is enough, and dishes that
  * match more words come first.
  */
-export async function searchDishes({ db, now }: Context, userId: string, input: SearchInput) {
+export async function searchDishes(context: Context, userId: string, input: SearchInput) {
+  const { db } = context;
   const { profile, rules } = await loadRules(db, userId, input);
   const [restaurants, dishes] = await Promise.all([
     db.query<RestaurantRow>(`SELECT ${RESTAURANT_COLUMNS} FROM restaurants WHERE city = $1`, [profile.city]),
@@ -131,7 +132,6 @@ export async function searchDishes({ db, now }: Context, userId: string, input: 
   const words = searchWords(input.text ?? "");
   const unmatched = new Set(words);
   const cuisine = input.cuisine?.trim().toLowerCase();
-  const at = now();
   let hidden = 0;
   type Shown = ReturnType<typeof describeDish>;
   const bySort = (a: Shown, b: Shown) =>
@@ -140,7 +140,7 @@ export async function searchDishes({ db, now }: Context, userId: string, input: 
     : b.rating - a.rating;
 
   const results = restaurants.rows.flatMap((row) => {
-    const restaurant = describeRestaurant(row, profile, at);
+    const restaurant = describeRestaurant(row, profile, context);
     if (!restaurant.open_now && !input.include_closed) return [];
     if (row.rating < (input.min_rating ?? 0)) return [];
     const travel = travelMinutes(row, userLocation(profile));
@@ -201,7 +201,8 @@ export async function searchDishes({ db, now }: Context, userId: string, input: 
   };
 }
 
-export async function getMenu({ db, now }: Context, userId: string, restaurantId: string, extra: ExtraRules = {}) {
+export async function getMenu(context: Context, userId: string, restaurantId: string, extra: ExtraRules = {}) {
+  const { db } = context;
   const { profile, rules } = await loadRules(db, userId, extra);
   const { rows } = await db.query<RestaurantRow>(
     `SELECT ${RESTAURANT_COLUMNS} FROM restaurants WHERE id = $1 AND city = $2`,
@@ -218,7 +219,7 @@ export async function getMenu({ db, now }: Context, userId: string, restaurantId
   const travel = travelMinutes(restaurant, userLocation(profile));
   const safe = dishes.rows.filter((dish) => checkDish(dish, rules) === null);
   return {
-    restaurant: describeRestaurant(restaurant, profile, now()),
+    restaurant: describeRestaurant(restaurant, profile, context),
     rules,
     hidden_by_safety: dishes.rows.length - safe.length,
     dishes: safe.map((dish) => ({

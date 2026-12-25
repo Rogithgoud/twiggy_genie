@@ -4,18 +4,18 @@ d0002,r001,Goan Prawn Curry,Coastal,nonveg,false,1,shellfish,315,24,3.8,true
 d0003,r001,Fish Fry Tawa,Coastal,nonveg,false,1,fish,290,21,4,true
 d0004,r001,Steamed Red Rice,Coastal,veg,true,0,,70,10,4,true
 d0005,r001,Kerala Fish Moilee,Coastal,nonveg,false,1,fish;mustard,290,26,3.4,true
-d0006,r001,Prawn Ghee Roast,Coastal,nonveg,false,3,dairy;shellfish,350,23,4.5,true
-d0007,r001,Chicken Xacuti,Coastal,nonveg,false,2,NOT_DECLARED,325,28,4.6,true
-d0008,r001,Egg Roast Kerala Style,Coastal,egg,false,2,egg,160,15,3.2,false
-d0009,r001,Crab Masala,Coastal,nonveg,false,2,shellfish,405,39,4.5,false
+d0006,r001,Prawn Ghee Roast,Coastal,nonveg,false,5,dairy;shellfish,350,23,4.5,true
+d0007,r001,Chicken Xacuti,Coastal,nonveg,false,3,NOT_DECLARED,325,28,4.6,true
+d0008,r001,Egg Roast Kerala Style,Coastal,egg,false,3,egg,160,15,3.2,false
+d0009,r001,Crab Masala,Coastal,nonveg,false,3,shellfish,405,39,4.5,false
 d0010,r001,Prawn Pulao,Coastal,nonveg,false,1,dairy;shellfish,300,23,3.4,true
 d0011,r001,Tofu Coconut Curry,Coastal,veg,false,1,soy,215,19,4.2,true
-d0012,r001,Malabar Fish Curry,Coastal,nonveg,false,2,fish,290,26,3.5,false
+d0012,r001,Malabar Fish Curry,Coastal,nonveg,false,3,fish,290,26,3.5,false
 d0013,r001,Masala Dosa,South Indian,veg,false,1,dairy;mustard,110,11,4.1,true
 d0014,r001,Idli Sambar,South Indian,veg,false,1,gluten;mustard,75,9,3.5,true
 d0015,r001,Medu Vada,South Indian,veg,false,1,,80,12,4.1,true
 d0016,r001,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,105,8,4.6,true
-d0017,r001,Chicken Chettinad,South Indian,nonveg,false,3,,275,28,4.7,true
+d0017,r001,Chicken Chettinad,South Indian,nonveg,false,5,,275,28,4.7,true
 d0018,r001,Podi Idli,South Indian,veg,true,1,dairy;gluten;sesame,85,11,3.3,true
 d0019,r001,Egg Dosa,South Indian,egg,false,1,NOT_DECLARED,115,11,3.6,true
 d0020,r001,Mishti Doi,Desserts,veg,true,0,dairy,75,3,3.7,true
@@ -24,7 +24,7 @@ d0022,r001,Kulfi Malai,Desserts,veg,true,0,dairy;tree_nut,85,3,4.8,true
 d0023,r001,Filter Coffee,Beverages,veg,true,0,dairy,45,6,4.1,true
 d0024,r001,Watermelon Juice,Beverages,veg,true,0,,85,5,4.5,true
 d0025,r001,Pineapple Juice,Beverages,veg,true,0,,80,6,3.7,true
-d0026,r002,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,385,29,3.2,false
+d0026,r002,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,385,29,3.2,false
 d0027,r002,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,530,41,3.8,true
 d0028,r002,Veg Dum Biryani,Mughlai,veg,false,1,dairy,285,25,3.3,true
 d0029,r002,Egg Biryani,Mughlai,egg,false,1,dairy;egg,265,24,4.3,true
@@ -39,9 +39,9 @@ d0037,r002,Jain Paneer Korma,Mughlai,veg,true,1,dairy;tree_nut,340,29,4.2,true
 d0038,r002,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,210,14,3.7,true
 d0039,r002,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,215,17,4.4,true
 d0040,r002,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,275,18,4.7,true
-d0041,r002,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,315,16,4.2,true
+d0041,r002,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,315,16,4.2,true
 d0042,r002,Veg Steamed Momos,Chinese,veg,false,1,gluten;soy,150,16,3.5,true
-d0043,r002,Chilli Fish,Chinese,nonveg,false,2,egg;fish;gluten;soy,410,17,4.2,true
+d0043,r002,Chilli Fish,Chinese,nonveg,false,3,egg;fish;gluten;soy,410,17,4.2,true
 d0044,r002,Jain Hakka Noodles,Chinese,veg,true,1,gluten;soy,225,17,3.4,true
 d0045,r002,Sandesh,Desserts,veg,true,0,dairy;tree_nut,110,4,4.2,true
 d0046,r002,Mango Fruit Cream,Desserts,veg,true,0,dairy;tree_nut,160,5,4.8,true
@@ -57,11 +57,11 @@ d0055,r003,Dal Makhani,North Indian,veg,false,1,dairy,235,21,3.9,true
 d0056,r003,Chole Bhature,North Indian,veg,false,1,dairy;gluten,175,15,4.4,true
 d0057,r003,Dal Tadka,North Indian,veg,false,1,dairy;gluten,190,17,4.3,true
 d0058,r003,Aloo Gobi,North Indian,veg,false,1,,170,21,4.5,true
-d0059,r003,Kadai Paneer,North Indian,veg,false,2,dairy,265,23,3.4,true
-d0060,r003,Kadai Chicken,North Indian,nonveg,false,2,,290,26,3.4,true
+d0059,r003,Kadai Paneer,North Indian,veg,false,3,dairy,265,23,3.4,true
+d0060,r003,Kadai Chicken,North Indian,nonveg,false,3,,290,26,3.4,true
 d0061,r003,Palak Paneer,North Indian,veg,false,1,dairy,240,21,3.9,true
 d0062,r003,Egg Curry,North Indian,egg,false,1,egg,210,22,4.6,false
-d0063,r003,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,305,26,3.9,true
+d0063,r003,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,305,26,3.9,true
 d0064,r003,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,415,35,3.5,true
 d0065,r003,Veg Dum Biryani,Mughlai,veg,false,1,dairy,210,30,4,true
 d0066,r003,Egg Biryani,Mughlai,egg,false,1,dairy;egg,225,29,3.4,true
@@ -99,7 +99,7 @@ d0097,r004,Shrikhand,Desserts,veg,true,0,dairy;tree_nut,110,3,4,true
 d0098,r004,Masala Chai,Beverages,veg,false,0,dairy,50,6,4.3,true
 d0099,r004,Aam Panna,Beverages,veg,true,0,,90,3,4.9,true
 d0100,r004,Falooda,Beverages,veg,true,0,dairy;gluten;tree_nut,155,5,4.6,true
-d0101,r005,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,290,27,4.2,true
+d0101,r005,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,290,27,4.2,true
 d0102,r005,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,395,35,3.4,true
 d0103,r005,Veg Dum Biryani,Mughlai,veg,false,1,dairy,230,25,4.5,true
 d0104,r005,Egg Biryani,Mughlai,egg,false,1,dairy;egg,230,29,3.5,true
@@ -108,13 +108,13 @@ d0106,r005,Paneer Pasanda,Mughlai,veg,false,0,dairy;tree_nut,300,29,3.3,true
 d0107,r005,Lucknowi Chicken Biryani,Mughlai,nonveg,false,0,dairy,325,31,4.1,true
 d0108,r005,Paneer Biryani,Mughlai,veg,false,1,NOT_DECLARED,250,27,4.7,true
 d0109,r005,Chicken Changezi,Mughlai,nonveg,false,1,dairy;tree_nut,330,35,4,true
-d0110,r005,Mirchi Ka Salan,Mughlai,veg,false,3,peanut;sesame,165,20,3.4,true
+d0110,r005,Mirchi Ka Salan,Mughlai,veg,false,5,peanut;sesame,165,20,3.4,true
 d0111,r005,Galouti Kebab,Mughlai,nonveg,false,0,dairy;tree_nut,345,35,4.6,true
 d0112,r005,Kathal Biryani,Mughlai,veg,false,1,dairy,240,36,3.8,false
 d0113,r005,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,190,14,4.6,true
 d0114,r005,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,180,13,4.9,true
 d0115,r005,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,215,13,4.6,true
-d0116,r005,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,285,19,4.5,true
+d0116,r005,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,285,19,4.5,true
 d0117,r005,Veg Manchurian Gravy,Chinese,veg,false,1,gluten;soy,205,21,4.7,true
 d0118,r005,Burnt Garlic Rice,Chinese,veg,false,0,gluten;soy,190,12,4.7,true
 d0119,r005,Chicken Spring Roll,Chinese,nonveg,false,0,gluten;soy,195,18,4.9,true
@@ -130,7 +130,7 @@ d0128,r006,Medu Vada,South Indian,veg,false,1,,100,9,4.6,true
 d0129,r006,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,125,9,3.3,true
 d0130,r006,Plain Dosa,South Indian,veg,true,0,,95,9,4,true
 d0131,r006,Steamed Idli,South Indian,veg,true,0,,65,9,3.9,true
-d0132,r006,Mysore Masala Dosa,South Indian,veg,false,2,dairy;mustard,160,11,3.9,false
+d0132,r006,Mysore Masala Dosa,South Indian,veg,false,3,dairy;mustard,160,11,3.9,false
 d0133,r006,Ven Pongal,South Indian,veg,false,1,dairy;tree_nut,115,12,3.5,true
 d0134,r006,Tamarind Rice,South Indian,veg,true,1,gluten;mustard;peanut;sesame,140,10,4.5,true
 d0135,r006,Podi Idli,South Indian,veg,true,1,dairy;gluten;sesame,120,11,4.8,true
@@ -139,7 +139,7 @@ d0137,r006,Rava Upma,South Indian,veg,false,1,gluten;mustard;tree_nut,100,10,4.2
 d0138,r006,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,205,13,3.8,true
 d0139,r006,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,195,17,4.6,true
 d0140,r006,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,240,18,3.4,true
-d0141,r006,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,300,17,4.8,true
+d0141,r006,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,300,17,4.8,true
 d0142,r006,Sweet Corn Soup,Chinese,veg,false,1,,140,10,4,true
 d0143,r006,Garlic Prawns,Chinese,nonveg,false,0,dairy;gluten;shellfish;soy,405,19,3.5,true
 d0144,r006,Chicken Steamed Momos,Chinese,nonveg,false,1,gluten;soy,180,17,3.3,true
@@ -155,9 +155,9 @@ d0153,r007,Medu Vada,South Indian,veg,false,1,,90,12,3.5,true
 d0154,r007,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,105,9,3.7,true
 d0155,r007,Plain Dosa,South Indian,veg,true,0,,85,11,4.2,true
 d0156,r007,Egg Dosa,South Indian,egg,false,1,egg,130,12,3.2,true
-d0157,r007,Gongura Mutton,South Indian,nonveg,false,3,,370,41,4.3,false
-d0158,r007,Andhra Chicken Fry,South Indian,nonveg,false,3,,295,24,3.8,true
-d0159,r007,Pepper Chicken Dry,South Indian,nonveg,false,2,,280,24,3.7,true
+d0157,r007,Gongura Mutton,South Indian,nonveg,false,5,,370,41,4.3,false
+d0158,r007,Andhra Chicken Fry,South Indian,nonveg,false,5,,295,24,3.8,true
+d0159,r007,Pepper Chicken Dry,South Indian,nonveg,false,3,,280,24,3.7,true
 d0160,r007,Onion Uttapam,South Indian,veg,false,1,,120,15,3.9,true
 d0161,r007,Pesarattu,South Indian,veg,false,1,,115,14,4.1,true
 d0162,r007,Steamed Idli,South Indian,veg,true,0,,60,9,4,true
@@ -184,7 +184,7 @@ d0182,r008,Ghee Roast Dosa,South Indian,veg,true,0,dairy,155,13,3.6,false
 d0183,r008,Kothu Parotta Egg,South Indian,egg,false,1,egg;gluten,220,16,4.1,true
 d0184,r008,Coconut Rice,South Indian,veg,true,1,mustard;tree_nut,160,11,4.4,true
 d0185,r008,Lemon Rice,South Indian,veg,true,1,gluten;mustard;peanut,135,14,4.5,true
-d0186,r008,Chicken Chettinad,South Indian,nonveg,false,3,,400,35,4.5,true
+d0186,r008,Chicken Chettinad,South Indian,nonveg,false,5,,400,35,4.5,true
 d0187,r008,Tamarind Rice,South Indian,veg,true,1,gluten;mustard;peanut;sesame,135,11,4.5,true
 d0188,r008,Butter Chicken,North Indian,nonveg,false,1,dairy;tree_nut,405,26,3.2,true
 d0189,r008,Paneer Butter Masala,North Indian,veg,false,1,dairy;tree_nut,320,23,3.8,true
@@ -202,15 +202,15 @@ d0200,r008,Salted Lassi,Beverages,veg,true,0,dairy,95,4,4.1,true
 d0201,r009,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,190,18,3.4,true
 d0202,r009,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,195,13,3.9,true
 d0203,r009,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,210,15,4,true
-d0204,r009,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,300,20,4.5,false
-d0205,r009,Chilli Paneer,Chinese,veg,false,2,dairy;gluten;soy,250,18,3.5,true
+d0204,r009,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,300,20,4.5,false
+d0205,r009,Chilli Paneer,Chinese,veg,false,3,dairy;gluten;soy,250,18,3.5,true
 d0206,r009,Chicken Hakka Noodles,Chinese,nonveg,false,1,gluten;soy,225,16,4.5,true
 d0207,r009,Veg Steamed Momos,Chinese,veg,false,1,gluten;soy,140,17,3.3,true
-d0208,r009,Schezwan Fried Rice,Chinese,veg,false,3,gluten;soy,210,14,3.9,true
+d0208,r009,Schezwan Fried Rice,Chinese,veg,false,5,gluten;soy,210,14,3.9,true
 d0209,r009,Jain Fried Rice,Chinese,veg,true,1,gluten;soy,205,17,3.9,true
-d0210,r009,Dragon Chicken,Chinese,nonveg,false,3,egg;gluten;soy;tree_nut,315,19,3.4,true
-d0211,r009,Chilli Mushroom,Chinese,veg,false,2,NOT_DECLARED,245,19,3.8,true
-d0212,r009,Hot and Sour Soup,Chinese,veg,false,2,gluten;soy,140,10,3.3,true
+d0210,r009,Dragon Chicken,Chinese,nonveg,false,5,egg;gluten;soy;tree_nut,315,19,3.4,true
+d0211,r009,Chilli Mushroom,Chinese,veg,false,3,NOT_DECLARED,245,19,3.8,true
+d0212,r009,Hot and Sour Soup,Chinese,veg,false,3,gluten;soy,140,10,3.3,true
 d0213,r009,Butter Chicken,North Indian,nonveg,false,1,dairy;tree_nut,355,24,3.3,true
 d0214,r009,Paneer Butter Masala,North Indian,veg,false,1,dairy;tree_nut,295,27,3.7,true
 d0215,r009,Butter Naan,North Indian,veg,true,0,dairy;gluten,60,10,4.5,true
@@ -227,21 +227,21 @@ d0225,r009,Masala Chaas,Beverages,veg,true,1,dairy,65,4,4.3,true
 d0226,r010,Veg Hakka Noodles,Chinese,veg,false,1,NOT_DECLARED,185,15,4.6,true
 d0227,r010,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,195,15,4.9,true
 d0228,r010,Chicken Fried Rice,Chinese,nonveg,false,1,NOT_DECLARED,225,16,3.4,true
-d0229,r010,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,315,17,4.7,true
-d0230,r010,Chilli Paneer,Chinese,veg,false,2,dairy;gluten;soy,270,18,4.9,false
-d0231,r010,Chilli Fish,Chinese,nonveg,false,2,egg;fish;gluten;soy,365,18,3.4,true
+d0229,r010,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,315,17,4.7,true
+d0230,r010,Chilli Paneer,Chinese,veg,false,3,dairy;gluten;soy,270,18,4.9,false
+d0231,r010,Chilli Fish,Chinese,nonveg,false,3,egg;fish;gluten;soy,365,18,3.4,true
 d0232,r010,Chicken Steamed Momos,Chinese,nonveg,false,1,gluten;soy,185,13,4,true
 d0233,r010,Chicken Manchurian,Chinese,nonveg,false,1,egg;gluten;soy,310,19,4.6,true
 d0234,r010,Veg Spring Roll,Chinese,veg,false,0,gluten;soy,180,16,3.8,true
 d0235,r010,Jain Fried Rice,Chinese,veg,true,1,gluten;soy,205,12,4.3,true
-d0236,r010,Hot and Sour Soup,Chinese,veg,false,2,NOT_DECLARED,140,12,3.4,true
+d0236,r010,Hot and Sour Soup,Chinese,veg,false,3,NOT_DECLARED,140,12,3.4,true
 d0237,r010,Prawn Fried Rice,Chinese,nonveg,false,0,egg;gluten;shellfish;soy,325,17,4.6,true
 d0238,r010,Butter Chicken,North Indian,nonveg,false,1,dairy;tree_nut,375,26,4.5,true
 d0239,r010,Paneer Butter Masala,North Indian,veg,false,1,dairy;tree_nut,310,22,4.3,true
 d0240,r010,Butter Naan,North Indian,veg,true,0,dairy;gluten,60,12,3.6,true
 d0241,r010,Tandoori Roti,North Indian,veg,true,0,gluten,35,8,3.2,true
 d0242,r010,Bhindi Masala,North Indian,veg,false,1,,220,19,4.3,true
-d0243,r010,Kadai Paneer,North Indian,veg,false,2,dairy,310,23,3.7,true
+d0243,r010,Kadai Paneer,North Indian,veg,false,3,dairy,310,23,3.7,true
 d0244,r010,Jeera Rice,North Indian,veg,true,0,NOT_DECLARED,155,12,4,true
 d0245,r010,Gulab Jamun,Desserts,veg,true,0,dairy;gluten,85,4,4.7,true
 d0246,r010,Chocolate Brownie,Desserts,egg,false,0,dairy;egg;gluten;soy;tree_nut,155,5,4.2,true
@@ -264,10 +264,10 @@ d0262,r011,Set Dosa,South Indian,veg,true,0,,135,14,4.9,true
 d0263,r011,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,215,18,3.7,true
 d0264,r011,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,215,12,4.2,true
 d0265,r011,Chicken Fried Rice,Chinese,nonveg,false,1,NOT_DECLARED,270,13,3.3,true
-d0266,r011,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,315,15,3.7,true
+d0266,r011,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,315,15,3.7,true
 d0267,r011,Chicken Spring Roll,Chinese,nonveg,false,0,gluten;soy,235,17,4.2,true
 d0268,r011,Veg Steamed Momos,Chinese,veg,false,1,gluten;soy,155,17,4.8,true
-d0269,r011,Jain Chilli Paneer,Chinese,veg,true,2,dairy;gluten;soy,300,20,4.8,true
+d0269,r011,Jain Chilli Paneer,Chinese,veg,true,3,dairy;gluten;soy,300,20,4.8,true
 d0270,r011,Coconut Jaggery Modak,Desserts,veg,true,0,,110,9,3.3,false
 d0271,r011,Shahi Tukda,Desserts,veg,true,0,dairy;gluten;tree_nut,160,9,3.8,true
 d0272,r011,Gulab Jamun,Desserts,veg,true,0,dairy;gluten,90,4,3.5,true
@@ -279,12 +279,12 @@ d0277,r012,Goan Prawn Curry,Coastal,nonveg,false,1,shellfish,375,27,4.8,true
 d0278,r012,Fish Fry Tawa,Coastal,nonveg,false,1,fish,320,20,4.3,true
 d0279,r012,Steamed Red Rice,Coastal,veg,true,0,,85,9,4,true
 d0280,r012,Pumpkin Erissery,Coastal,veg,true,1,mustard,175,18,4.5,true
-d0281,r012,Chicken Ghee Roast,Coastal,nonveg,false,3,dairy,370,25,3.2,true
+d0281,r012,Chicken Ghee Roast,Coastal,nonveg,false,5,dairy,370,25,3.2,true
 d0282,r012,Tofu Coconut Curry,Coastal,veg,false,1,soy,240,17,4.8,true
 d0283,r012,Prawn Koliwada,Coastal,nonveg,false,1,shellfish,400,17,4.1,true
 d0284,r012,Rava Fish Fry,Coastal,nonveg,false,1,fish;gluten,340,19,4.8,true
 d0285,r012,Cabbage Thoran,Coastal,veg,true,1,mustard,150,15,4.5,true
-d0286,r012,Prawn Ghee Roast,Coastal,nonveg,false,3,dairy;shellfish,390,22,3.8,true
+d0286,r012,Prawn Ghee Roast,Coastal,nonveg,false,5,dairy;shellfish,390,22,3.8,true
 d0287,r012,Prawn Pulao,Coastal,nonveg,false,1,dairy;shellfish,330,25,3.5,true
 d0288,r012,Masala Dosa,South Indian,veg,false,1,dairy;mustard,130,13,3.4,true
 d0289,r012,Idli Sambar,South Indian,veg,false,1,gluten;mustard,80,8,3.9,true
@@ -292,7 +292,7 @@ d0290,r012,Medu Vada,South Indian,veg,false,1,NOT_DECLARED,90,11,4.7,true
 d0291,r012,Curd Rice,South Indian,veg,false,1,NOT_DECLARED,115,8,3.7,true
 d0292,r012,Tomato Rasam,South Indian,veg,false,1,gluten;mustard,80,8,3.8,true
 d0293,r012,Ven Pongal,South Indian,veg,false,1,dairy;tree_nut,105,12,4,true
-d0294,r012,Gongura Mutton,South Indian,nonveg,false,3,,400,35,3.5,false
+d0294,r012,Gongura Mutton,South Indian,nonveg,false,5,,400,35,3.5,false
 d0295,r012,Mishti Doi,Desserts,veg,true,0,dairy,90,3,3.3,true
 d0296,r012,Rasgulla,Desserts,veg,true,0,dairy;gluten,90,4,3.3,true
 d0297,r012,Coconut Ladoo,Desserts,veg,true,0,dairy,90,3,3.2,true
@@ -336,7 +336,7 @@ d0334,r014,Aloo Gobi,North Indian,veg,false,1,,225,17,3.9,true
 d0335,r014,Rajma Chawal,North Indian,veg,false,1,,210,15,3.3,false
 d0336,r014,Mix Veg Curry,North Indian,veg,false,0,dairy,240,19,4.6,true
 d0337,r014,Dal Tadka,North Indian,veg,false,1,dairy;gluten,225,17,4.2,true
-d0338,r014,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,380,32,3.2,false
+d0338,r014,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,380,32,3.2,false
 d0339,r014,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,505,44,3.5,false
 d0340,r014,Veg Dum Biryani,Mughlai,veg,false,1,dairy,275,26,4.5,true
 d0341,r014,Egg Biryani,Mughlai,egg,false,1,dairy;egg,280,27,4.9,true
@@ -354,12 +354,12 @@ d0352,r015,Idli Sambar,South Indian,veg,false,1,gluten;mustard,90,8,4,true
 d0353,r015,Medu Vada,South Indian,veg,false,1,,105,9,3.5,true
 d0354,r015,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,125,9,4.2,false
 d0355,r015,Plain Dosa,South Indian,veg,true,0,,90,12,3.5,true
-d0356,r015,Rava Dosa,South Indian,veg,true,2,dairy;gluten,140,12,4.9,false
-d0357,r015,Andhra Chicken Fry,South Indian,nonveg,false,3,,300,23,3.7,false
+d0356,r015,Rava Dosa,South Indian,veg,true,3,dairy;gluten,140,12,4.9,false
+d0357,r015,Andhra Chicken Fry,South Indian,nonveg,false,5,,300,23,3.7,false
 d0358,r015,Pesarattu,South Indian,veg,false,1,,130,12,3.5,true
-d0359,r015,Chicken 65,South Indian,nonveg,false,3,dairy;egg,275,21,3.2,true
+d0359,r015,Chicken 65,South Indian,nonveg,false,5,dairy;egg,275,21,3.2,true
 d0360,r015,Kothu Parotta Egg,South Indian,egg,false,1,egg;gluten,195,17,4.9,true
-d0361,r015,Pepper Chicken Dry,South Indian,nonveg,false,2,,340,20,3.9,true
+d0361,r015,Pepper Chicken Dry,South Indian,nonveg,false,3,,340,20,3.9,true
 d0362,r015,Coconut Rice,South Indian,veg,true,1,mustard;tree_nut,140,13,3.9,true
 d0363,r015,Pav Bhaji,Street Food,veg,false,1,dairy;gluten,175,15,4,true
 d0364,r015,Vada Pav,Street Food,veg,false,1,dairy;gluten;mustard;peanut,50,6,3.8,true
@@ -375,7 +375,7 @@ d0373,r015,Filter Coffee,Beverages,veg,true,0,dairy,60,5,3.7,true
 d0374,r015,Masala Chai,Beverages,veg,false,0,dairy,45,4,4.5,true
 d0375,r015,Badam Milk,Beverages,veg,true,0,dairy;tree_nut,110,4,4.6,true
 d0376,r016,Bengali Fish Curry,Bengali,nonveg,false,1,fish;mustard,280,29,3.8,true
-d0377,r016,Kosha Mangsho,Bengali,nonveg,false,2,dairy;mustard,365,38,3.7,true
+d0377,r016,Kosha Mangsho,Bengali,nonveg,false,3,dairy;mustard,365,38,3.7,true
 d0378,r016,Luchi,Bengali,veg,true,0,dairy;gluten,55,12,3.4,true
 d0379,r016,Kolkata Chicken Biryani,Bengali,nonveg,false,0,dairy;egg,250,34,3.6,false
 d0380,r016,Kolkata Mutton Biryani,Bengali,nonveg,false,0,dairy;egg,365,35,3.8,true
@@ -389,8 +389,8 @@ d0387,r016,Dimer Dalna,Bengali,egg,false,1,egg;mustard,175,20,4,true
 d0388,r016,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,170,18,3.3,true
 d0389,r016,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,160,16,3.7,true
 d0390,r016,Chicken Fried Rice,Chinese,nonveg,false,1,NOT_DECLARED,185,17,4.7,true
-d0391,r016,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,240,21,3.9,true
-d0392,r016,Chilli Paneer,Chinese,veg,false,2,dairy;gluten;soy,235,15,3.3,true
+d0391,r016,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,240,21,3.9,true
+d0392,r016,Chilli Paneer,Chinese,veg,false,3,dairy;gluten;soy,235,15,3.3,true
 d0393,r016,Chicken Spring Roll,Chinese,nonveg,false,0,gluten;soy,170,18,3.4,true
 d0394,r016,Jain Fried Rice,Chinese,veg,true,1,gluten;soy,175,17,3.4,true
 d0395,r016,Jalebi,Desserts,veg,true,0,dairy;gluten,75,8,4.6,true
@@ -429,11 +429,11 @@ d0427,r018,Idli Sambar,South Indian,veg,false,1,gluten;mustard,100,8,4.6,true
 d0428,r018,Medu Vada,South Indian,veg,false,1,,105,10,3.5,true
 d0429,r018,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,130,8,4.9,true
 d0430,r018,Plain Dosa,South Indian,veg,true,0,,110,11,4.2,true
-d0431,r018,Chicken Chettinad,South Indian,nonveg,false,3,,365,31,3.6,true
-d0432,r018,Andhra Chicken Fry,South Indian,nonveg,false,3,,360,26,3.7,false
-d0433,r018,Chicken 65,South Indian,nonveg,false,3,dairy;egg,320,21,3.6,true
+d0431,r018,Chicken Chettinad,South Indian,nonveg,false,5,,365,31,3.6,true
+d0432,r018,Andhra Chicken Fry,South Indian,nonveg,false,5,,360,26,3.7,false
+d0433,r018,Chicken 65,South Indian,nonveg,false,5,dairy;egg,320,21,3.6,true
 d0434,r018,Onion Uttapam,South Indian,veg,false,1,,155,13,3.4,true
-d0435,r018,Rava Dosa,South Indian,veg,true,2,dairy;gluten,160,14,4.7,true
+d0435,r018,Rava Dosa,South Indian,veg,true,3,dairy;gluten,160,14,4.7,true
 d0436,r018,Lemon Rice,South Indian,veg,true,1,gluten;mustard;peanut,140,14,4.2,true
 d0437,r018,Podi Idli,South Indian,veg,true,1,dairy;gluten;sesame,120,12,3.3,true
 d0438,r018,Butter Chicken,North Indian,nonveg,false,1,dairy;tree_nut,425,29,3.4,true
@@ -459,7 +459,7 @@ d0457,r019,Paneer Pakoda,Street Food,veg,true,1,dairy,130,14,3.8,true
 d0458,r019,Sev Puri,Street Food,veg,false,1,gluten,70,6,4.7,true
 d0459,r019,Aloo Tikki Chaat,Street Food,veg,false,1,dairy,90,10,3.3,false
 d0460,r019,Veg Grilled Sandwich,Street Food,veg,false,1,dairy;gluten,110,12,4.2,true
-d0461,r019,Mirchi Bajji,Street Food,veg,true,3,gluten,70,12,3.5,true
+d0461,r019,Mirchi Bajji,Street Food,veg,true,5,gluten,70,12,3.5,true
 d0462,r019,Masala Corn Cup,Street Food,veg,true,1,dairy,70,5,3.7,true
 d0463,r019,Butter Chicken,North Indian,nonveg,false,1,dairy;tree_nut,285,31,4.3,true
 d0464,r019,Paneer Butter Masala,North Indian,veg,false,1,dairy;tree_nut,220,26,4.2,true
@@ -475,7 +475,7 @@ d0473,r019,Masala Chai,Beverages,veg,false,0,dairy,35,6,4.3,true
 d0474,r019,Sweet Lassi,Beverages,veg,true,0,dairy,70,4,3.7,true
 d0475,r019,Jaljeera,Beverages,veg,true,0,,50,4,3.2,true
 d0476,r020,Bengali Fish Curry,Bengali,nonveg,false,1,fish;mustard,325,29,4.6,true
-d0477,r020,Kosha Mangsho,Bengali,nonveg,false,2,dairy;mustard,450,34,3.3,true
+d0477,r020,Kosha Mangsho,Bengali,nonveg,false,3,dairy;mustard,450,34,3.3,true
 d0478,r020,Luchi,Bengali,veg,true,0,dairy;gluten,60,12,4.6,true
 d0479,r020,Kolkata Chicken Biryani,Bengali,nonveg,false,0,dairy;egg,330,30,3.4,true
 d0480,r020,Jain Cholar Dal,Bengali,veg,true,0,dairy;gluten,180,17,3.8,true
@@ -489,8 +489,8 @@ d0487,r020,Fish Fry Kolkata Style,Bengali,nonveg,false,1,dairy;egg;fish;gluten,2
 d0488,r020,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,190,15,3.9,true
 d0489,r020,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,180,12,4.5,true
 d0490,r020,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,230,17,4.3,true
-d0491,r020,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,275,20,4.8,true
-d0492,r020,Chilli Fish,Chinese,nonveg,false,2,egg;fish;gluten;soy,350,17,3.4,true
+d0491,r020,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,275,20,4.8,true
+d0492,r020,Chilli Fish,Chinese,nonveg,false,3,egg;fish;gluten;soy,350,17,3.4,true
 d0493,r020,Chicken Manchurian,Chinese,nonveg,false,1,egg;gluten;soy,270,16,4.9,true
 d0494,r020,Garlic Prawns,Chinese,nonveg,false,0,dairy;gluten;shellfish;soy,355,17,3.5,true
 d0495,r020,Double Ka Meetha,Desserts,veg,true,0,dairy;gluten;tree_nut,140,8,4.9,true
@@ -505,19 +505,19 @@ d0503,r021,Medu Vada,South Indian,veg,false,1,,110,10,4.8,true
 d0504,r021,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,130,9,4.3,true
 d0505,r021,Plain Dosa,South Indian,veg,true,0,,110,10,3.4,false
 d0506,r021,Egg Dosa,South Indian,egg,false,1,egg,145,14,4.8,true
-d0507,r021,Andhra Chicken Fry,South Indian,nonveg,false,3,,335,20,4.5,true
-d0508,r021,Gongura Mutton,South Indian,nonveg,false,3,,440,38,3.4,true
+d0507,r021,Andhra Chicken Fry,South Indian,nonveg,false,5,,335,20,4.5,true
+d0508,r021,Gongura Mutton,South Indian,nonveg,false,5,,440,38,3.4,true
 d0509,r021,Rava Upma,South Indian,veg,false,1,gluten;mustard;tree_nut,100,9,3.3,true
-d0510,r021,Chicken Chettinad,South Indian,nonveg,false,3,,370,31,3.9,true
+d0510,r021,Chicken Chettinad,South Indian,nonveg,false,5,,370,31,3.9,true
 d0511,r021,Podi Idli,South Indian,veg,true,1,dairy;gluten;sesame,120,12,3.4,true
 d0512,r021,Jain Tomato Uttapam,South Indian,veg,true,1,,145,12,3.4,true
 d0513,r021,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,230,18,3.4,true
 d0514,r021,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,210,14,4.9,true
 d0515,r021,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,240,18,3.5,false
-d0516,r021,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,335,20,3.3,true
-d0517,r021,Chilli Garlic Noodles,Chinese,veg,false,2,gluten;soy,230,16,4.5,false
+d0516,r021,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,335,20,3.3,true
+d0517,r021,Chilli Garlic Noodles,Chinese,veg,false,3,gluten;soy,230,16,4.5,false
 d0518,r021,Paneer Fried Momos,Chinese,veg,false,1,dairy;gluten;soy,205,18,3.9,true
-d0519,r021,Jain Chilli Paneer,Chinese,veg,true,2,dairy;gluten;soy,305,17,4.7,false
+d0519,r021,Jain Chilli Paneer,Chinese,veg,true,3,dairy;gluten;soy,305,17,4.7,false
 d0520,r021,Shrikhand,Desserts,veg,true,0,dairy;tree_nut,115,3,3.7,true
 d0521,r021,Shahi Tukda,Desserts,veg,true,0,dairy;gluten;tree_nut,160,9,3.6,true
 d0522,r021,Jalebi,Desserts,veg,true,0,dairy;gluten,110,8,4.8,true
@@ -535,7 +535,7 @@ d0533,r022,Malabar Parotta,South Indian,veg,true,0,gluten,55,11,3.8,true
 d0534,r022,Egg Dosa,South Indian,egg,false,1,egg,140,11,3.5,true
 d0535,r022,Rava Upma,South Indian,veg,false,1,gluten;mustard;tree_nut,90,10,4,true
 d0536,r022,Steamed Idli,South Indian,veg,true,0,,65,8,4,true
-d0537,r022,Mysore Masala Dosa,South Indian,veg,false,2,dairy;mustard,150,13,4.8,true
+d0537,r022,Mysore Masala Dosa,South Indian,veg,false,3,dairy;mustard,150,13,4.8,true
 d0538,r022,Pav Bhaji,Street Food,veg,false,1,dairy;gluten,170,13,3.5,true
 d0539,r022,Vada Pav,Street Food,veg,false,1,dairy;gluten;mustard;peanut,55,7,3.6,true
 d0540,r022,Pani Puri,Street Food,veg,false,1,gluten,80,5,3.8,true
@@ -551,16 +551,16 @@ d0549,r022,Masala Chai,Beverages,veg,false,0,dairy,40,6,3.2,true
 d0550,r022,Sweet Lassi,Beverages,veg,true,0,dairy,100,4,3.9,false
 d0551,r023,Kanda Poha,Maharashtrian,veg,false,1,NOT_DECLARED,100,10,4.8,true
 d0552,r023,Sabudana Khichdi,Maharashtrian,veg,false,1,dairy;peanut,150,14,4.6,true
-d0553,r023,Kolhapuri Chicken,Maharashtrian,nonveg,false,3,peanut;sesame,400,25,3.5,true
+d0553,r023,Kolhapuri Chicken,Maharashtrian,nonveg,false,5,peanut;sesame,400,25,3.5,true
 d0554,r023,Pithla Bhakri,Maharashtrian,veg,false,1,mustard,180,16,3.3,true
-d0555,r023,Veg Kolhapuri,Maharashtrian,veg,false,3,sesame,265,23,3.3,true
+d0555,r023,Veg Kolhapuri,Maharashtrian,veg,false,5,sesame,265,23,3.3,true
 d0556,r023,Puran Poli,Maharashtrian,veg,true,0,dairy;gluten,115,11,3.9,false
 d0557,r023,Batata Bhaji,Maharashtrian,veg,false,1,mustard,170,13,4.4,true
 d0558,r023,Thalipeeth,Maharashtrian,veg,false,1,dairy;sesame,130,12,4.2,true
-d0559,r023,Anda Rassa,Maharashtrian,egg,false,2,egg,215,19,4.8,true
+d0559,r023,Anda Rassa,Maharashtrian,egg,false,3,egg,215,19,4.8,true
 d0560,r023,Sabudana Vada,Maharashtrian,veg,false,1,peanut,140,12,3.9,true
 d0561,r023,Amti Dal,Maharashtrian,veg,true,1,NOT_DECLARED,165,17,4.1,true
-d0562,r023,Kolhapuri Mutton,Maharashtrian,nonveg,false,3,sesame,540,33,4.8,false
+d0562,r023,Kolhapuri Mutton,Maharashtrian,nonveg,false,5,sesame,540,33,4.8,false
 d0563,r023,Pav Bhaji,Street Food,veg,false,1,dairy;gluten,180,12,3.3,true
 d0564,r023,Vada Pav,Street Food,veg,false,1,dairy;gluten;mustard;peanut,60,7,4.4,true
 d0565,r023,Pani Puri,Street Food,veg,false,1,gluten,90,5,4.5,true
@@ -578,21 +578,21 @@ d0576,r024,Goan Fish Curry,Coastal,nonveg,false,1,fish,380,26,3.7,false
 d0577,r024,Goan Prawn Curry,Coastal,nonveg,false,1,shellfish,445,23,4.8,true
 d0578,r024,Fish Fry Tawa,Coastal,nonveg,false,1,fish,350,17,4.4,true
 d0579,r024,Steamed Red Rice,Coastal,veg,true,0,,85,8,3.6,true
-d0580,r024,Chicken Cafreal,Coastal,nonveg,false,2,,350,23,4.7,true
-d0581,r024,Chicken Xacuti,Coastal,nonveg,false,2,peanut,355,32,4,true
+d0580,r024,Chicken Cafreal,Coastal,nonveg,false,3,,350,23,4.7,true
+d0581,r024,Chicken Xacuti,Coastal,nonveg,false,3,peanut,355,32,4,true
 d0582,r024,Veg Stew Kerala Style,Coastal,veg,false,1,,210,19,3.6,true
 d0583,r024,Prawn Pulao,Coastal,nonveg,false,1,dairy;shellfish,355,27,3.8,true
-d0584,r024,Chicken Ghee Roast,Coastal,nonveg,false,3,dairy,375,25,4,true
+d0584,r024,Chicken Ghee Roast,Coastal,nonveg,false,5,dairy,375,25,4,true
 d0585,r024,Sol Kadhi,Coastal,veg,false,1,,85,5,3.7,false
 d0586,r024,Squid Butter Garlic,Coastal,nonveg,false,1,dairy;shellfish,365,21,4.1,true
-d0587,r024,Malabar Fish Curry,Coastal,nonveg,false,2,fish,385,28,3.9,true
+d0587,r024,Malabar Fish Curry,Coastal,nonveg,false,3,fish,385,28,3.9,true
 d0588,r024,Kanda Poha,Maharashtrian,veg,false,1,mustard;peanut,85,10,3.3,true
 d0589,r024,Sabudana Khichdi,Maharashtrian,veg,false,1,dairy;peanut,130,13,4.1,true
-d0590,r024,Kolhapuri Chicken,Maharashtrian,nonveg,false,3,peanut;sesame,335,29,3.6,true
+d0590,r024,Kolhapuri Chicken,Maharashtrian,nonveg,false,5,peanut;sesame,335,29,3.6,true
 d0591,r024,Surmai Fry,Maharashtrian,nonveg,false,1,fish;gluten,425,22,4.5,true
-d0592,r024,Malvani Chicken Curry,Maharashtrian,nonveg,false,2,,350,26,4.1,true
+d0592,r024,Malvani Chicken Curry,Maharashtrian,nonveg,false,3,,350,26,4.1,true
 d0593,r024,Pandhra Rassa,Maharashtrian,nonveg,false,1,sesame;tree_nut,350,37,4.7,true
-d0594,r024,Veg Kolhapuri,Maharashtrian,veg,false,3,sesame,260,21,4.4,true
+d0594,r024,Veg Kolhapuri,Maharashtrian,veg,false,5,sesame,260,21,4.4,true
 d0595,r024,Semiya Payasam,Desserts,veg,true,0,dairy;gluten;tree_nut,115,6,4.2,false
 d0596,r024,Rasmalai,Desserts,veg,true,0,dairy;tree_nut,125,5,3.9,true
 d0597,r024,Mishti Doi,Desserts,veg,true,0,dairy,95,3,3.9,true
@@ -601,12 +601,12 @@ d0599,r024,Ginger Lemon Tea,Beverages,veg,false,0,,55,6,3.9,false
 d0600,r024,Mango Lassi,Beverages,veg,true,0,dairy,120,6,4.5,true
 d0601,r025,Kanda Poha,Maharashtrian,veg,false,1,mustard;peanut,85,11,3.2,true
 d0602,r025,Sabudana Khichdi,Maharashtrian,veg,false,1,NOT_DECLARED,130,11,4,true
-d0603,r025,Kolhapuri Chicken,Maharashtrian,nonveg,false,3,peanut;sesame,350,26,4.7,true
-d0604,r025,Kolhapuri Mutton,Maharashtrian,nonveg,false,3,sesame,460,33,3.9,true
+d0603,r025,Kolhapuri Chicken,Maharashtrian,nonveg,false,5,peanut;sesame,350,26,4.7,true
+d0604,r025,Kolhapuri Mutton,Maharashtrian,nonveg,false,5,sesame,460,33,3.9,true
 d0605,r025,Surmai Fry,Maharashtrian,nonveg,false,1,fish;gluten,365,21,4.1,true
 d0606,r025,Batata Bhaji,Maharashtrian,veg,false,1,mustard,135,13,4.2,true
-d0607,r025,Tambda Rassa,Maharashtrian,nonveg,false,3,sesame,320,29,4.2,true
-d0608,r025,Anda Rassa,Maharashtrian,egg,false,2,egg,185,19,3.9,true
+d0607,r025,Tambda Rassa,Maharashtrian,nonveg,false,5,sesame,320,29,4.2,true
+d0608,r025,Anda Rassa,Maharashtrian,egg,false,3,egg,185,19,3.9,true
 d0609,r025,Zunka Bhakri,Maharashtrian,veg,false,1,mustard,150,16,3.5,true
 d0610,r025,Masale Bhat,Maharashtrian,veg,true,1,dairy;mustard;tree_nut,170,17,3.2,true
 d0611,r025,Bombil Fry,Maharashtrian,nonveg,false,1,fish;gluten,310,16,3.3,false
@@ -630,18 +630,18 @@ d0628,r026,Medu Vada,South Indian,veg,false,1,,105,12,4.2,false
 d0629,r026,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,125,7,4.6,true
 d0630,r026,Plain Dosa,South Indian,veg,true,0,,100,10,4.3,true
 d0631,r026,Podi Dosa,South Indian,veg,true,1,dairy;gluten;sesame,145,12,3.3,true
-d0632,r026,Rava Dosa,South Indian,veg,true,2,dairy;gluten,155,16,3.6,true
-d0633,r026,Andhra Chicken Fry,South Indian,nonveg,false,3,,340,20,3.5,true
-d0634,r026,Gongura Mutton,South Indian,nonveg,false,3,,440,36,4.6,true
+d0632,r026,Rava Dosa,South Indian,veg,true,3,dairy;gluten,155,16,3.6,true
+d0633,r026,Andhra Chicken Fry,South Indian,nonveg,false,5,,340,20,3.5,true
+d0634,r026,Gongura Mutton,South Indian,nonveg,false,5,,440,36,4.6,true
 d0635,r026,Podi Idli,South Indian,veg,true,1,dairy;gluten;sesame,120,11,4.1,true
 d0636,r026,Tamarind Rice,South Indian,veg,true,1,gluten;mustard;peanut;sesame,145,15,4.7,true
 d0637,r026,Malabar Parotta,South Indian,veg,true,0,gluten,60,11,4,true
 d0638,r026,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,195,16,4.1,false
 d0639,r026,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,210,16,4.4,true
 d0640,r026,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,245,17,3.5,true
-d0641,r026,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,325,17,4.4,true
+d0641,r026,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,325,17,4.4,true
 d0642,r026,Jain Hakka Noodles,Chinese,veg,true,1,gluten;soy,220,18,4.9,true
-d0643,r026,Jain Chilli Paneer,Chinese,veg,true,2,dairy;gluten;soy,305,15,4,true
+d0643,r026,Jain Chilli Paneer,Chinese,veg,true,3,dairy;gluten;soy,305,15,4,true
 d0644,r026,Veg Manchurian Gravy,Chinese,veg,false,1,gluten;soy,240,20,3.5,false
 d0645,r026,Mango Fruit Cream,Desserts,veg,true,0,dairy;tree_nut,155,4,3.3,true
 d0646,r026,Sandesh,Desserts,veg,true,0,dairy;tree_nut,105,3,3.6,false
@@ -649,7 +649,7 @@ d0647,r026,Coconut Jaggery Modak,Desserts,veg,true,0,,105,9,4.5,false
 d0648,r026,Filter Coffee,Beverages,veg,true,0,dairy,60,4,3.3,true
 d0649,r026,Masala Chai,Beverages,veg,false,0,dairy,45,5,3.6,true
 d0650,r026,Sweet Lassi,Beverages,veg,true,0,dairy,95,5,3.9,true
-d0651,r027,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,305,35,4.7,false
+d0651,r027,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,305,35,4.7,false
 d0652,r027,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,400,40,4.1,true
 d0653,r027,Veg Dum Biryani,Mughlai,veg,false,1,dairy,220,27,3.9,true
 d0654,r027,Egg Biryani,Mughlai,egg,false,1,dairy;egg,230,29,3.7,true
@@ -664,8 +664,8 @@ d0662,r027,Kathal Biryani,Mughlai,veg,false,1,dairy,245,37,3.3,true
 d0663,r027,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,180,14,3.7,true
 d0664,r027,Veg Fried Rice,Chinese,veg,false,0,NOT_DECLARED,165,17,4.5,true
 d0665,r027,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,210,15,3.3,true
-d0666,r027,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,255,19,4.2,true
-d0667,r027,Chilli Mushroom,Chinese,veg,false,2,gluten;soy,210,19,3.6,true
+d0666,r027,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,255,19,4.2,true
+d0667,r027,Chilli Mushroom,Chinese,veg,false,3,gluten;soy,210,19,3.6,true
 d0668,r027,Chicken Manchurian,Chinese,nonveg,false,1,egg;gluten;soy,280,16,4,true
 d0669,r027,Veg Manchurian Gravy,Chinese,veg,false,1,gluten;soy,195,21,4.3,false
 d0670,r027,Kheer,Desserts,veg,true,0,dairy;tree_nut,95,5,4.7,true
@@ -710,7 +710,7 @@ d0708,r029,Bun Maska,Street Food,veg,true,0,dairy;gluten,55,5,3.6,true
 d0709,r029,Jain Bhel Puri,Street Food,veg,true,1,peanut,75,7,3.3,true
 d0710,r029,Dahi Bhalla,Street Food,veg,false,1,dairy,90,5,4.5,true
 d0711,r029,Keema Pav,Street Food,nonveg,false,1,dairy;gluten,210,20,3.9,true
-d0712,r029,Mirchi Bajji,Street Food,veg,true,3,gluten,80,10,4.7,true
+d0712,r029,Mirchi Bajji,Street Food,veg,true,5,gluten,80,10,4.7,true
 d0713,r029,Butter Chicken,North Indian,nonveg,false,1,dairy;tree_nut,325,22,3.8,true
 d0714,r029,Paneer Butter Masala,North Indian,veg,false,1,dairy;tree_nut,265,21,4.8,true
 d0715,r029,Butter Naan,North Indian,veg,true,0,dairy;gluten,50,12,4.8,true
@@ -736,13 +736,13 @@ d0734,r030,Boondi Raita,North Indian,veg,true,0,NOT_DECLARED,95,6,3.6,true
 d0735,r030,Rajma Chawal,North Indian,veg,false,1,,190,17,4.2,true
 d0736,r030,Shahi Paneer,North Indian,veg,false,0,NOT_DECLARED,270,23,3.6,true
 d0737,r030,Matar Paneer,North Indian,veg,false,1,dairy,240,24,3.8,true
-d0738,r030,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,310,37,4.4,true
+d0738,r030,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,310,37,4.4,true
 d0739,r030,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,440,33,3.8,true
 d0740,r030,Veg Dum Biryani,Mughlai,veg,false,1,dairy,220,33,3.5,false
 d0741,r030,Egg Biryani,Mughlai,egg,false,1,dairy;egg,240,22,4.3,true
 d0742,r030,Chicken Changezi,Mughlai,nonveg,false,1,dairy;tree_nut,335,28,4.3,true
 d0743,r030,Reshmi Kebab,Mughlai,nonveg,false,0,dairy;egg;tree_nut,315,30,3.6,true
-d0744,r030,Mirchi Ka Salan,Mughlai,veg,false,3,peanut;sesame,180,21,3.5,true
+d0744,r030,Mirchi Ka Salan,Mughlai,veg,false,5,peanut;sesame,180,21,3.5,true
 d0745,r030,Mysore Pak,Desserts,veg,true,0,dairy,105,3,3.8,true
 d0746,r030,Gulab Jamun,Desserts,veg,true,0,dairy;gluten,75,5,3.9,true
 d0747,r030,Shahi Tukda,Desserts,veg,true,0,dairy;gluten;tree_nut,130,10,4.3,true
@@ -753,9 +753,9 @@ d0751,r031,Goan Fish Curry,Coastal,nonveg,false,1,fish,305,27,3.4,true
 d0752,r031,Goan Prawn Curry,Coastal,nonveg,false,1,NOT_DECLARED,355,27,4.4,true
 d0753,r031,Fish Fry Tawa,Coastal,nonveg,false,1,fish,270,22,3.2,true
 d0754,r031,Steamed Red Rice,Coastal,veg,true,0,,70,8,3.3,true
-d0755,r031,Chicken Cafreal,Coastal,nonveg,false,2,,280,29,4.6,true
-d0756,r031,Prawn Ghee Roast,Coastal,nonveg,false,3,dairy;shellfish,375,26,3.8,true
-d0757,r031,Chicken Xacuti,Coastal,nonveg,false,2,peanut,310,30,4.4,true
+d0755,r031,Chicken Cafreal,Coastal,nonveg,false,3,,280,29,4.6,true
+d0756,r031,Prawn Ghee Roast,Coastal,nonveg,false,5,dairy;shellfish,375,26,3.8,true
+d0757,r031,Chicken Xacuti,Coastal,nonveg,false,3,peanut,310,30,4.4,true
 d0758,r031,Cabbage Thoran,Coastal,veg,true,1,mustard,130,12,4.7,true
 d0759,r031,Pumpkin Erissery,Coastal,veg,true,1,mustard,155,21,4,true
 d0760,r031,Neer Dosa,Coastal,veg,true,0,,80,11,4.2,true
@@ -764,10 +764,10 @@ d0762,r031,Kerala Fish Moilee,Coastal,nonveg,false,1,fish;mustard,295,21,4.6,tru
 d0763,r031,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,170,14,4.5,true
 d0764,r031,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,170,15,4.4,true
 d0765,r031,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,195,16,3.3,true
-d0766,r031,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,245,22,4.6,true
+d0766,r031,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,245,22,4.6,true
 d0767,r031,Veg Spring Roll,Chinese,veg,false,0,gluten;soy,150,14,4.6,true
-d0768,r031,Schezwan Noodles,Chinese,veg,false,3,gluten;soy,170,15,3.8,true
-d0769,r031,Chilli Fish,Chinese,nonveg,false,2,egg;fish;gluten;soy,310,17,3.6,true
+d0768,r031,Schezwan Noodles,Chinese,veg,false,5,gluten;soy,170,15,3.8,true
+d0769,r031,Chilli Fish,Chinese,nonveg,false,3,egg;fish;gluten;soy,310,17,3.6,true
 d0770,r031,Mysore Pak,Desserts,veg,true,0,dairy,85,4,4.4,true
 d0771,r031,Shahi Tukda,Desserts,veg,true,0,dairy;gluten;tree_nut,110,8,3.9,true
 d0772,r031,Fresh Fruit Salad,Desserts,veg,true,0,,95,5,4.1,true
@@ -778,20 +778,20 @@ d0776,r032,Goan Fish Curry,Coastal,nonveg,false,1,fish,370,22,4.3,true
 d0777,r032,Goan Prawn Curry,Coastal,nonveg,false,1,shellfish,435,25,3.5,true
 d0778,r032,Fish Fry Tawa,Coastal,nonveg,false,1,fish,330,21,3.3,true
 d0779,r032,Steamed Red Rice,Coastal,veg,true,0,,95,10,3.9,true
-d0780,r032,Chicken Cafreal,Coastal,nonveg,false,2,,360,21,4.4,true
+d0780,r032,Chicken Cafreal,Coastal,nonveg,false,3,,360,21,4.4,true
 d0781,r032,Prawn Koliwada,Coastal,nonveg,false,1,shellfish,390,19,4.3,true
-d0782,r032,Chicken Xacuti,Coastal,nonveg,false,2,peanut,380,24,3.9,true
-d0783,r032,Prawn Ghee Roast,Coastal,nonveg,false,3,NOT_DECLARED,435,23,4.8,true
+d0782,r032,Chicken Xacuti,Coastal,nonveg,false,3,peanut,380,24,3.9,true
+d0783,r032,Prawn Ghee Roast,Coastal,nonveg,false,5,NOT_DECLARED,435,23,4.8,true
 d0784,r032,Pumpkin Erissery,Coastal,veg,true,1,mustard,190,24,3.2,true
-d0785,r032,Egg Roast Kerala Style,Coastal,egg,false,2,egg,210,18,4.2,true
+d0785,r032,Egg Roast Kerala Style,Coastal,egg,false,3,egg,210,18,4.2,true
 d0786,r032,Cabbage Thoran,Coastal,veg,true,1,mustard,160,15,4.9,true
 d0787,r032,Rava Fish Fry,Coastal,nonveg,false,1,fish;gluten,355,19,4.9,true
 d0788,r032,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,195,15,4.7,true
 d0789,r032,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,205,13,4,true
 d0790,r032,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,250,18,4.1,true
-d0791,r032,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,285,18,3.8,false
+d0791,r032,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,285,18,3.8,false
 d0792,r032,Veg Steamed Momos,Chinese,veg,false,1,gluten;soy,155,12,3.8,true
-d0793,r032,Hot and Sour Soup,Chinese,veg,false,2,gluten;soy,155,12,4.7,true
+d0793,r032,Hot and Sour Soup,Chinese,veg,false,3,gluten;soy,155,12,4.7,true
 d0794,r032,Jain Fried Rice,Chinese,veg,true,1,gluten;soy,220,17,4.9,true
 d0795,r032,Rasgulla,Desserts,veg,true,0,dairy;gluten,85,4,3.5,true
 d0796,r032,Chocolate Brownie,Desserts,egg,false,0,dairy;egg;gluten;soy;tree_nut,160,5,4.2,true
@@ -799,7 +799,7 @@ d0797,r032,Gajar Halwa,Desserts,veg,false,0,dairy;tree_nut,140,6,4.5,true
 d0798,r032,Fresh Lime Soda,Beverages,veg,true,0,,80,4,4.5,true
 d0799,r032,Cold Coffee,Beverages,veg,true,0,dairy;tree_nut,125,5,3.9,true
 d0800,r032,Salted Lassi,Beverages,veg,true,0,dairy,85,5,4.8,true
-d0801,r033,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,345,31,3.6,true
+d0801,r033,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,345,31,3.6,true
 d0802,r033,Mutton Dum Biryani,Mughlai,nonveg,false,1,NOT_DECLARED,490,40,4.3,true
 d0803,r033,Veg Dum Biryani,Mughlai,veg,false,1,dairy,290,34,3.4,true
 d0804,r033,Egg Biryani,Mughlai,egg,false,1,dairy;egg,270,27,4.3,true
@@ -814,9 +814,9 @@ d0812,r033,Chicken Changezi,Mughlai,nonveg,false,1,dairy;tree_nut,415,31,3.3,tru
 d0813,r033,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,230,14,3.7,true
 d0814,r033,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,205,15,4.8,false
 d0815,r033,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,250,14,4.5,true
-d0816,r033,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,330,17,4.6,true
+d0816,r033,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,330,17,4.6,true
 d0817,r033,Veg Steamed Momos,Chinese,veg,false,1,gluten;soy,150,15,3.5,true
-d0818,r033,Chilli Fish,Chinese,nonveg,false,2,egg;fish;gluten;soy,355,16,3.7,true
+d0818,r033,Chilli Fish,Chinese,nonveg,false,3,egg;fish;gluten;soy,355,16,3.7,true
 d0819,r033,Chicken Spring Roll,Chinese,nonveg,false,0,gluten;soy,235,16,3.9,true
 d0820,r033,Rasgulla,Desserts,veg,true,0,dairy;gluten,90,5,4.4,true
 d0821,r033,Chocolate Brownie,Desserts,egg,false,0,dairy;egg;gluten;soy;tree_nut,160,6,3.7,true
@@ -829,7 +829,7 @@ d0827,r034,Idli Sambar,South Indian,veg,false,1,gluten;mustard,80,9,4.9,true
 d0828,r034,Medu Vada,South Indian,veg,false,1,,95,10,4,true
 d0829,r034,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,115,9,4,true
 d0830,r034,Plain Dosa,South Indian,veg,true,0,,90,12,4.7,true
-d0831,r034,Chicken 65,South Indian,nonveg,false,3,dairy;egg,245,21,4.1,true
+d0831,r034,Chicken 65,South Indian,nonveg,false,5,dairy;egg,245,21,4.1,true
 d0832,r034,Podi Dosa,South Indian,veg,true,1,dairy;gluten;sesame,140,11,4.4,true
 d0833,r034,Bisi Bele Bath,South Indian,veg,false,1,dairy;gluten;mustard;peanut,140,14,4.8,true
 d0834,r034,Tomato Rasam,South Indian,veg,false,1,gluten;mustard,75,8,3.5,true
@@ -852,15 +852,15 @@ d0850,r034,Salted Lassi,Beverages,veg,true,0,dairy,75,4,4.8,true
 d0851,r035,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,210,14,3.3,true
 d0852,r035,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,195,17,4,true
 d0853,r035,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,250,16,4.1,true
-d0854,r035,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,335,18,3.9,true
-d0855,r035,Chilli Paneer,Chinese,veg,false,2,NOT_DECLARED,285,17,3.9,true
+d0854,r035,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,335,18,3.9,true
+d0855,r035,Chilli Paneer,Chinese,veg,false,3,NOT_DECLARED,285,17,3.9,true
 d0856,r035,Chicken Spring Roll,Chinese,nonveg,false,0,gluten;soy,225,14,4,true
 d0857,r035,Chicken Steamed Momos,Chinese,nonveg,false,1,gluten;soy,180,17,3.9,true
-d0858,r035,Hot and Sour Soup,Chinese,veg,false,2,gluten;soy,160,10,4.6,true
+d0858,r035,Hot and Sour Soup,Chinese,veg,false,3,gluten;soy,160,10,4.6,true
 d0859,r035,Tofu in Black Pepper Sauce,Chinese,veg,false,1,gluten;soy,295,15,4.5,true
-d0860,r035,Chilli Fish,Chinese,nonveg,false,2,egg;fish;gluten;soy,380,17,3.9,true
+d0860,r035,Chilli Fish,Chinese,nonveg,false,3,egg;fish;gluten;soy,380,17,3.9,true
 d0861,r035,Chicken Lollipop,Chinese,nonveg,false,1,egg;gluten;soy,335,19,3.7,false
-d0862,r035,Chilli Garlic Noodles,Chinese,veg,false,2,gluten;soy,225,16,3.9,true
+d0862,r035,Chilli Garlic Noodles,Chinese,veg,false,3,gluten;soy,225,16,3.9,true
 d0863,r035,Butter Chicken,North Indian,nonveg,false,1,dairy;tree_nut,380,28,3.4,true
 d0864,r035,Paneer Butter Masala,North Indian,veg,false,1,dairy;tree_nut,335,22,4.7,true
 d0865,r035,Butter Naan,North Indian,veg,true,0,dairy;gluten,70,11,4.7,true
@@ -886,7 +886,7 @@ d0884,r036,Bhindi Masala,North Indian,veg,false,1,,220,19,4.4,true
 d0885,r036,Aloo Paratha,North Indian,veg,false,1,dairy;gluten,140,19,4.3,true
 d0886,r036,Jeera Rice,North Indian,veg,true,0,dairy,195,12,4.2,false
 d0887,r036,Methi Chicken,North Indian,nonveg,false,1,dairy,400,23,4.5,true
-d0888,r036,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,400,37,3.2,true
+d0888,r036,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,400,37,3.2,true
 d0889,r036,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,525,35,4.3,false
 d0890,r036,Veg Dum Biryani,Mughlai,veg,false,1,dairy,280,30,3.7,true
 d0891,r036,Egg Biryani,Mughlai,egg,false,1,dairy;egg,290,30,4.2,true
@@ -904,17 +904,17 @@ d0902,r037,Goan Prawn Curry,Coastal,nonveg,false,1,shellfish,390,22,4.4,false
 d0903,r037,Fish Fry Tawa,Coastal,nonveg,false,1,fish,325,17,4.7,true
 d0904,r037,Steamed Red Rice,Coastal,veg,true,0,,80,9,3.5,true
 d0905,r037,Kerala Fish Moilee,Coastal,nonveg,false,1,fish;mustard,340,30,4.7,true
-d0906,r037,Chicken Ghee Roast,Coastal,nonveg,false,3,dairy,370,28,3.6,true
+d0906,r037,Chicken Ghee Roast,Coastal,nonveg,false,5,dairy,370,28,3.6,true
 d0907,r037,Cabbage Thoran,Coastal,veg,true,1,mustard,145,15,4,true
 d0908,r037,Neer Dosa,Coastal,veg,true,0,,95,11,4.9,true
 d0909,r037,Rava Fish Fry,Coastal,nonveg,false,1,fish;gluten,350,17,4.8,true
 d0910,r037,Prawn Koliwada,Coastal,nonveg,false,1,shellfish,395,20,4.1,true
-d0911,r037,Malabar Fish Curry,Coastal,nonveg,false,2,fish,330,22,3.5,true
-d0912,r037,Crab Masala,Coastal,nonveg,false,2,shellfish,470,31,4.8,true
+d0911,r037,Malabar Fish Curry,Coastal,nonveg,false,3,fish,330,22,3.5,true
+d0912,r037,Crab Masala,Coastal,nonveg,false,3,shellfish,470,31,4.8,true
 d0913,r037,Kanda Poha,Maharashtrian,veg,false,1,mustard;peanut,80,11,3.5,true
 d0914,r037,Sabudana Khichdi,Maharashtrian,veg,false,1,dairy;peanut,135,10,3.5,true
-d0915,r037,Kolhapuri Chicken,Maharashtrian,nonveg,false,3,peanut;sesame,365,32,4.1,true
-d0916,r037,Tambda Rassa,Maharashtrian,nonveg,false,3,sesame,320,30,3.6,true
+d0915,r037,Kolhapuri Chicken,Maharashtrian,nonveg,false,5,peanut;sesame,365,32,4.1,true
+d0916,r037,Tambda Rassa,Maharashtrian,nonveg,false,5,sesame,320,30,3.6,true
 d0917,r037,Sabudana Vada,Maharashtrian,veg,false,1,peanut,125,14,3.2,true
 d0918,r037,Zunka Bhakri,Maharashtrian,veg,false,1,mustard,165,15,4.4,true
 d0919,r037,Amti Dal,Maharashtrian,veg,true,1,gluten;mustard,135,17,3.7,true
@@ -932,7 +932,7 @@ d0930,r038,Jain Pav Bhaji,Street Food,veg,true,1,dairy;gluten,165,14,4,true
 d0931,r038,Punjabi Samosa,Street Food,veg,false,1,gluten,40,6,4.1,true
 d0932,r038,Bhel Puri,Street Food,veg,false,1,peanut,75,7,4.8,true
 d0933,r038,Masala Corn Cup,Street Food,veg,true,1,dairy,85,5,4.3,true
-d0934,r038,Mirchi Bajji,Street Food,veg,true,3,gluten,75,11,3.6,true
+d0934,r038,Mirchi Bajji,Street Food,veg,true,5,gluten,75,11,3.6,true
 d0935,r038,Veg Grilled Sandwich,Street Food,veg,false,1,dairy;gluten,130,9,4,true
 d0936,r038,Double Egg Chicken Roll,Street Food,nonveg,false,1,egg;gluten,215,16,4.1,true
 d0937,r038,Samosa Chaat,Street Food,veg,false,1,dairy;gluten,100,8,4,true
@@ -952,10 +952,10 @@ d0950,r038,Filter Coffee,Beverages,veg,true,0,dairy,50,5,3.5,true
 d0951,r039,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,160,17,4.2,true
 d0952,r039,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,145,15,3.3,true
 d0953,r039,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,180,17,3.3,true
-d0954,r039,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,240,17,4.5,true
-d0955,r039,Chilli Paneer,Chinese,veg,false,2,dairy;gluten;soy,230,16,4.5,true
-d0956,r039,Schezwan Fried Rice,Chinese,veg,false,3,gluten;soy,165,15,4.8,true
-d0957,r039,Chilli Fish,Chinese,nonveg,false,2,egg;fish;gluten;soy,265,21,4.5,true
+d0954,r039,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,240,17,4.5,true
+d0955,r039,Chilli Paneer,Chinese,veg,false,3,dairy;gluten;soy,230,16,4.5,true
+d0956,r039,Schezwan Fried Rice,Chinese,veg,false,5,gluten;soy,165,15,4.8,true
+d0957,r039,Chilli Fish,Chinese,nonveg,false,3,egg;fish;gluten;soy,265,21,4.5,true
 d0958,r039,Garlic Prawns,Chinese,nonveg,false,0,dairy;gluten;shellfish;soy,305,16,4.5,false
 d0959,r039,Gobi Manchurian,Chinese,veg,false,1,gluten;soy,170,19,4.1,true
 d0960,r039,Sweet Corn Soup,Chinese,veg,false,1,,110,11,4.1,true
@@ -999,7 +999,7 @@ d0997,r040,Coconut Ladoo,Desserts,veg,true,0,dairy,80,3,3.6,true
 d0998,r040,Masala Chai,Beverages,veg,false,0,dairy,40,6,3.4,true
 d0999,r040,Fresh Lime Water,Beverages,veg,true,0,,55,3,3.8,true
 d1000,r040,Badam Milk,Beverages,veg,true,0,dairy;tree_nut,105,5,4.8,true
-d1001,r041,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,330,27,3.5,true
+d1001,r041,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,330,27,3.5,true
 d1002,r041,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,420,30,4.6,true
 d1003,r041,Veg Dum Biryani,Mughlai,veg,false,1,dairy,240,26,4.7,true
 d1004,r041,Egg Biryani,Mughlai,egg,false,1,dairy;egg,265,21,3.5,true
@@ -1027,14 +1027,14 @@ d1025,r041,Masala Chaas,Beverages,veg,true,1,dairy,70,3,3.7,true
 d1026,r042,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,220,13,3.6,true
 d1027,r042,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,205,16,3.4,true
 d1028,r042,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,265,14,3.7,true
-d1029,r042,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,345,22,3.4,true
-d1030,r042,Chilli Paneer,Chinese,veg,false,2,dairy;gluten;soy,300,19,3.6,true
+d1029,r042,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,345,22,3.4,true
+d1030,r042,Chilli Paneer,Chinese,veg,false,3,dairy;gluten;soy,300,19,3.6,true
 d1031,r042,Egg Hakka Noodles,Chinese,egg,false,1,egg;gluten;soy,240,14,3.5,true
-d1032,r042,Hot and Sour Soup,Chinese,veg,false,2,gluten;soy,165,11,4.5,true
+d1032,r042,Hot and Sour Soup,Chinese,veg,false,3,gluten;soy,165,11,4.5,true
 d1033,r042,Chicken Hakka Noodles,Chinese,nonveg,false,1,gluten;soy,270,18,4.8,false
 d1034,r042,Prawn Fried Rice,Chinese,nonveg,false,0,egg;gluten;shellfish;soy,325,15,4.9,true
-d1035,r042,Schezwan Fried Rice,Chinese,veg,false,3,gluten;soy,240,17,4.3,true
-d1036,r042,Schezwan Noodles,Chinese,veg,false,3,gluten;soy,235,15,3.6,true
+d1035,r042,Schezwan Fried Rice,Chinese,veg,false,5,gluten;soy,240,17,4.3,true
+d1036,r042,Schezwan Noodles,Chinese,veg,false,5,gluten;soy,235,15,3.6,true
 d1037,r042,Veg Spring Roll,Chinese,veg,false,0,gluten;soy,205,17,3.6,true
 d1038,r042,Butter Chicken,North Indian,nonveg,false,1,dairy;tree_nut,440,31,3.7,true
 d1039,r042,Paneer Butter Masala,North Indian,veg,false,1,dairy;tree_nut,325,19,3.8,true
@@ -1050,7 +1050,7 @@ d1048,r042,Sweet Lassi,Beverages,veg,true,0,dairy,115,4,4.2,true
 d1049,r042,Orange Juice,Beverages,veg,true,0,,125,5,3.9,false
 d1050,r042,Fresh Lime Soda,Beverages,veg,true,0,,85,3,3.7,true
 d1051,r043,Bengali Fish Curry,Bengali,nonveg,false,1,fish;mustard,295,26,3.9,true
-d1052,r043,Kosha Mangsho,Bengali,nonveg,false,2,dairy;mustard,410,47,4.7,true
+d1052,r043,Kosha Mangsho,Bengali,nonveg,false,3,dairy;mustard,410,47,4.7,true
 d1053,r043,Luchi,Bengali,veg,true,0,dairy;gluten,60,12,3.5,true
 d1054,r043,Kolkata Chicken Biryani,Bengali,nonveg,false,0,NOT_DECLARED,310,28,4.7,true
 d1055,r043,Jain Cholar Dal,Bengali,veg,true,0,dairy;gluten,155,19,3.8,true
@@ -1061,11 +1061,11 @@ d1059,r043,Fish Fry Kolkata Style,Bengali,nonveg,false,1,dairy;egg;fish;gluten,2
 d1060,r043,Koraishutir Kochuri,Bengali,veg,false,0,NOT_DECLARED,110,17,4.4,true
 d1061,r043,Chicken Rezala,Bengali,nonveg,false,0,dairy;tree_nut,295,25,3.6,true
 d1062,r043,Dhokar Dalna,Bengali,veg,false,1,gluten;mustard,195,27,4.3,true
-d1063,r043,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,290,37,3.8,true
+d1063,r043,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,290,37,3.8,true
 d1064,r043,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,385,40,3.4,true
 d1065,r043,Veg Dum Biryani,Mughlai,veg,false,1,dairy,225,34,4.3,true
 d1066,r043,Egg Biryani,Mughlai,egg,false,1,dairy;egg,230,24,3.9,true
-d1067,r043,Mirchi Ka Salan,Mughlai,veg,false,3,peanut;sesame,160,17,3.4,true
+d1067,r043,Mirchi Ka Salan,Mughlai,veg,false,5,peanut;sesame,160,17,3.4,true
 d1068,r043,Sheermal,Mughlai,veg,true,0,dairy;gluten,65,11,3.9,true
 d1069,r043,Hara Bhara Kebab,Mughlai,veg,false,1,,200,17,3.3,true
 d1070,r043,Mysore Pak,Desserts,veg,true,0,dairy,95,3,3.3,true
@@ -1086,13 +1086,13 @@ d1084,r044,Chicken Tikka Masala,North Indian,nonveg,false,1,dairy;tree_nut,400,2
 d1085,r044,Garlic Naan,North Indian,veg,false,0,dairy;gluten,90,10,3.5,true
 d1086,r044,Methi Chicken,North Indian,nonveg,false,1,dairy,400,27,4.7,true
 d1087,r044,Jain Paneer Tikka Masala,North Indian,veg,true,1,dairy;tree_nut,325,28,4.1,true
-d1088,r044,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,395,27,4.9,false
+d1088,r044,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,395,27,4.9,false
 d1089,r044,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,495,38,3.7,true
 d1090,r044,Veg Dum Biryani,Mughlai,veg,false,1,dairy,265,26,3.2,true
 d1091,r044,Egg Biryani,Mughlai,egg,false,1,dairy;egg,295,28,4.8,true
 d1092,r044,Chicken Korma,Mughlai,nonveg,false,0,dairy;tree_nut,405,31,3.7,true
 d1093,r044,Reshmi Kebab,Mughlai,nonveg,false,0,dairy;egg;tree_nut,400,29,4.6,true
-d1094,r044,Mirchi Ka Salan,Mughlai,veg,false,3,peanut;sesame,215,18,3.8,true
+d1094,r044,Mirchi Ka Salan,Mughlai,veg,false,5,peanut;sesame,215,18,3.8,true
 d1095,r044,Gajar Halwa,Desserts,veg,false,0,NOT_DECLARED,140,7,3.6,true
 d1096,r044,Shrikhand,Desserts,veg,true,0,dairy;tree_nut,120,3,4.6,false
 d1097,r044,Jalebi,Desserts,veg,true,0,dairy;gluten,105,8,4.7,true
@@ -1131,11 +1131,11 @@ d1129,r046,Curd Rice,South Indian,veg,false,1,NOT_DECLARED,100,8,3.9,false
 d1130,r046,Plain Dosa,South Indian,veg,true,0,,80,9,4.6,true
 d1131,r046,Jain Tomato Uttapam,South Indian,veg,true,1,,105,15,3.7,true
 d1132,r046,Pesarattu,South Indian,veg,false,1,,115,13,3.6,false
-d1133,r046,Chicken Chettinad,South Indian,nonveg,false,3,,295,34,3.6,true
+d1133,r046,Chicken Chettinad,South Indian,nonveg,false,5,,295,34,3.6,true
 d1134,r046,Coconut Rice,South Indian,veg,true,1,mustard;tree_nut,115,12,4.8,true
 d1135,r046,Podi Idli,South Indian,veg,true,1,dairy;gluten;sesame,95,12,4,false
 d1136,r046,Tomato Rasam,South Indian,veg,false,1,gluten;mustard,65,8,4.9,true
-d1137,r046,Mysore Masala Dosa,South Indian,veg,false,2,dairy;mustard,125,13,4.6,true
+d1137,r046,Mysore Masala Dosa,South Indian,veg,false,3,dairy;mustard,125,13,4.6,true
 d1138,r046,Pav Bhaji,Street Food,veg,false,1,dairy;gluten,125,13,4.3,true
 d1139,r046,Vada Pav,Street Food,veg,false,1,dairy;gluten;mustard;peanut,40,5,4,true
 d1140,r046,Pani Puri,Street Food,veg,false,1,gluten,65,5,3.9,true
@@ -1150,7 +1150,7 @@ d1148,r046,Filter Coffee,Beverages,veg,true,0,dairy,45,5,4.9,true
 d1149,r046,Masala Chai,Beverages,veg,false,0,dairy,40,5,4.1,true
 d1150,r046,Badam Milk,Beverages,veg,true,0,dairy;tree_nut,95,4,4.5,true
 d1151,r047,Bengali Fish Curry,Bengali,nonveg,false,1,fish;mustard,345,22,4.9,true
-d1152,r047,Kosha Mangsho,Bengali,nonveg,false,2,dairy;mustard,435,41,4.1,true
+d1152,r047,Kosha Mangsho,Bengali,nonveg,false,3,dairy;mustard,435,41,4.1,true
 d1153,r047,Luchi,Bengali,veg,true,0,dairy;gluten,65,11,3.3,true
 d1154,r047,Kolkata Chicken Biryani,Bengali,nonveg,false,0,dairy;egg,345,34,3.7,true
 d1155,r047,Chicken Rezala,Bengali,nonveg,false,0,dairy;tree_nut,370,28,4.2,true
@@ -1161,7 +1161,7 @@ d1159,r047,Mughlai Paratha Egg,Bengali,egg,false,1,egg;gluten,185,18,3.9,true
 d1160,r047,Dhokar Dalna,Bengali,veg,false,1,gluten;mustard,225,25,3.8,true
 d1161,r047,Basanti Pulao,Bengali,veg,true,0,dairy;tree_nut,205,20,3.2,true
 d1162,r047,Jain Cholar Dal,Bengali,veg,true,0,dairy;gluten,190,16,3.3,true
-d1163,r047,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,330,26,3.2,true
+d1163,r047,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,330,26,3.2,true
 d1164,r047,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,455,31,4.6,true
 d1165,r047,Veg Dum Biryani,Mughlai,veg,false,1,dairy,235,27,3.5,true
 d1166,r047,Egg Biryani,Mughlai,egg,false,1,dairy;egg,240,28,4.1,true
@@ -1183,7 +1183,7 @@ d1181,r048,Veg Grilled Sandwich,Street Food,veg,false,1,dairy;gluten,140,12,3.5,
 d1182,r048,Jain Bhel Puri,Street Food,veg,true,1,peanut,90,7,4.1,true
 d1183,r048,Egg Roll,Street Food,egg,false,1,egg;gluten,125,10,3.3,true
 d1184,r048,Bhel Puri,Street Food,veg,false,1,peanut,95,6,4.4,true
-d1185,r048,Mirchi Bajji,Street Food,veg,true,3,gluten,90,10,4.4,true
+d1185,r048,Mirchi Bajji,Street Food,veg,true,5,gluten,90,10,4.4,true
 d1186,r048,Paneer Pakoda,Street Food,veg,true,1,dairy,165,12,4.4,true
 d1187,r048,Masala Omelette,Street Food,egg,false,1,dairy;egg,100,7,3.8,true
 d1188,r048,Butter Chicken,North Indian,nonveg,false,1,dairy;tree_nut,365,30,3.8,true
@@ -1205,7 +1205,7 @@ d1203,r049,Pani Puri,Street Food,veg,false,1,gluten,60,4,4.1,true
 d1204,r049,Chicken Kathi Roll,Street Food,nonveg,false,1,dairy;gluten,175,13,3.9,true
 d1205,r049,Jain Pav Bhaji,Street Food,veg,true,1,dairy;gluten,145,14,4.6,true
 d1206,r049,Onion Pakoda,Street Food,veg,false,1,,80,12,4.5,true
-d1207,r049,Mirchi Bajji,Street Food,veg,true,3,gluten,70,10,4.5,true
+d1207,r049,Mirchi Bajji,Street Food,veg,true,5,gluten,70,10,4.5,true
 d1208,r049,Bun Maska,Street Food,veg,true,0,dairy;gluten,55,4,3.4,true
 d1209,r049,Egg Roll,Street Food,egg,false,1,egg;gluten,95,11,4.3,true
 d1210,r049,Samosa Chaat,Street Food,veg,false,1,dairy;gluten,90,7,4,true
@@ -1214,9 +1214,9 @@ d1212,r049,Aloo Tikki Chaat,Street Food,veg,false,1,dairy,95,11,4.4,true
 d1213,r049,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,155,17,4.8,true
 d1214,r049,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,170,16,4.5,true
 d1215,r049,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,195,18,4.1,true
-d1216,r049,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,245,16,4.5,true
+d1216,r049,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,245,16,4.5,true
 d1217,r049,Chicken Spring Roll,Chinese,nonveg,false,0,gluten;soy,175,14,3.3,true
-d1218,r049,Schezwan Noodles,Chinese,veg,false,3,gluten;soy,165,14,4.1,true
+d1218,r049,Schezwan Noodles,Chinese,veg,false,5,gluten;soy,165,14,4.1,true
 d1219,r049,Tofu in Black Pepper Sauce,Chinese,veg,false,1,gluten;soy,215,14,4.1,true
 d1220,r049,Moong Dal Halwa,Desserts,veg,true,0,dairy;tree_nut,125,5,3.5,true
 d1221,r049,Mishti Doi,Desserts,veg,true,0,dairy,80,3,4.7,true
@@ -1227,8 +1227,8 @@ d1225,r049,Rose Milk,Beverages,veg,true,0,dairy,75,3,4.6,true
 d1226,r050,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,225,13,3.9,true
 d1227,r050,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,200,17,4.8,true
 d1228,r050,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,245,15,3.5,true
-d1229,r050,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,325,16,4.9,true
-d1230,r050,Chilli Paneer,Chinese,veg,false,2,dairy;gluten;soy,315,20,4.5,true
+d1229,r050,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,325,16,4.9,true
+d1230,r050,Chilli Paneer,Chinese,veg,false,3,dairy;gluten;soy,315,20,4.5,true
 d1231,r050,Burnt Garlic Rice,Chinese,veg,false,0,gluten;soy,235,15,4.8,true
 d1232,r050,Chicken Hakka Noodles,Chinese,nonveg,false,1,gluten;soy,280,18,4.4,true
 d1233,r050,Crispy Corn,Chinese,veg,false,1,,230,16,4.7,true
@@ -1259,8 +1259,8 @@ d1257,r051,Coconut Rice,South Indian,veg,true,1,mustard;tree_nut,135,11,4.2,true
 d1258,r051,Tamarind Rice,South Indian,veg,true,1,gluten;mustard;peanut;sesame,125,11,3.9,false
 d1259,r051,Lemon Rice,South Indian,veg,true,1,gluten;mustard;peanut,120,14,4.5,false
 d1260,r051,Onion Uttapam,South Indian,veg,false,1,,125,17,3.6,true
-d1261,r051,Mysore Masala Dosa,South Indian,veg,false,2,dairy;mustard,155,12,4.7,false
-d1262,r051,Chicken 65,South Indian,nonveg,false,3,dairy;egg,255,17,4.7,true
+d1261,r051,Mysore Masala Dosa,South Indian,veg,false,3,dairy;mustard,155,12,4.7,false
+d1262,r051,Chicken 65,South Indian,nonveg,false,5,dairy;egg,255,17,4.7,true
 d1263,r051,Pav Bhaji,Street Food,veg,false,1,dairy;gluten,165,14,3.6,true
 d1264,r051,Vada Pav,Street Food,veg,false,1,dairy;gluten;mustard;peanut,50,6,4,true
 d1265,r051,Pani Puri,Street Food,veg,false,1,gluten,75,5,4.4,true
@@ -1299,7 +1299,7 @@ d1297,r052,Jalebi,Desserts,veg,true,0,dairy;gluten,115,8,4.2,true
 d1298,r052,Sweet Lassi,Beverages,veg,true,0,dairy,105,4,3.7,true
 d1299,r052,Masala Chai,Beverages,veg,false,0,dairy,50,6,4.5,true
 d1300,r052,Fresh Lime Water,Beverages,veg,true,0,,70,3,3.6,true
-d1301,r053,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,380,36,3.9,true
+d1301,r053,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,380,36,3.9,true
 d1302,r053,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,465,35,3.9,true
 d1303,r053,Veg Dum Biryani,Mughlai,veg,false,1,dairy,250,25,3.5,true
 d1304,r053,Egg Biryani,Mughlai,egg,false,1,dairy;egg,275,25,4.7,true
@@ -1314,7 +1314,7 @@ d1312,r053,Dahi Ke Kebab,Mughlai,veg,false,1,dairy;gluten,275,22,3.8,true
 d1313,r053,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,205,17,3.7,false
 d1314,r053,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,210,14,4.7,true
 d1315,r053,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,245,18,4.7,true
-d1316,r053,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,325,18,3.6,true
+d1316,r053,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,325,18,3.6,true
 d1317,r053,Egg Hakka Noodles,Chinese,egg,false,1,egg;gluten;soy,220,19,4,true
 d1318,r053,Chicken Hakka Noodles,Chinese,nonveg,false,1,gluten;soy,255,20,3.5,true
 d1319,r053,Crispy Corn,Chinese,veg,false,1,,200,16,4.6,true
@@ -1324,7 +1324,7 @@ d1322,r053,Shahi Tukda,Desserts,veg,true,0,dairy;gluten;tree_nut,150,8,3.7,true
 d1323,r053,Sweet Lassi,Beverages,veg,true,0,dairy,110,4,3.2,true
 d1324,r053,Filter Coffee,Beverages,veg,true,0,dairy,55,5,4.6,true
 d1325,r053,Pineapple Juice,Beverages,veg,true,0,,105,5,4.3,true
-d1326,r054,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,385,26,4.5,true
+d1326,r054,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,385,26,4.5,true
 d1327,r054,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,490,30,3.7,true
 d1328,r054,Veg Dum Biryani,Mughlai,veg,false,1,dairy,270,31,4.2,true
 d1329,r054,Egg Biryani,Mughlai,egg,false,1,dairy;egg,270,29,3.7,true
@@ -1339,9 +1339,9 @@ d1337,r054,Mushroom Biryani,Mughlai,veg,false,1,dairy,280,28,3.9,true
 d1338,r054,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,200,15,4.5,true
 d1339,r054,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,200,14,3.7,false
 d1340,r054,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,260,17,3.6,false
-d1341,r054,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,310,22,4.1,true
+d1341,r054,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,310,22,4.1,true
 d1342,r054,Chicken Hakka Noodles,Chinese,nonveg,false,1,NOT_DECLARED,260,20,3.5,true
-d1343,r054,Chilli Mushroom,Chinese,veg,false,2,gluten;soy,275,18,4.9,true
+d1343,r054,Chilli Mushroom,Chinese,veg,false,3,gluten;soy,275,18,4.9,true
 d1344,r054,Prawn Fried Rice,Chinese,nonveg,false,0,egg;gluten;shellfish;soy,335,17,4.5,true
 d1345,r054,Kulfi Malai,Desserts,veg,true,0,dairy;tree_nut,110,4,3.3,true
 d1346,r054,Gajar Halwa,Desserts,veg,false,0,dairy;tree_nut,140,7,4.3,true
@@ -1349,7 +1349,7 @@ d1347,r054,Gulab Jamun,Desserts,veg,true,0,dairy;gluten,100,4,3.6,true
 d1348,r054,Falooda,Beverages,veg,true,0,dairy;gluten;tree_nut,165,7,4.2,true
 d1349,r054,Cold Coffee,Beverages,veg,true,0,dairy;tree_nut,145,6,3.2,true
 d1350,r054,Jaljeera,Beverages,veg,true,0,,75,4,3.6,true
-d1351,r055,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,275,32,3.9,true
+d1351,r055,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,275,32,3.9,true
 d1352,r055,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,365,42,4.2,true
 d1353,r055,Veg Dum Biryani,Mughlai,veg,false,1,dairy,195,35,4.1,true
 d1354,r055,Egg Biryani,Mughlai,egg,false,1,dairy;egg,215,29,4,false
@@ -1359,7 +1359,7 @@ d1357,r055,Lucknowi Chicken Biryani,Mughlai,nonveg,false,0,dairy,285,27,3.3,true
 d1358,r055,Paneer Pasanda,Mughlai,veg,false,0,dairy;tree_nut,260,31,4,true
 d1359,r055,Kathal Biryani,Mughlai,veg,false,1,dairy,220,37,4.4,true
 d1360,r055,Chicken Tikka Biryani,Mughlai,nonveg,false,1,dairy;mustard,315,30,3.6,true
-d1361,r055,Mirchi Ka Salan,Mughlai,veg,false,3,peanut;sesame,150,22,4.6,true
+d1361,r055,Mirchi Ka Salan,Mughlai,veg,false,5,peanut;sesame,150,22,4.6,true
 d1362,r055,Reshmi Kebab,Mughlai,nonveg,false,0,dairy;egg;tree_nut,280,23,4.5,true
 d1363,r055,Butter Chicken,North Indian,nonveg,false,1,dairy;tree_nut,315,28,4,true
 d1364,r055,Paneer Butter Masala,North Indian,veg,false,1,dairy;tree_nut,245,19,3.8,true
@@ -1380,17 +1380,17 @@ d1378,r056,Medu Vada,South Indian,veg,false,1,,100,12,3.7,true
 d1379,r056,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,115,8,3.5,true
 d1380,r056,Plain Dosa,South Indian,veg,true,0,,95,11,3.4,true
 d1381,r056,Kothu Parotta Veg,South Indian,veg,false,1,gluten,175,13,3.3,true
-d1382,r056,Mysore Masala Dosa,South Indian,veg,false,2,dairy;mustard,155,13,4.5,true
+d1382,r056,Mysore Masala Dosa,South Indian,veg,false,3,dairy;mustard,155,13,4.5,true
 d1383,r056,Thayir Vadai,South Indian,veg,false,1,dairy;gluten;mustard,110,7,4.5,true
 d1384,r056,Podi Dosa,South Indian,veg,true,1,dairy;gluten;sesame,150,14,4.3,true
 d1385,r056,Podi Idli,South Indian,veg,true,1,dairy;gluten;sesame,115,11,3.9,true
-d1386,r056,Rava Dosa,South Indian,veg,true,2,dairy;gluten,130,14,4.3,true
+d1386,r056,Rava Dosa,South Indian,veg,true,3,dairy;gluten,130,14,4.3,true
 d1387,r056,Onion Uttapam,South Indian,veg,false,1,,125,12,4.3,true
 d1388,r056,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,205,14,3.3,true
 d1389,r056,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,185,17,3.5,false
 d1390,r056,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,225,13,3.4,true
-d1391,r056,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,305,17,4.7,true
-d1392,r056,Chilli Fish,Chinese,nonveg,false,2,egg;fish;gluten;soy,335,16,3.9,true
+d1391,r056,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,305,17,4.7,true
+d1392,r056,Chilli Fish,Chinese,nonveg,false,3,egg;fish;gluten;soy,335,16,3.9,true
 d1393,r056,Chicken Steamed Momos,Chinese,nonveg,false,1,gluten;soy,180,17,4.9,true
 d1394,r056,Chicken Manchurian,Chinese,nonveg,false,1,egg;gluten;soy,295,17,4.5,true
 d1395,r056,Chocolate Brownie,Desserts,egg,false,0,dairy;egg;gluten;soy;tree_nut,145,7,3.8,true
@@ -1407,16 +1407,16 @@ d1405,r057,Dal Makhani,North Indian,veg,false,1,dairy,205,19,4.1,true
 d1406,r057,Chole Bhature,North Indian,veg,false,1,dairy;gluten,165,20,4.2,true
 d1407,r057,Jain Dal Fry,North Indian,veg,true,1,dairy;gluten,170,16,4,true
 d1408,r057,Jeera Rice,North Indian,veg,true,0,dairy,130,11,3.8,false
-d1409,r057,Kadai Paneer,North Indian,veg,false,2,dairy,225,25,4.2,true
+d1409,r057,Kadai Paneer,North Indian,veg,false,3,dairy,225,25,4.2,true
 d1410,r057,Chicken Tikka Masala,North Indian,nonveg,false,1,dairy;tree_nut,305,31,4.9,true
 d1411,r057,Aloo Gobi,North Indian,veg,false,1,,170,16,4.4,true
 d1412,r057,Boondi Raita,North Indian,veg,true,0,dairy,80,5,3.6,true
-d1413,r057,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,265,33,3.8,true
+d1413,r057,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,265,33,3.8,true
 d1414,r057,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,355,36,3.6,true
 d1415,r057,Veg Dum Biryani,Mughlai,veg,false,1,dairy,200,35,3.4,true
 d1416,r057,Egg Biryani,Mughlai,egg,false,1,dairy;egg,215,23,3.8,true
 d1417,r057,Hara Bhara Kebab,Mughlai,veg,false,1,,200,22,4,true
-d1418,r057,Mirchi Ka Salan,Mughlai,veg,false,3,peanut;sesame,165,18,4.4,true
+d1418,r057,Mirchi Ka Salan,Mughlai,veg,false,5,peanut;sesame,165,18,4.4,true
 d1419,r057,Nihari,Mughlai,nonveg,false,1,dairy;gluten,405,38,4,true
 d1420,r057,Mishti Doi,Desserts,veg,true,0,dairy,80,3,3.4,true
 d1421,r057,Gulab Jamun,Desserts,veg,true,0,dairy;gluten,75,4,3.3,true
@@ -1439,9 +1439,9 @@ d1437,r058,Jain Bhel Puri,Street Food,veg,true,1,peanut,100,7,3.5,true
 d1438,r058,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,225,17,3.7,true
 d1439,r058,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,195,15,3.6,true
 d1440,r058,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,270,17,4.2,true
-d1441,r058,Chilli Chicken,Chinese,nonveg,false,2,NOT_DECLARED,345,22,4.7,true
-d1442,r058,Hot and Sour Soup,Chinese,veg,false,2,gluten;soy,150,10,4.4,true
-d1443,r058,Schezwan Noodles,Chinese,veg,false,3,gluten;soy,225,13,4.4,true
+d1441,r058,Chilli Chicken,Chinese,nonveg,false,3,NOT_DECLARED,345,22,4.7,true
+d1442,r058,Hot and Sour Soup,Chinese,veg,false,3,gluten;soy,150,10,4.4,true
+d1443,r058,Schezwan Noodles,Chinese,veg,false,5,gluten;soy,225,13,4.4,true
 d1444,r058,Veg Manchurian Gravy,Chinese,veg,false,1,gluten;soy,250,17,3.4,true
 d1445,r058,Double Ka Meetha,Desserts,veg,true,0,dairy;gluten;tree_nut,160,9,4,true
 d1446,r058,Mysore Pak,Desserts,veg,true,0,dairy,110,3,3.7,true
@@ -1484,12 +1484,12 @@ d1482,r060,Appam with Veg Stew,South Indian,veg,false,1,,155,19,4.6,true
 d1483,r060,Jain Tomato Uttapam,South Indian,veg,true,1,,110,14,3.6,true
 d1484,r060,Malabar Parotta,South Indian,veg,true,0,gluten,45,11,4.2,true
 d1485,r060,Avial,South Indian,veg,false,1,dairy,150,18,3.7,true
-d1486,r060,Pepper Chicken Dry,South Indian,nonveg,false,2,,275,25,3.9,true
+d1486,r060,Pepper Chicken Dry,South Indian,nonveg,false,3,,275,25,3.9,true
 d1487,r060,Tomato Rasam,South Indian,veg,false,1,gluten;mustard,70,7,4.8,true
 d1488,r060,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,170,14,3.5,true
 d1489,r060,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,160,15,4.5,false
 d1490,r060,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,205,15,4.5,true
-d1491,r060,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,255,20,4,true
+d1491,r060,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,255,20,4,true
 d1492,r060,Paneer Fried Momos,Chinese,veg,false,1,dairy;gluten;soy,140,17,4.8,true
 d1493,r060,Veg Manchurian Gravy,Chinese,veg,false,1,gluten;soy,180,17,3.8,true
 d1494,r060,Chicken Lollipop,Chinese,nonveg,false,1,egg;gluten;soy,245,23,4.7,true
@@ -1499,7 +1499,7 @@ d1497,r060,Rasgulla,Desserts,veg,true,0,dairy;gluten,75,5,4.2,true
 d1498,r060,Filter Coffee,Beverages,veg,true,0,dairy,45,6,3.6,true
 d1499,r060,Masala Chaas,Beverages,veg,true,1,dairy,50,3,4.5,true
 d1500,r060,Ginger Lemon Tea,Beverages,veg,false,0,,45,5,3.3,false
-d1501,r061,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,405,34,4.1,true
+d1501,r061,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,405,34,4.1,true
 d1502,r061,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,525,42,3.6,true
 d1503,r061,Veg Dum Biryani,Mughlai,veg,false,1,dairy,290,24,4.3,true
 d1504,r061,Egg Biryani,Mughlai,egg,false,1,dairy;egg,290,24,4.9,true
@@ -1524,7 +1524,7 @@ d1522,r061,Kulfi Malai,Desserts,veg,true,0,dairy;tree_nut,105,3,4.1,true
 d1523,r061,Masala Chai,Beverages,veg,false,0,dairy,50,5,4.8,true
 d1524,r061,Ginger Lemon Tea,Beverages,veg,false,0,,60,5,4.9,true
 d1525,r061,Masala Chaas,Beverages,veg,true,1,dairy,75,3,3.2,true
-d1526,r062,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,330,33,4.9,true
+d1526,r062,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,330,33,4.9,true
 d1527,r062,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,395,34,4.6,true
 d1528,r062,Veg Dum Biryani,Mughlai,veg,false,1,dairy,230,26,4.1,true
 d1529,r062,Egg Biryani,Mughlai,egg,false,1,dairy;egg,225,23,4.1,true
@@ -1539,10 +1539,10 @@ d1537,r062,Mutton Seekh Kebab,Mughlai,nonveg,false,1,,355,24,3.6,true
 d1538,r062,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,195,15,4,true
 d1539,r062,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,175,13,4.5,true
 d1540,r062,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,235,17,3.6,true
-d1541,r062,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,265,21,3.4,true
+d1541,r062,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,265,21,3.4,true
 d1542,r062,Chicken Hakka Noodles,Chinese,nonveg,false,1,gluten;soy,235,16,3.3,true
 d1543,r062,Veg Manchurian Gravy,Chinese,veg,false,1,gluten;soy,195,21,4.3,true
-d1544,r062,Hot and Sour Soup,Chinese,veg,false,2,gluten;soy,145,10,4,true
+d1544,r062,Hot and Sour Soup,Chinese,veg,false,3,gluten;soy,145,10,4,true
 d1545,r062,Coconut Ladoo,Desserts,veg,true,0,dairy,85,3,4,true
 d1546,r062,Kheer,Desserts,veg,true,0,dairy;tree_nut,105,4,4.9,true
 d1547,r062,Coconut Jaggery Modak,Desserts,veg,true,0,,95,8,3.2,true
@@ -1555,7 +1555,7 @@ d1553,r063,Medu Vada,South Indian,veg,false,1,,95,9,4.6,true
 d1554,r063,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,110,8,4.9,true
 d1555,r063,Plain Dosa,South Indian,veg,true,0,,95,9,4.1,true
 d1556,r063,Pesarattu,South Indian,veg,false,1,,140,14,4.1,true
-d1557,r063,Chicken Chettinad,South Indian,nonveg,false,3,NOT_DECLARED,355,28,4.1,true
+d1557,r063,Chicken Chettinad,South Indian,nonveg,false,5,NOT_DECLARED,355,28,4.1,true
 d1558,r063,Podi Dosa,South Indian,veg,true,1,dairy;gluten;sesame,150,13,4.7,true
 d1559,r063,Bisi Bele Bath,South Indian,veg,false,1,dairy;gluten;mustard;peanut,160,17,4.3,true
 d1560,r063,Onion Uttapam,South Indian,veg,false,1,,140,13,4.2,true
@@ -1564,8 +1564,8 @@ d1562,r063,Tomato Rasam,South Indian,veg,false,1,gluten;mustard,80,9,4,false
 d1563,r063,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,190,17,4,true
 d1564,r063,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,200,13,4.8,true
 d1565,r063,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,245,15,4.6,true
-d1566,r063,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,285,17,3.9,true
-d1567,r063,Chilli Paneer,Chinese,veg,false,2,dairy;gluten;soy,270,18,3.5,true
+d1566,r063,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,285,17,3.9,true
+d1567,r063,Chilli Paneer,Chinese,veg,false,3,dairy;gluten;soy,270,18,3.5,true
 d1568,r063,Prawn Fried Rice,Chinese,nonveg,false,0,egg;gluten;shellfish;soy,300,17,4.8,true
 d1569,r063,Chicken Lollipop,Chinese,nonveg,false,1,egg;gluten;soy,310,23,4.5,true
 d1570,r063,Fresh Fruit Salad,Desserts,veg,true,0,,120,6,3.9,true
@@ -1578,20 +1578,20 @@ d1576,r064,Goan Fish Curry,Coastal,nonveg,false,1,NOT_DECLARED,380,31,4.2,false
 d1577,r064,Goan Prawn Curry,Coastal,nonveg,false,1,shellfish,375,27,4.3,true
 d1578,r064,Fish Fry Tawa,Coastal,nonveg,false,1,fish,340,19,3.6,true
 d1579,r064,Steamed Red Rice,Coastal,veg,true,0,,90,7,4.5,true
-d1580,r064,Chicken Ghee Roast,Coastal,nonveg,false,3,dairy,375,24,4.4,true
-d1581,r064,Crab Masala,Coastal,nonveg,false,2,shellfish,460,39,3.9,true
+d1580,r064,Chicken Ghee Roast,Coastal,nonveg,false,5,dairy,375,24,4.4,true
+d1581,r064,Crab Masala,Coastal,nonveg,false,3,shellfish,460,39,3.9,true
 d1582,r064,Squid Butter Garlic,Coastal,nonveg,false,1,dairy;shellfish,375,21,3.4,true
-d1583,r064,Chicken Cafreal,Coastal,nonveg,false,2,,320,31,4,true
+d1583,r064,Chicken Cafreal,Coastal,nonveg,false,3,,320,31,4,true
 d1584,r064,Kerala Fish Moilee,Coastal,nonveg,false,1,fish;mustard,360,27,4.1,true
 d1585,r064,Cabbage Thoran,Coastal,veg,true,1,mustard,145,16,4.8,true
-d1586,r064,Egg Roast Kerala Style,Coastal,egg,false,2,egg,205,18,3.9,true
-d1587,r064,Prawn Ghee Roast,Coastal,nonveg,false,3,dairy;shellfish,395,24,3.5,true
+d1586,r064,Egg Roast Kerala Style,Coastal,egg,false,3,egg,205,18,3.9,true
+d1587,r064,Prawn Ghee Roast,Coastal,nonveg,false,5,dairy;shellfish,395,24,3.5,true
 d1588,r064,Masala Dosa,South Indian,veg,false,1,dairy;mustard,135,14,4.8,true
 d1589,r064,Idli Sambar,South Indian,veg,false,1,gluten;mustard,80,10,3.9,true
 d1590,r064,Medu Vada,South Indian,veg,false,1,,100,9,4.8,true
 d1591,r064,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,110,7,4.8,false
 d1592,r064,Appam with Veg Stew,South Indian,veg,false,1,,190,17,3.7,true
-d1593,r064,Gongura Mutton,South Indian,nonveg,false,3,,445,38,4.8,true
+d1593,r064,Gongura Mutton,South Indian,nonveg,false,5,,445,38,4.8,true
 d1594,r064,Malabar Parotta,South Indian,veg,true,0,gluten,55,11,4.3,true
 d1595,r064,Double Ka Meetha,Desserts,veg,true,0,dairy;gluten;tree_nut,140,9,3.4,true
 d1596,r064,Gajar Halwa,Desserts,veg,false,0,dairy;tree_nut,135,7,3.3,true
@@ -1636,7 +1636,7 @@ d1634,r066,Anda Bhurji,North Indian,egg,false,1,dairy;egg,155,13,3.9,true
 d1635,r066,Aloo Gobi,North Indian,veg,false,1,,175,22,3.7,true
 d1636,r066,Tandoori Chicken Half,North Indian,nonveg,false,1,dairy;mustard,325,36,4,false
 d1637,r066,Jain Palak Paneer,North Indian,veg,true,1,dairy,245,25,3.5,true
-d1638,r066,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,310,32,4.4,true
+d1638,r066,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,310,32,4.4,true
 d1639,r066,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,370,31,3.7,true
 d1640,r066,Veg Dum Biryani,Mughlai,veg,false,1,dairy,210,32,3.8,true
 d1641,r066,Egg Biryani,Mughlai,egg,false,1,dairy;egg,210,30,4.4,true
@@ -1654,7 +1654,7 @@ d1652,r067,Idli Sambar,South Indian,veg,false,1,gluten;mustard,70,8,3.8,true
 d1653,r067,Medu Vada,South Indian,veg,false,1,,85,11,4.9,true
 d1654,r067,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,100,10,4.3,true
 d1655,r067,Plain Dosa,South Indian,veg,true,0,,80,9,4,true
-d1656,r067,Pepper Chicken Dry,South Indian,nonveg,false,2,,270,19,4.6,true
+d1656,r067,Pepper Chicken Dry,South Indian,nonveg,false,3,,270,19,4.6,true
 d1657,r067,Set Dosa,South Indian,veg,true,0,,95,13,4.7,true
 d1658,r067,Kothu Parotta Veg,South Indian,veg,false,1,gluten,140,17,3.4,true
 d1659,r067,Jain Tomato Uttapam,South Indian,veg,true,1,,115,17,3.3,true
@@ -1664,7 +1664,7 @@ d1662,r067,Onion Uttapam,South Indian,veg,false,1,,110,15,3.6,true
 d1663,r067,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,165,15,3.7,true
 d1664,r067,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,150,16,3.6,true
 d1665,r067,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,195,14,4.5,true
-d1666,r067,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,245,21,4.3,true
+d1666,r067,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,245,21,4.3,true
 d1667,r067,Egg Fried Rice,Chinese,egg,false,1,egg;gluten;soy,165,12,4.1,true
 d1668,r067,Egg Hakka Noodles,Chinese,egg,false,1,egg;gluten;soy,170,17,3.6,true
 d1669,r067,Honey Chilli Potato,Chinese,veg,false,1,gluten;sesame;soy,170,17,3.5,true
@@ -1674,13 +1674,13 @@ d1672,r067,Gajar Halwa,Desserts,veg,false,0,dairy;tree_nut,105,7,3.2,true
 d1673,r067,Filter Coffee,Beverages,veg,true,0,dairy,45,5,3.9,true
 d1674,r067,Cold Coffee,Beverages,veg,true,0,dairy;tree_nut,100,6,4.4,true
 d1675,r067,Rose Milk,Beverages,veg,true,0,NOT_DECLARED,75,3,4.7,true
-d1676,r068,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,365,37,3.5,true
+d1676,r068,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,365,37,3.5,true
 d1677,r068,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,480,36,3.8,true
 d1678,r068,Veg Dum Biryani,Mughlai,veg,false,1,dairy,285,31,3.6,true
 d1679,r068,Egg Biryani,Mughlai,egg,false,1,dairy;egg,275,23,4.9,false
 d1680,r068,Chicken Korma,Mughlai,nonveg,false,0,dairy;tree_nut,395,32,4.2,true
 d1681,r068,Mutton Korma,Mughlai,nonveg,false,0,dairy;tree_nut,475,33,4.2,false
-d1682,r068,Mirchi Ka Salan,Mughlai,veg,false,3,peanut;sesame,195,20,3.4,true
+d1682,r068,Mirchi Ka Salan,Mughlai,veg,false,5,peanut;sesame,195,20,3.4,true
 d1683,r068,Lucknowi Chicken Biryani,Mughlai,nonveg,false,0,dairy,385,33,4.4,false
 d1684,r068,Galouti Kebab,Mughlai,nonveg,false,0,dairy;tree_nut,395,31,3.9,true
 d1685,r068,Nihari,Mughlai,nonveg,false,1,dairy;gluten,505,42,3.8,true
@@ -1691,7 +1691,7 @@ d1689,r068,Idli Sambar,South Indian,veg,false,1,gluten;mustard,85,7,3.5,true
 d1690,r068,Medu Vada,South Indian,veg,false,1,,105,11,3.6,true
 d1691,r068,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,125,7,4.1,true
 d1692,r068,Onion Uttapam,South Indian,veg,false,1,,155,15,3.9,true
-d1693,r068,Rava Dosa,South Indian,veg,true,2,dairy;gluten,140,13,3.5,true
+d1693,r068,Rava Dosa,South Indian,veg,true,3,dairy;gluten,140,13,3.5,true
 d1694,r068,Avial,South Indian,veg,false,1,dairy,180,21,4.6,true
 d1695,r068,Jalebi,Desserts,veg,true,0,dairy;gluten,105,9,3.3,true
 d1696,r068,Mishti Doi,Desserts,veg,true,0,dairy,95,3,3.7,true
@@ -1699,12 +1699,12 @@ d1697,r068,Gulab Jamun,Desserts,veg,true,0,dairy;gluten,90,5,4.9,true
 d1698,r068,Filter Coffee,Beverages,veg,true,0,dairy,60,4,3.6,true
 d1699,r068,Falooda,Beverages,veg,true,0,NOT_DECLARED,175,6,4.8,true
 d1700,r068,Watermelon Juice,Beverages,veg,true,0,,100,6,3.6,true
-d1701,r069,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,NOT_DECLARED,350,35,4.7,true
+d1701,r069,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,NOT_DECLARED,350,35,4.7,true
 d1702,r069,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,460,35,4.9,true
 d1703,r069,Veg Dum Biryani,Mughlai,veg,false,1,dairy,265,25,4.1,true
 d1704,r069,Egg Biryani,Mughlai,egg,false,1,dairy;egg,260,26,4.4,false
 d1705,r069,Chicken Korma,Mughlai,nonveg,false,0,dairy;tree_nut,405,24,3.3,true
-d1706,r069,Mirchi Ka Salan,Mughlai,veg,false,3,peanut;sesame,205,20,3.8,true
+d1706,r069,Mirchi Ka Salan,Mughlai,veg,false,5,peanut;sesame,205,20,3.8,true
 d1707,r069,Hara Bhara Kebab,Mughlai,veg,false,1,,250,17,3.4,false
 d1708,r069,Chicken Malai Kebab,Mughlai,nonveg,false,0,dairy;tree_nut,400,27,4.1,true
 d1709,r069,Mint Raita,Mughlai,veg,true,0,dairy,100,6,3.5,true
@@ -1716,7 +1716,7 @@ d1714,r069,Idli Sambar,South Indian,veg,false,1,gluten;mustard,90,8,4.5,true
 d1715,r069,Medu Vada,South Indian,veg,false,1,,110,10,3.5,true
 d1716,r069,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,130,9,3.5,true
 d1717,r069,Jain Curd Rice,South Indian,veg,true,0,dairy;mustard,125,8,4.2,true
-d1718,r069,Chicken Chettinad,South Indian,nonveg,false,3,,350,27,3.7,true
+d1718,r069,Chicken Chettinad,South Indian,nonveg,false,5,,350,27,3.7,true
 d1719,r069,Plain Dosa,South Indian,veg,true,0,,105,9,4.9,true
 d1720,r069,Moong Dal Halwa,Desserts,veg,true,0,dairy;tree_nut,165,6,4.1,true
 d1721,r069,Rasgulla,Desserts,veg,true,0,dairy;gluten,95,3,3.6,true
@@ -1734,8 +1734,8 @@ d1732,r070,Paneer Kathi Roll,Street Food,veg,false,1,dairy;gluten,160,13,4.8,tru
 d1733,r070,Bun Maska,Street Food,veg,true,0,dairy;gluten,55,4,3.4,true
 d1734,r070,Dahi Puri,Street Food,veg,false,0,dairy;gluten,85,6,3.8,true
 d1735,r070,Veg Grilled Sandwich,Street Food,veg,false,1,dairy;gluten,130,9,4.1,false
-d1736,r070,Mirchi Bajji,Street Food,veg,true,3,gluten,70,11,4.8,true
-d1737,r070,Misal Pav,Street Food,veg,false,3,dairy;gluten;mustard,120,14,4.1,true
+d1736,r070,Mirchi Bajji,Street Food,veg,true,5,gluten,70,11,4.8,true
+d1737,r070,Misal Pav,Street Food,veg,false,5,dairy;gluten;mustard,120,14,4.1,true
 d1738,r070,Butter Chicken,North Indian,nonveg,false,1,dairy;tree_nut,295,28,4.7,true
 d1739,r070,Paneer Butter Masala,North Indian,veg,false,1,dairy;tree_nut,245,22,3.5,true
 d1740,r070,Butter Naan,North Indian,veg,true,0,dairy;gluten,50,9,3.6,true
@@ -1757,7 +1757,7 @@ d1755,r071,Plain Dosa,South Indian,veg,true,0,,90,12,3.5,true
 d1756,r071,Ghee Roast Dosa,South Indian,veg,true,0,dairy,125,11,4.8,true
 d1757,r071,Malabar Parotta,South Indian,veg,true,0,gluten,50,9,4.4,false
 d1758,r071,Podi Dosa,South Indian,veg,true,1,dairy;gluten;sesame,140,14,3.6,true
-d1759,r071,Gongura Mutton,South Indian,nonveg,false,3,,415,31,3.3,true
+d1759,r071,Gongura Mutton,South Indian,nonveg,false,5,,415,31,3.3,true
 d1760,r071,Pesarattu,South Indian,veg,false,1,,120,13,3.5,true
 d1761,r071,Rava Upma,South Indian,veg,false,1,gluten;mustard;tree_nut,90,11,3.7,true
 d1762,r071,Set Dosa,South Indian,veg,true,0,,110,14,4.7,true
@@ -1766,7 +1766,7 @@ d1764,r071,Vada Pav,Street Food,veg,false,1,dairy;gluten;mustard;peanut,45,6,3.6
 d1765,r071,Pani Puri,Street Food,veg,false,1,gluten,65,5,3.8,true
 d1766,r071,Chicken Kathi Roll,Street Food,nonveg,false,1,dairy;gluten,200,13,3.7,true
 d1767,r071,Bhel Puri,Street Food,veg,false,1,peanut,85,6,3.4,true
-d1768,r071,Misal Pav,Street Food,veg,false,3,NOT_DECLARED,120,13,3.7,true
+d1768,r071,Misal Pav,Street Food,veg,false,5,NOT_DECLARED,120,13,3.7,true
 d1769,r071,Double Egg Chicken Roll,Street Food,nonveg,false,1,egg;gluten,195,13,4.1,true
 d1770,r071,Phirni,Desserts,veg,true,0,dairy;tree_nut,105,5,4.7,true
 d1771,r071,Gulab Jamun,Desserts,veg,true,0,dairy;gluten,80,4,4.6,true
@@ -1802,14 +1802,14 @@ d1800,r072,Fresh Lime Water,Beverages,veg,true,0,,65,3,3.3,true
 d1801,r073,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,175,14,3.6,true
 d1802,r073,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,180,15,4.8,true
 d1803,r073,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,205,15,4.9,true
-d1804,r073,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,245,19,4.7,false
-d1805,r073,Chilli Paneer,Chinese,veg,false,2,dairy;gluten;soy,255,18,3.4,true
-d1806,r073,Chicken Manchow Soup,Chinese,nonveg,false,2,gluten;soy,150,13,4.5,true
-d1807,r073,Chilli Garlic Noodles,Chinese,veg,false,2,gluten;soy,180,16,3.7,true
+d1804,r073,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,245,19,4.7,false
+d1805,r073,Chilli Paneer,Chinese,veg,false,3,dairy;gluten;soy,255,18,3.4,true
+d1806,r073,Chicken Manchow Soup,Chinese,nonveg,false,3,gluten;soy,150,13,4.5,true
+d1807,r073,Chilli Garlic Noodles,Chinese,veg,false,3,gluten;soy,180,16,3.7,true
 d1808,r073,Crispy Corn,Chinese,veg,false,1,,180,14,4.7,false
 d1809,r073,Tofu in Black Pepper Sauce,Chinese,veg,false,1,gluten;soy,225,18,4.3,true
-d1810,r073,Jain Chilli Paneer,Chinese,veg,true,2,dairy;gluten;soy,230,15,4,true
-d1811,r073,Dragon Chicken,Chinese,nonveg,false,3,egg;gluten;soy;tree_nut,270,16,4.6,true
+d1810,r073,Jain Chilli Paneer,Chinese,veg,true,3,dairy;gluten;soy,230,15,4,true
+d1811,r073,Dragon Chicken,Chinese,nonveg,false,5,egg;gluten;soy;tree_nut,270,16,4.6,true
 d1812,r073,Honey Chilli Potato,Chinese,veg,false,1,gluten;sesame;soy,205,18,3.8,true
 d1813,r073,Butter Chicken,North Indian,nonveg,false,1,dairy;tree_nut,315,30,3.7,true
 d1814,r073,Paneer Butter Masala,North Indian,veg,false,1,dairy;tree_nut,250,24,4.8,true
@@ -1824,7 +1824,7 @@ d1822,r073,Gulab Jamun,Desserts,veg,true,0,dairy;gluten,80,4,3.7,true
 d1823,r073,Sweet Lassi,Beverages,veg,true,0,dairy,90,4,3.3,true
 d1824,r073,Masala Chai,Beverages,veg,false,0,dairy,40,6,4.1,true
 d1825,r073,Orange Juice,Beverages,veg,true,0,,95,5,3.6,true
-d1826,r074,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,275,34,3.8,true
+d1826,r074,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,275,34,3.8,true
 d1827,r074,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,405,31,3.3,true
 d1828,r074,Veg Dum Biryani,Mughlai,veg,false,1,dairy,205,26,4.6,true
 d1829,r074,Egg Biryani,Mughlai,egg,false,1,dairy;egg,220,27,4.4,true
@@ -1839,7 +1839,7 @@ d1837,r074,Jain Veg Biryani,Mughlai,veg,true,1,dairy;tree_nut,225,33,3.7,true
 d1838,r074,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,170,17,4.5,true
 d1839,r074,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,170,13,4.7,true
 d1840,r074,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,200,18,4.2,true
-d1841,r074,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,260,16,4.9,true
+d1841,r074,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,260,16,4.9,true
 d1842,r074,Chicken Hakka Noodles,Chinese,nonveg,false,1,gluten;soy,200,17,4.1,true
 d1843,r074,Veg Spring Roll,Chinese,veg,false,0,gluten;soy,140,13,3.8,true
 d1844,r074,Prawn Fried Rice,Chinese,nonveg,false,0,egg;gluten;shellfish;soy,250,16,4.6,true
@@ -1849,7 +1849,7 @@ d1847,r074,Mishti Doi,Desserts,veg,true,0,dairy,80,3,3.4,false
 d1848,r074,Masala Chai,Beverages,veg,false,0,dairy,40,6,3.2,true
 d1849,r074,Aam Panna,Beverages,veg,true,0,,70,3,3.9,true
 d1850,r074,Filter Coffee,Beverages,veg,true,0,dairy,45,6,4.2,true
-d1851,r075,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,325,26,3.9,true
+d1851,r075,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,325,26,3.9,true
 d1852,r075,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,445,40,3.3,true
 d1853,r075,Veg Dum Biryani,Mughlai,veg,false,1,dairy,265,27,3.9,true
 d1854,r075,Egg Biryani,Mughlai,egg,false,1,dairy;egg,240,24,4.1,true
@@ -1879,11 +1879,11 @@ d1877,r076,Goan Prawn Curry,Coastal,nonveg,false,1,shellfish,320,27,4.5,true
 d1878,r076,Fish Fry Tawa,Coastal,nonveg,false,1,fish,290,21,3.7,true
 d1879,r076,Steamed Red Rice,Coastal,veg,true,0,,75,9,4.7,true
 d1880,r076,Sol Kadhi,Coastal,veg,false,1,,60,4,4.7,true
-d1881,r076,Egg Roast Kerala Style,Coastal,egg,false,2,egg,165,16,3.7,true
-d1882,r076,Crab Masala,Coastal,nonveg,false,2,shellfish,420,37,4.2,true
+d1881,r076,Egg Roast Kerala Style,Coastal,egg,false,3,egg,165,16,3.7,true
+d1882,r076,Crab Masala,Coastal,nonveg,false,3,shellfish,420,37,4.2,true
 d1883,r076,Veg Stew Kerala Style,Coastal,veg,false,1,,160,21,3.8,true
 d1884,r076,Kadala Curry,Coastal,veg,false,1,mustard,165,24,4.8,true
-d1885,r076,Chicken Xacuti,Coastal,nonveg,false,2,peanut,315,33,4.5,true
+d1885,r076,Chicken Xacuti,Coastal,nonveg,false,3,peanut,315,33,4.5,true
 d1886,r076,Kerala Fish Moilee,Coastal,nonveg,false,1,fish;mustard,300,22,3.6,true
 d1887,r076,Squid Butter Garlic,Coastal,nonveg,false,1,dairy;shellfish,320,18,4.6,true
 d1888,r076,Masala Dosa,South Indian,veg,false,1,dairy;mustard,110,13,4.8,true
@@ -1907,7 +1907,7 @@ d1905,r077,Plain Dosa,South Indian,veg,true,0,,105,9,4.6,true
 d1906,r077,Bisi Bele Bath,South Indian,veg,false,1,dairy;gluten;mustard;peanut,150,17,3.8,true
 d1907,r077,Malabar Parotta,South Indian,veg,true,0,gluten,60,10,3.6,true
 d1908,r077,Appam with Veg Stew,South Indian,veg,false,1,,200,19,3.6,true
-d1909,r077,Chicken 65,South Indian,nonveg,false,3,dairy;egg,280,16,4.6,true
+d1909,r077,Chicken 65,South Indian,nonveg,false,5,dairy;egg,280,16,4.6,true
 d1910,r077,Pesarattu,South Indian,veg,false,1,,140,13,4.4,true
 d1911,r077,Kothu Parotta Egg,South Indian,egg,false,1,egg;gluten,215,14,3.7,true
 d1912,r077,Avial,South Indian,veg,false,1,dairy,190,18,4.8,true
@@ -1927,12 +1927,12 @@ d1925,r077,Fresh Lime Water,Beverages,veg,true,0,,65,3,3.4,true
 d1926,r078,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,200,15,4,true
 d1927,r078,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,180,14,4.7,true
 d1928,r078,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,225,14,4.6,true
-d1929,r078,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,285,20,4.8,true
-d1930,r078,Chilli Paneer,Chinese,veg,false,2,dairy;gluten;soy,270,20,3.6,true
-d1931,r078,Chicken Manchow Soup,Chinese,nonveg,false,2,gluten;soy,160,13,4.4,true
+d1929,r078,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,285,20,4.8,true
+d1930,r078,Chilli Paneer,Chinese,veg,false,3,dairy;gluten;soy,270,20,3.6,true
+d1931,r078,Chicken Manchow Soup,Chinese,nonveg,false,3,gluten;soy,160,13,4.4,true
 d1932,r078,Prawn Fried Rice,Chinese,nonveg,false,0,egg;gluten;shellfish;soy,285,17,4.6,true
 d1933,r078,Egg Fried Rice,Chinese,egg,false,1,egg;gluten;soy,205,16,3.7,false
-d1934,r078,Hot and Sour Soup,Chinese,veg,false,2,gluten;soy,135,10,3.9,true
+d1934,r078,Hot and Sour Soup,Chinese,veg,false,3,gluten;soy,135,10,3.9,true
 d1935,r078,Paneer Fried Momos,Chinese,veg,false,1,dairy;gluten;soy,175,15,4.5,true
 d1936,r078,Crispy Corn,Chinese,veg,false,1,,205,16,3.7,true
 d1937,r078,Jain Hakka Noodles,Chinese,veg,true,1,gluten;soy,195,17,4.2,true
@@ -1958,10 +1958,10 @@ d1956,r079,Chole Bhature,North Indian,veg,false,1,dairy;gluten,230,22,3.5,true
 d1957,r079,Anda Bhurji,North Indian,egg,false,1,dairy;egg,200,12,4,false
 d1958,r079,Matar Paneer,North Indian,veg,false,1,dairy,295,24,3.4,true
 d1959,r079,Jain Paneer Tikka Masala,North Indian,veg,true,1,dairy;tree_nut,325,23,4.7,true
-d1960,r079,Kadai Chicken,North Indian,nonveg,false,2,,390,23,3.3,true
+d1960,r079,Kadai Chicken,North Indian,nonveg,false,3,,390,23,3.3,true
 d1961,r079,Egg Curry,North Indian,egg,false,1,egg,250,19,4.2,true
 d1962,r079,Jeera Rice,North Indian,veg,true,0,dairy,185,11,4.3,true
-d1963,r079,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,400,28,4.9,true
+d1963,r079,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,400,28,4.9,true
 d1964,r079,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,485,38,4.4,true
 d1965,r079,Veg Dum Biryani,Mughlai,veg,false,1,dairy,300,30,3.8,true
 d1966,r079,Egg Biryani,Mughlai,egg,false,1,dairy;egg,275,24,3.6,false
@@ -1991,7 +1991,7 @@ d1989,r080,Idli Sambar,South Indian,veg,false,1,NOT_DECLARED,80,9,4.5,true
 d1990,r080,Medu Vada,South Indian,veg,false,1,,100,9,3.6,false
 d1991,r080,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,115,7,4.6,true
 d1992,r080,Onion Uttapam,South Indian,veg,false,1,,125,13,3.7,true
-d1993,r080,Rava Dosa,South Indian,veg,true,2,dairy;gluten,130,17,4.5,true
+d1993,r080,Rava Dosa,South Indian,veg,true,3,dairy;gluten,130,17,4.5,true
 d1994,r080,Bisi Bele Bath,South Indian,veg,false,1,dairy;gluten;mustard;peanut,145,13,4.1,true
 d1995,r080,Gulab Jamun,Desserts,veg,true,0,dairy;gluten,80,4,4.3,true
 d1996,r080,Moong Dal Halwa,Desserts,veg,true,0,dairy;tree_nut,135,7,3.9,true
@@ -2002,10 +2002,10 @@ d2000,r080,Masala Chaas,Beverages,veg,true,1,dairy,60,4,4.6,true
 d2001,r081,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,190,17,4.8,true
 d2002,r081,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,185,17,3.8,true
 d2003,r081,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,215,13,3.3,true
-d2004,r081,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,270,15,3.5,true
-d2005,r081,Chilli Paneer,Chinese,veg,false,2,dairy;gluten;soy,245,16,4.6,true
+d2004,r081,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,270,15,3.5,true
+d2005,r081,Chilli Paneer,Chinese,veg,false,3,dairy;gluten;soy,245,16,4.6,true
 d2006,r081,Chicken Hakka Noodles,Chinese,nonveg,false,1,gluten;soy,225,15,3.2,true
-d2007,r081,Chilli Fish,Chinese,nonveg,false,2,egg;fish;gluten;soy,325,18,3.7,true
+d2007,r081,Chilli Fish,Chinese,nonveg,false,3,egg;fish;gluten;soy,325,18,3.7,true
 d2008,r081,Chicken Steamed Momos,Chinese,nonveg,false,1,gluten;soy,155,13,4.5,true
 d2009,r081,Paneer Fried Momos,Chinese,veg,false,1,dairy;gluten;soy,165,17,3.8,true
 d2010,r081,Sweet Corn Soup,Chinese,veg,false,1,,125,10,4.8,true
@@ -2042,7 +2042,7 @@ d2040,r082,Medu Vada,South Indian,veg,false,1,,90,10,3.8,true
 d2041,r082,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,110,9,4.4,true
 d2042,r082,Steamed Idli,South Indian,veg,true,0,,55,7,4.4,true
 d2043,r082,Egg Dosa,South Indian,egg,false,1,egg,120,10,4.5,true
-d2044,r082,Rava Dosa,South Indian,veg,true,2,NOT_DECLARED,125,17,3.7,true
+d2044,r082,Rava Dosa,South Indian,veg,true,3,NOT_DECLARED,125,17,3.7,true
 d2045,r082,Chocolate Brownie,Desserts,egg,false,0,dairy;egg;gluten;soy;tree_nut,145,6,3.2,false
 d2046,r082,Gulab Jamun,Desserts,veg,true,0,dairy;gluten,75,4,3.2,true
 d2047,r082,Mango Fruit Cream,Desserts,veg,true,0,dairy;tree_nut,135,6,3.9,true
@@ -2056,15 +2056,15 @@ d2054,r083,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,130,8,4.2,tru
 d2055,r083,Plain Dosa,South Indian,veg,true,0,,100,12,4.9,true
 d2056,r083,Appam with Veg Stew,South Indian,veg,false,1,,200,22,4.5,true
 d2057,r083,Ven Pongal,South Indian,veg,false,1,dairy;tree_nut,120,14,3.6,true
-d2058,r083,Chicken 65,South Indian,nonveg,false,3,dairy;egg,295,20,3.7,true
-d2059,r083,Chicken Chettinad,South Indian,nonveg,false,3,,335,30,4.2,true
+d2058,r083,Chicken 65,South Indian,nonveg,false,5,dairy;egg,295,20,3.7,true
+d2059,r083,Chicken Chettinad,South Indian,nonveg,false,5,,335,30,4.2,true
 d2060,r083,Thayir Vadai,South Indian,veg,false,1,dairy;gluten;mustard,115,8,4.2,true
 d2061,r083,Avial,South Indian,veg,false,1,dairy,185,16,3.5,true
-d2062,r083,Rava Dosa,South Indian,veg,true,2,dairy;gluten,135,16,3.3,true
+d2062,r083,Rava Dosa,South Indian,veg,true,3,dairy;gluten,135,16,3.3,true
 d2063,r083,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,220,14,3.8,true
 d2064,r083,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,215,12,3.9,true
 d2065,r083,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,245,14,3.9,true
-d2066,r083,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,310,18,3.2,true
+d2066,r083,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,310,18,3.2,true
 d2067,r083,Chicken Manchurian,Chinese,nonveg,false,1,egg;gluten;soy,310,17,4.2,true
 d2068,r083,Egg Fried Rice,Chinese,egg,false,1,egg;gluten;soy,235,15,3.6,true
 d2069,r083,Garlic Prawns,Chinese,nonveg,false,0,dairy;gluten;shellfish;soy,420,16,3.4,true
@@ -2075,7 +2075,7 @@ d2073,r083,Filter Coffee,Beverages,veg,true,0,dairy,55,6,3.2,true
 d2074,r083,Kokum Sharbat,Beverages,veg,true,0,,80,3,4.8,true
 d2075,r083,Fresh Lime Soda,Beverages,veg,true,0,,85,4,3.3,false
 d2076,r084,Bengali Fish Curry,Bengali,nonveg,false,1,fish;mustard,300,26,4,true
-d2077,r084,Kosha Mangsho,Bengali,nonveg,false,2,dairy;mustard,390,39,4.7,false
+d2077,r084,Kosha Mangsho,Bengali,nonveg,false,3,dairy;mustard,390,39,4.7,false
 d2078,r084,Luchi,Bengali,veg,true,0,dairy;gluten,60,9,4,true
 d2079,r084,Kolkata Chicken Biryani,Bengali,nonveg,false,0,dairy;egg,315,33,3.3,true
 d2080,r084,Dhokar Dalna,Bengali,veg,false,1,gluten;mustard,205,21,3.8,true
@@ -2090,7 +2090,7 @@ d2088,r084,Masala Dosa,South Indian,veg,false,1,dairy;mustard,120,14,4.5,true
 d2089,r084,Idli Sambar,South Indian,veg,false,1,gluten;mustard,80,8,3.5,true
 d2090,r084,Medu Vada,South Indian,veg,false,1,,95,11,3.9,true
 d2091,r084,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,110,7,4.1,true
-d2092,r084,Andhra Chicken Fry,South Indian,nonveg,false,3,NOT_DECLARED,275,24,4.3,true
+d2092,r084,Andhra Chicken Fry,South Indian,nonveg,false,5,NOT_DECLARED,275,24,4.3,true
 d2093,r084,Kothu Parotta Veg,South Indian,veg,false,1,gluten,160,16,3.7,true
 d2094,r084,Coconut Rice,South Indian,veg,true,1,mustard;tree_nut,125,12,3.3,true
 d2095,r084,Moong Dal Halwa,Desserts,veg,true,0,dairy;tree_nut,135,6,3.8,false
@@ -2104,18 +2104,18 @@ d2102,r085,Goan Prawn Curry,Coastal,nonveg,false,1,shellfish,380,24,4.7,true
 d2103,r085,Fish Fry Tawa,Coastal,nonveg,false,1,fish,305,20,4.5,true
 d2104,r085,Steamed Red Rice,Coastal,veg,true,0,,85,8,3.5,true
 d2105,r085,Kerala Fish Moilee,Coastal,nonveg,false,1,fish;mustard,350,25,4.2,true
-d2106,r085,Malabar Fish Curry,Coastal,nonveg,false,2,fish,330,30,4.9,true
+d2106,r085,Malabar Fish Curry,Coastal,nonveg,false,3,fish,330,30,4.9,true
 d2107,r085,Mushroom Xacuti,Coastal,veg,false,1,,245,19,4,true
 d2108,r085,Squid Butter Garlic,Coastal,nonveg,false,1,dairy;shellfish,365,16,4.2,true
 d2109,r085,Sol Kadhi,Coastal,veg,false,1,,70,4,4.3,true
-d2110,r085,Chicken Ghee Roast,Coastal,nonveg,false,3,dairy,335,31,3.7,true
+d2110,r085,Chicken Ghee Roast,Coastal,nonveg,false,5,dairy,335,31,3.7,true
 d2111,r085,Neer Dosa,Coastal,veg,true,0,,95,12,4.1,true
 d2112,r085,Pumpkin Erissery,Coastal,veg,true,1,mustard,175,24,4.4,true
 d2113,r085,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,175,19,4.1,true
 d2114,r085,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,175,12,3.5,true
 d2115,r085,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,210,15,3.8,true
-d2116,r085,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,265,16,4.3,true
-d2117,r085,Chilli Garlic Noodles,Chinese,veg,false,2,gluten;soy,190,18,4.2,true
+d2116,r085,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,265,16,4.3,true
+d2117,r085,Chilli Garlic Noodles,Chinese,veg,false,3,gluten;soy,190,18,4.2,true
 d2118,r085,Honey Chilli Potato,Chinese,veg,false,1,gluten;sesame;soy,185,20,3.7,true
 d2119,r085,Prawn Fried Rice,Chinese,nonveg,false,0,egg;gluten;shellfish;soy,280,19,4.2,true
 d2120,r085,Sandesh,Desserts,veg,true,0,dairy;tree_nut,90,4,4.7,true
@@ -2133,7 +2133,7 @@ d2131,r086,Steamed Idli,South Indian,veg,true,0,,50,9,4.7,true
 d2132,r086,Ghee Roast Dosa,South Indian,veg,true,0,dairy,110,11,3.8,true
 d2133,r086,Onion Uttapam,South Indian,veg,false,1,,115,13,3.2,true
 d2134,r086,Malabar Parotta,South Indian,veg,true,0,gluten,45,9,4.1,true
-d2135,r086,Chicken Chettinad,South Indian,nonveg,false,3,,280,35,4.4,true
+d2135,r086,Chicken Chettinad,South Indian,nonveg,false,5,,280,35,4.4,true
 d2136,r086,Lemon Rice,South Indian,veg,true,1,gluten;mustard;peanut,105,12,4,true
 d2137,r086,Tamarind Rice,South Indian,veg,true,1,gluten;mustard;peanut;sesame,110,12,3.6,true
 d2138,r086,Goan Fish Curry,Coastal,nonveg,false,1,NOT_DECLARED,290,25,3.2,true
@@ -2142,7 +2142,7 @@ d2140,r086,Fish Fry Tawa,Coastal,nonveg,false,1,fish,265,17,4.5,true
 d2141,r086,Steamed Red Rice,Coastal,veg,true,0,NOT_DECLARED,70,9,4.6,true
 d2142,r086,Prawn Pulao,Coastal,nonveg,false,1,dairy;shellfish,295,28,4,false
 d2143,r086,Kadala Curry,Coastal,veg,false,1,mustard,140,22,4.4,true
-d2144,r086,Chicken Cafreal,Coastal,nonveg,false,2,,285,31,3.4,false
+d2144,r086,Chicken Cafreal,Coastal,nonveg,false,3,,285,31,3.4,false
 d2145,r086,Shahi Tukda,Desserts,veg,true,0,dairy;gluten;tree_nut,105,8,3.4,true
 d2146,r086,Sandesh,Desserts,veg,true,0,dairy;tree_nut,80,4,4.3,true
 d2147,r086,Jalebi,Desserts,veg,true,0,dairy;gluten,75,7,4.5,true
@@ -2152,10 +2152,10 @@ d2150,r086,Falooda,Beverages,veg,true,0,dairy;gluten;tree_nut,110,7,4.7,true
 d2151,r087,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,190,13,4.8,true
 d2152,r087,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,170,14,4.6,true
 d2153,r087,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,200,14,3.5,true
-d2154,r087,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,270,18,3.4,true
-d2155,r087,Chilli Paneer,Chinese,veg,false,2,dairy;gluten;soy,230,16,3.5,true
+d2154,r087,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,270,18,3.4,true
+d2155,r087,Chilli Paneer,Chinese,veg,false,3,dairy;gluten;soy,230,16,3.5,true
 d2156,r087,Burnt Garlic Rice,Chinese,veg,false,0,NOT_DECLARED,180,14,3.6,true
-d2157,r087,Hot and Sour Soup,Chinese,veg,false,2,gluten;soy,135,12,3.4,true
+d2157,r087,Hot and Sour Soup,Chinese,veg,false,3,gluten;soy,135,12,3.4,true
 d2158,r087,Garlic Prawns,Chinese,nonveg,false,0,dairy;gluten;shellfish;soy,360,21,3.8,true
 d2159,r087,Chicken Lollipop,Chinese,nonveg,false,1,egg;gluten;soy,270,21,3.7,false
 d2160,r087,Crispy Corn,Chinese,veg,false,1,,185,16,4.6,true
@@ -2174,7 +2174,7 @@ d2172,r087,Semiya Payasam,Desserts,veg,true,0,dairy;gluten;tree_nut,90,6,3.9,tru
 d2173,r087,Sweet Lassi,Beverages,veg,true,0,dairy,85,5,4.3,true
 d2174,r087,Badam Milk,Beverages,veg,true,0,dairy;tree_nut,105,4,4.8,true
 d2175,r087,Fresh Lime Water,Beverages,veg,true,0,,65,3,3.4,true
-d2176,r088,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,400,26,4.4,false
+d2176,r088,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,400,26,4.4,false
 d2177,r088,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,515,34,4.3,true
 d2178,r088,Veg Dum Biryani,Mughlai,veg,false,1,dairy,265,28,4.3,true
 d2179,r088,Egg Biryani,Mughlai,egg,false,1,dairy;egg,275,22,3.3,true
@@ -2189,10 +2189,10 @@ d2187,r088,Chicken Tikka Biryani,Mughlai,nonveg,false,1,dairy;mustard,380,36,3.4
 d2188,r088,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,230,13,3.2,true
 d2189,r088,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,210,12,4,true
 d2190,r088,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,250,16,3.5,true
-d2191,r088,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,325,21,4.5,true
+d2191,r088,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,325,21,4.5,true
 d2192,r088,Egg Hakka Noodles,Chinese,egg,false,1,egg;gluten;soy,245,18,3.7,true
 d2193,r088,Tofu in Black Pepper Sauce,Chinese,veg,false,1,gluten;soy,275,18,4.8,true
-d2194,r088,Chicken Manchow Soup,Chinese,nonveg,false,2,gluten;soy,185,12,4,true
+d2194,r088,Chicken Manchow Soup,Chinese,nonveg,false,3,gluten;soy,185,12,4,true
 d2195,r088,Coconut Jaggery Modak,Desserts,veg,true,0,,115,9,3.8,true
 d2196,r088,Mango Fruit Cream,Desserts,veg,true,0,NOT_DECLARED,150,5,3.9,true
 d2197,r088,Phirni,Desserts,veg,true,0,dairy;tree_nut,135,3,4.1,true
@@ -2204,7 +2204,7 @@ d2202,r089,Idli Sambar,South Indian,veg,false,1,gluten;mustard,70,9,3.8,true
 d2203,r089,Medu Vada,South Indian,veg,false,1,,85,12,4.9,true
 d2204,r089,Curd Rice,South Indian,veg,false,1,NOT_DECLARED,105,10,3.4,true
 d2205,r089,Plain Dosa,South Indian,veg,true,0,,80,11,4.3,true
-d2206,r089,Mysore Masala Dosa,South Indian,veg,false,2,dairy;mustard,130,12,4.3,true
+d2206,r089,Mysore Masala Dosa,South Indian,veg,false,3,dairy;mustard,130,12,4.3,true
 d2207,r089,Kothu Parotta Egg,South Indian,egg,false,1,egg;gluten,160,16,3.9,true
 d2208,r089,Set Dosa,South Indian,veg,true,0,,100,11,3.3,true
 d2209,r089,Tomato Rasam,South Indian,veg,false,1,gluten;mustard,65,7,3.5,true
@@ -2217,7 +2217,7 @@ d2215,r089,Fish Fry Tawa,Coastal,nonveg,false,1,fish,270,17,4.7,true
 d2216,r089,Steamed Red Rice,Coastal,veg,true,0,,75,7,4.4,true
 d2217,r089,Rava Fish Fry,Coastal,nonveg,false,1,fish;gluten,305,21,3.5,true
 d2218,r089,Sol Kadhi,Coastal,veg,false,1,,60,4,4.3,true
-d2219,r089,Chicken Cafreal,Coastal,nonveg,false,2,,295,24,3.9,true
+d2219,r089,Chicken Cafreal,Coastal,nonveg,false,3,,295,24,3.9,true
 d2220,r089,Sandesh,Desserts,veg,true,0,dairy;tree_nut,80,4,3.7,false
 d2221,r089,Shahi Tukda,Desserts,veg,true,0,dairy;gluten;tree_nut,110,9,3.8,true
 d2222,r089,Kheer,Desserts,veg,true,0,dairy;tree_nut,90,4,4.2,true
@@ -2230,17 +2230,17 @@ d2228,r090,Medu Vada,South Indian,veg,false,1,,85,10,4.2,true
 d2229,r090,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,105,8,3.7,true
 d2230,r090,Plain Dosa,South Indian,veg,true,0,,90,10,3.4,true
 d2231,r090,Ghee Roast Dosa,South Indian,veg,true,0,dairy,120,13,4,true
-d2232,r090,Chicken 65,South Indian,nonveg,false,3,dairy;egg,240,18,4.4,true
-d2233,r090,Mysore Masala Dosa,South Indian,veg,false,2,dairy;mustard,135,15,4.4,true
+d2232,r090,Chicken 65,South Indian,nonveg,false,5,dairy;egg,240,18,4.4,true
+d2233,r090,Mysore Masala Dosa,South Indian,veg,false,3,dairy;mustard,135,15,4.4,true
 d2234,r090,Rava Upma,South Indian,veg,false,1,gluten;mustard;tree_nut,75,11,4.3,true
-d2235,r090,Chicken Chettinad,South Indian,nonveg,false,3,,280,26,3.4,true
+d2235,r090,Chicken Chettinad,South Indian,nonveg,false,5,,280,26,3.4,true
 d2236,r090,Onion Uttapam,South Indian,veg,false,1,,115,13,4.7,true
-d2237,r090,Pepper Chicken Dry,South Indian,nonveg,false,2,,270,19,4.7,true
+d2237,r090,Pepper Chicken Dry,South Indian,nonveg,false,3,,270,19,4.7,true
 d2238,r090,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,180,14,4.1,true
 d2239,r090,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,160,13,4.4,true
 d2240,r090,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,210,16,4.7,false
-d2241,r090,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,270,18,4.7,true
-d2242,r090,Hot and Sour Soup,Chinese,veg,false,2,gluten;soy,125,9,3.3,true
+d2241,r090,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,270,18,4.7,true
+d2242,r090,Hot and Sour Soup,Chinese,veg,false,3,gluten;soy,125,9,3.3,true
 d2243,r090,Egg Hakka Noodles,Chinese,egg,false,1,egg;gluten;soy,175,13,3.8,true
 d2244,r090,Honey Chilli Potato,Chinese,veg,false,1,gluten;sesame;soy,185,19,3.2,true
 d2245,r090,Mysore Pak,Desserts,veg,true,0,dairy,90,3,4.6,true
@@ -2256,8 +2256,8 @@ d2254,r091,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,115,8,4.3,tru
 d2255,r091,Plain Dosa,South Indian,veg,true,0,,95,10,3.8,true
 d2256,r091,Kothu Parotta Veg,South Indian,veg,false,1,gluten,160,18,3.5,true
 d2257,r091,Paneer Dosa,South Indian,veg,false,1,dairy,160,11,3.5,true
-d2258,r091,Gongura Mutton,South Indian,nonveg,false,3,,370,37,3.8,false
-d2259,r091,Mysore Masala Dosa,South Indian,veg,false,2,dairy;mustard,135,11,4.1,true
+d2258,r091,Gongura Mutton,South Indian,nonveg,false,5,,370,37,3.8,false
+d2259,r091,Mysore Masala Dosa,South Indian,veg,false,3,dairy;mustard,135,11,4.1,true
 d2260,r091,Jain Tomato Uttapam,South Indian,veg,true,1,,125,17,4.7,true
 d2261,r091,Rava Upma,South Indian,veg,false,1,gluten;mustard;tree_nut,90,9,3.8,true
 d2262,r091,Pesarattu,South Indian,veg,false,1,,125,15,3.8,true
@@ -2286,7 +2286,7 @@ d2284,r092,Rajma Chawal,North Indian,veg,false,1,,245,18,4.7,true
 d2285,r092,Jeera Aloo,North Indian,veg,false,1,,190,18,3.5,true
 d2286,r092,Mix Veg Curry,North Indian,veg,false,0,dairy,235,18,3.5,true
 d2287,r092,Rajma Masala,North Indian,veg,false,1,,240,21,4.2,true
-d2288,r092,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,395,37,3.8,true
+d2288,r092,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,395,37,3.8,true
 d2289,r092,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,495,33,4.1,true
 d2290,r092,Veg Dum Biryani,Mughlai,veg,false,1,dairy,280,34,3.7,true
 d2291,r092,Egg Biryani,Mughlai,egg,false,1,dairy;egg,295,23,4.1,true
@@ -2306,7 +2306,7 @@ d2304,r093,Chicken Kathi Roll,Street Food,nonveg,false,1,dairy;gluten,225,15,4.4
 d2305,r093,Jain Pav Bhaji,Street Food,veg,true,1,NOT_DECLARED,205,13,3.9,true
 d2306,r093,Cheese Pav Bhaji,Street Food,veg,false,1,dairy;gluten,230,12,4.5,true
 d2307,r093,Veg Grilled Sandwich,Street Food,veg,false,1,dairy;gluten,155,9,4,true
-d2308,r093,Misal Pav,Street Food,veg,false,3,dairy;gluten;mustard,160,11,3.5,true
+d2308,r093,Misal Pav,Street Food,veg,false,5,dairy;gluten;mustard,160,11,3.5,true
 d2309,r093,Aloo Tikki Chaat,Street Food,veg,false,1,dairy,115,9,4.5,true
 d2310,r093,Onion Pakoda,Street Food,veg,false,1,,105,11,3.8,true
 d2311,r093,Omelette Pav,Street Food,egg,false,1,dairy;egg;gluten,120,7,4.2,true
@@ -2335,7 +2335,7 @@ d2333,r094,Thayir Vadai,South Indian,veg,false,1,dairy;gluten;mustard,105,8,4.1,
 d2334,r094,Appam with Veg Stew,South Indian,veg,false,1,,170,21,4.8,false
 d2335,r094,Kothu Parotta Veg,South Indian,veg,false,1,gluten,165,13,4.9,true
 d2336,r094,Rava Upma,South Indian,veg,false,1,gluten;mustard;tree_nut,80,10,4.1,true
-d2337,r094,Andhra Chicken Fry,South Indian,nonveg,false,3,,285,24,4.7,true
+d2337,r094,Andhra Chicken Fry,South Indian,nonveg,false,5,,285,24,4.7,true
 d2338,r094,Pav Bhaji,Street Food,veg,false,1,dairy;gluten,135,11,4.8,true
 d2339,r094,Vada Pav,Street Food,veg,false,1,dairy;gluten;mustard;peanut,45,6,3.4,true
 d2340,r094,Pani Puri,Street Food,veg,false,1,gluten,70,6,4,true
@@ -2349,7 +2349,7 @@ d2347,r094,Rasmalai,Desserts,veg,true,0,dairy;tree_nut,100,4,3.7,false
 d2348,r094,Filter Coffee,Beverages,veg,true,0,dairy,50,5,4.8,true
 d2349,r094,Masala Chai,Beverages,veg,false,0,dairy,35,6,3.5,true
 d2350,r094,Orange Juice,Beverages,veg,true,0,,90,4,4.4,true
-d2351,r095,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,400,35,4.4,true
+d2351,r095,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,400,35,4.4,true
 d2352,r095,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,515,33,4.7,true
 d2353,r095,Veg Dum Biryani,Mughlai,veg,false,1,dairy,265,27,4.2,true
 d2354,r095,Egg Biryani,Mughlai,egg,false,1,dairy;egg,280,30,4.1,true
@@ -2364,10 +2364,10 @@ d2362,r095,Chicken Tikka Biryani,Mughlai,nonveg,false,1,dairy;mustard,385,35,4.5
 d2363,r095,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,210,14,3.7,true
 d2364,r095,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,205,13,4.3,true
 d2365,r095,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,265,18,3.3,true
-d2366,r095,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,325,19,4.6,true
+d2366,r095,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,325,19,4.6,true
 d2367,r095,Chicken Hakka Noodles,Chinese,nonveg,false,1,gluten;soy,255,16,4.8,true
 d2368,r095,Chicken Lollipop,Chinese,nonveg,false,1,egg;gluten;soy,340,20,4,true
-d2369,r095,Dragon Chicken,Chinese,nonveg,false,3,egg;gluten;soy;tree_nut,355,20,4.2,true
+d2369,r095,Dragon Chicken,Chinese,nonveg,false,5,egg;gluten;soy;tree_nut,355,20,4.2,true
 d2370,r095,Moong Dal Halwa,Desserts,veg,true,0,dairy;tree_nut,150,5,4.3,true
 d2371,r095,Double Ka Meetha,Desserts,veg,true,0,dairy;gluten;tree_nut,155,8,3.3,true
 d2372,r095,Mango Fruit Cream,Desserts,veg,true,0,dairy;tree_nut,155,5,4.5,true
@@ -2386,7 +2386,7 @@ d2384,r096,Paneer Paratha,North Indian,veg,true,1,dairy;gluten,170,14,4.1,true
 d2385,r096,Tandoori Chicken Half,North Indian,nonveg,false,1,dairy;mustard,370,27,4.3,true
 d2386,r096,Chicken Tikka,North Indian,nonveg,false,1,dairy;mustard,395,29,4.3,true
 d2387,r096,Garlic Naan,North Indian,veg,false,0,dairy;gluten,90,10,4.6,false
-d2388,r096,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,365,33,3.2,true
+d2388,r096,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,365,33,3.2,true
 d2389,r096,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,470,42,4.8,true
 d2390,r096,Veg Dum Biryani,Mughlai,veg,false,1,dairy,255,28,4.5,true
 d2391,r096,Egg Biryani,Mughlai,egg,false,1,dairy;egg,275,28,3.8,false
@@ -2405,19 +2405,19 @@ d2403,r097,Fish Fry Tawa,Coastal,nonveg,false,1,fish,330,16,4.4,true
 d2404,r097,Steamed Red Rice,Coastal,veg,true,0,,90,7,4,true
 d2405,r097,Pumpkin Erissery,Coastal,veg,true,1,mustard,185,18,4.7,true
 d2406,r097,Veg Stew Kerala Style,Coastal,veg,false,1,,200,17,4.8,true
-d2407,r097,Chicken Xacuti,Coastal,nonveg,false,2,peanut,370,29,4.6,true
+d2407,r097,Chicken Xacuti,Coastal,nonveg,false,3,peanut,370,29,4.6,true
 d2408,r097,Kadala Curry,Coastal,veg,false,1,mustard,185,22,4.3,true
 d2409,r097,Tofu Coconut Curry,Coastal,veg,false,1,soy,270,22,4.4,true
-d2410,r097,Crab Masala,Coastal,nonveg,false,2,shellfish,515,40,3.8,true
-d2411,r097,Chicken Cafreal,Coastal,nonveg,false,2,,365,30,4.5,true
+d2410,r097,Crab Masala,Coastal,nonveg,false,3,shellfish,515,40,3.8,true
+d2411,r097,Chicken Cafreal,Coastal,nonveg,false,3,,365,30,4.5,true
 d2412,r097,Mushroom Xacuti,Coastal,veg,false,1,,280,25,4.7,true
 d2413,r097,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,215,13,3.8,true
 d2414,r097,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,200,16,4.7,true
 d2415,r097,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,240,16,4.5,true
-d2416,r097,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,290,16,4.6,true
+d2416,r097,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,290,16,4.6,true
 d2417,r097,Jain Hakka Noodles,Chinese,veg,true,1,gluten;soy,200,17,3.7,true
 d2418,r097,Prawn Fried Rice,Chinese,nonveg,false,0,egg;gluten;shellfish;soy,320,20,3.2,true
-d2419,r097,Chicken Manchow Soup,Chinese,nonveg,false,2,gluten;soy,165,15,3.8,true
+d2419,r097,Chicken Manchow Soup,Chinese,nonveg,false,3,gluten;soy,165,15,3.8,true
 d2420,r097,Mysore Pak,Desserts,veg,true,0,dairy,110,3,4.7,true
 d2421,r097,Coconut Ladoo,Desserts,veg,true,0,dairy,100,3,4,true
 d2422,r097,Phirni,Desserts,veg,true,0,dairy;tree_nut,125,3,4.6,true
@@ -2425,7 +2425,7 @@ d2423,r097,Rose Milk,Beverages,veg,true,0,dairy,90,3,4.7,true
 d2424,r097,Mango Lassi,Beverages,veg,true,0,dairy,125,6,4.5,true
 d2425,r097,Masala Chai,Beverages,veg,false,0,dairy,40,6,3.8,true
 d2426,r098,Bengali Fish Curry,Bengali,nonveg,false,1,fish;mustard,370,27,3.9,true
-d2427,r098,Kosha Mangsho,Bengali,nonveg,false,2,dairy;mustard,530,38,4.3,true
+d2427,r098,Kosha Mangsho,Bengali,nonveg,false,3,dairy;mustard,530,38,4.3,true
 d2428,r098,Luchi,Bengali,veg,true,0,dairy;gluten,75,9,3.6,true
 d2429,r098,Kolkata Chicken Biryani,Bengali,nonveg,false,0,dairy;egg,355,26,4.3,true
 d2430,r098,Basanti Pulao,Bengali,veg,true,0,dairy;tree_nut,220,18,4.5,true
@@ -2481,10 +2481,10 @@ d2479,r100,Chicken Kathi Roll,Street Food,nonveg,false,1,dairy;gluten,190,14,4.4
 d2480,r100,Jain Pav Bhaji,Street Food,veg,true,1,dairy;gluten,160,14,4.2,true
 d2481,r100,Masala Corn Cup,Street Food,veg,true,1,dairy,80,5,4.6,true
 d2482,r100,Punjabi Samosa,Street Food,veg,false,1,gluten,35,7,3.3,true
-d2483,r100,Misal Pav,Street Food,veg,false,3,dairy;gluten;mustard,120,12,3.9,true
+d2483,r100,Misal Pav,Street Food,veg,false,5,dairy;gluten;mustard,120,12,3.9,true
 d2484,r100,Papdi Chaat,Street Food,veg,false,0,dairy;gluten,95,7,4.4,true
 d2485,r100,Aloo Tikki Chaat,Street Food,veg,false,1,dairy,95,10,4.5,true
-d2486,r100,Mirchi Bajji,Street Food,veg,true,3,gluten,75,9,4.4,true
+d2486,r100,Mirchi Bajji,Street Food,veg,true,5,gluten,75,9,4.4,true
 d2487,r100,Jain Bhel Puri,Street Food,veg,true,1,peanut,80,7,3.8,true
 d2488,r100,Butter Chicken,North Indian,nonveg,false,1,dairy;tree_nut,325,30,4.1,true
 d2489,r100,Paneer Butter Masala,North Indian,veg,false,1,dairy;tree_nut,270,22,3.7,true
@@ -2502,11 +2502,11 @@ d2500,r100,Salted Lassi,Beverages,veg,true,0,dairy,75,4,4.4,true
 d2501,r101,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,165,17,3.9,true
 d2502,r101,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,160,17,4.2,true
 d2503,r101,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,205,13,4.9,false
-d2504,r101,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,250,20,3.9,true
-d2505,r101,Chilli Paneer,Chinese,veg,false,2,dairy;gluten;soy,225,15,4,true
+d2504,r101,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,250,20,3.9,true
+d2505,r101,Chilli Paneer,Chinese,veg,false,3,dairy;gluten;soy,225,15,4,true
 d2506,r101,Crispy Corn,Chinese,veg,false,1,,170,17,4.1,true
-d2507,r101,Chilli Mushroom,Chinese,veg,false,2,gluten;soy,190,15,4,true
-d2508,r101,Schezwan Fried Rice,Chinese,veg,false,3,gluten;soy,175,14,4.1,true
+d2507,r101,Chilli Mushroom,Chinese,veg,false,3,gluten;soy,190,15,4,true
+d2508,r101,Schezwan Fried Rice,Chinese,veg,false,5,gluten;soy,175,14,4.1,true
 d2509,r101,Chicken Hakka Noodles,Chinese,nonveg,false,1,gluten;soy,190,18,3.3,true
 d2510,r101,Jain Fried Rice,Chinese,veg,true,1,gluten;soy,175,16,3.5,true
 d2511,r101,Chicken Spring Roll,Chinese,nonveg,false,0,gluten;soy,175,19,3.3,false
@@ -2561,7 +2561,7 @@ d2559,r103,Mushroom Masala,North Indian,veg,false,1,dairy;tree_nut,240,20,3.6,tr
 d2560,r103,Mix Veg Curry,North Indian,veg,false,0,dairy,200,22,3.3,true
 d2561,r103,Malai Kofta,North Indian,veg,false,0,dairy;gluten;tree_nut,255,34,3.6,true
 d2562,r103,Jain Palak Paneer,North Indian,veg,true,1,dairy,250,18,4.9,true
-d2563,r103,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,320,34,3.2,true
+d2563,r103,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,320,34,3.2,true
 d2564,r103,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,400,32,4.4,true
 d2565,r103,Veg Dum Biryani,Mughlai,veg,false,1,dairy,240,31,3.2,true
 d2566,r103,Egg Biryani,Mughlai,egg,false,1,dairy;egg,240,29,3.6,true
@@ -2582,15 +2582,15 @@ d2580,r104,Plain Dosa,South Indian,veg,true,0,,95,10,4.3,true
 d2581,r104,Kothu Parotta Veg,South Indian,veg,false,1,gluten,175,17,4,true
 d2582,r104,Malabar Parotta,South Indian,veg,true,0,gluten,55,11,3.5,true
 d2583,r104,Set Dosa,South Indian,veg,true,0,,115,11,3.8,true
-d2584,r104,Mysore Masala Dosa,South Indian,veg,false,2,dairy;mustard,165,13,3.7,true
+d2584,r104,Mysore Masala Dosa,South Indian,veg,false,3,dairy;mustard,165,13,3.7,true
 d2585,r104,Jain Curd Rice,South Indian,veg,true,0,dairy;mustard,125,7,4.1,true
 d2586,r104,Tomato Rasam,South Indian,veg,false,1,gluten;mustard,85,10,3.2,true
 d2587,r104,Podi Dosa,South Indian,veg,true,1,dairy;gluten;sesame,150,14,3.7,true
 d2588,r104,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,190,15,3.9,true
 d2589,r104,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,205,15,3.4,true
 d2590,r104,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,240,18,3.8,false
-d2591,r104,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,300,20,4,true
-d2592,r104,Jain Chilli Paneer,Chinese,veg,true,2,dairy;gluten;soy,305,15,4.1,false
+d2591,r104,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,300,20,4,true
+d2592,r104,Jain Chilli Paneer,Chinese,veg,true,3,dairy;gluten;soy,305,15,4.1,false
 d2593,r104,Chicken Manchurian,Chinese,nonveg,false,1,egg;gluten;soy,320,16,3.6,false
 d2594,r104,Egg Fried Rice,Chinese,egg,false,1,egg;gluten;soy,210,14,4.2,true
 d2595,r104,Mishti Doi,Desserts,veg,true,0,dairy,95,4,3.8,false
@@ -2607,17 +2607,17 @@ d2605,r105,Plain Dosa,South Indian,veg,true,0,,90,9,4,false
 d2606,r105,Coconut Rice,South Indian,veg,true,1,mustard;tree_nut,120,12,3.9,true
 d2607,r105,Avial,South Indian,veg,false,1,dairy,155,22,4.5,true
 d2608,r105,Appam with Veg Stew,South Indian,veg,false,1,,160,19,3.4,false
-d2609,r105,Chicken Chettinad,South Indian,nonveg,false,3,,315,34,4.6,true
-d2610,r105,Mysore Masala Dosa,South Indian,veg,false,2,dairy;mustard,130,14,4.2,true
+d2609,r105,Chicken Chettinad,South Indian,nonveg,false,5,,315,34,4.6,true
+d2610,r105,Mysore Masala Dosa,South Indian,veg,false,3,dairy;mustard,130,14,4.2,true
 d2611,r105,Lemon Rice,South Indian,veg,true,1,gluten;mustard;peanut,115,13,3.8,true
 d2612,r105,Rava Upma,South Indian,veg,false,1,gluten;mustard;tree_nut,90,11,4.6,true
 d2613,r105,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,175,13,3.8,true
 d2614,r105,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,165,15,3.2,true
 d2615,r105,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,205,18,4.7,true
-d2616,r105,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,270,22,4,true
+d2616,r105,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,270,22,4,true
 d2617,r105,Egg Hakka Noodles,Chinese,egg,false,1,egg;gluten;soy,205,18,4.6,true
 d2618,r105,Chicken Steamed Momos,Chinese,nonveg,false,1,gluten;soy,150,17,4.2,true
-d2619,r105,Jain Chilli Paneer,Chinese,veg,true,2,dairy;gluten;soy,245,14,3.4,false
+d2619,r105,Jain Chilli Paneer,Chinese,veg,true,3,dairy;gluten;soy,245,14,3.4,false
 d2620,r105,Gulab Jamun,Desserts,veg,true,0,dairy;gluten,75,4,4.3,false
 d2621,r105,Moong Dal Halwa,Desserts,veg,true,0,dairy;tree_nut,135,6,3.4,false
 d2622,r105,Mango Fruit Cream,Desserts,veg,true,0,dairy;tree_nut,120,6,4.5,true
@@ -2631,8 +2631,8 @@ d2629,r106,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,115,8,3.3,tru
 d2630,r106,Plain Dosa,South Indian,veg,true,0,,100,11,4.2,true
 d2631,r106,Appam with Veg Stew,South Indian,veg,false,1,,185,18,4.2,true
 d2632,r106,Kothu Parotta Veg,South Indian,veg,false,1,gluten,195,18,4,false
-d2633,r106,Chicken 65,South Indian,nonveg,false,3,NOT_DECLARED,285,19,4.3,true
-d2634,r106,Andhra Chicken Fry,South Indian,nonveg,false,3,,305,27,4.5,true
+d2633,r106,Chicken 65,South Indian,nonveg,false,5,NOT_DECLARED,285,19,4.3,true
+d2634,r106,Andhra Chicken Fry,South Indian,nonveg,false,5,,305,27,4.5,true
 d2635,r106,Set Dosa,South Indian,veg,true,0,,125,14,3.2,true
 d2636,r106,Steamed Idli,South Indian,veg,true,0,,65,9,4,true
 d2637,r106,Jain Curd Rice,South Indian,veg,true,0,dairy;mustard,120,9,3.9,true
@@ -2640,7 +2640,7 @@ d2638,r106,Pav Bhaji,Street Food,veg,false,1,dairy;gluten,160,13,4.1,true
 d2639,r106,Vada Pav,Street Food,veg,false,1,dairy;gluten;mustard;peanut,50,7,3.4,true
 d2640,r106,Pani Puri,Street Food,veg,false,1,gluten,80,6,4.6,true
 d2641,r106,Chicken Kathi Roll,Street Food,nonveg,false,1,dairy;gluten,220,16,3.8,true
-d2642,r106,Misal Pav,Street Food,veg,false,3,dairy;gluten;mustard,140,12,3.9,true
+d2642,r106,Misal Pav,Street Food,veg,false,5,dairy;gluten;mustard,140,12,3.9,true
 d2643,r106,Aloo Tikki Chaat,Street Food,veg,false,1,dairy,110,10,4.7,true
 d2644,r106,Omelette Pav,Street Food,egg,false,1,dairy;egg;gluten,115,10,3.6,true
 d2645,r106,Shrikhand,Desserts,veg,true,0,dairy;tree_nut,100,3,3.2,true
@@ -2655,10 +2655,10 @@ d2653,r107,Medu Vada,South Indian,veg,false,1,,100,9,3.7,true
 d2654,r107,Curd Rice,South Indian,veg,false,1,dairy;gluten;mustard,125,7,4.9,true
 d2655,r107,Plain Dosa,South Indian,veg,true,0,,105,11,4,true
 d2656,r107,Thayir Vadai,South Indian,veg,false,1,dairy;gluten;mustard,125,8,4.5,true
-d2657,r107,Andhra Chicken Fry,South Indian,nonveg,false,3,,340,25,3.9,true
+d2657,r107,Andhra Chicken Fry,South Indian,nonveg,false,5,,340,25,3.9,true
 d2658,r107,Set Dosa,South Indian,veg,true,0,,125,11,3.9,true
 d2659,r107,Coconut Rice,South Indian,veg,true,1,mustard;tree_nut,135,11,3.5,true
-d2660,r107,Pepper Chicken Dry,South Indian,nonveg,false,2,,350,21,4.3,true
+d2660,r107,Pepper Chicken Dry,South Indian,nonveg,false,3,,350,21,4.3,true
 d2661,r107,Tamarind Rice,South Indian,veg,true,1,gluten;mustard;peanut;sesame,140,14,4.1,true
 d2662,r107,Jain Tomato Uttapam,South Indian,veg,true,1,,145,13,3.7,true
 d2663,r107,Pav Bhaji,Street Food,veg,false,1,dairy;gluten,165,11,4.1,true
@@ -2666,7 +2666,7 @@ d2664,r107,Vada Pav,Street Food,veg,false,1,dairy;gluten;mustard;peanut,50,5,3.8
 d2665,r107,Pani Puri,Street Food,veg,false,1,gluten,85,5,3.5,true
 d2666,r107,Chicken Kathi Roll,Street Food,nonveg,false,1,dairy;gluten,215,17,3.5,true
 d2667,r107,Onion Pakoda,Street Food,veg,false,1,,100,12,3.3,false
-d2668,r107,Mirchi Bajji,Street Food,veg,true,3,gluten,90,12,3.3,true
+d2668,r107,Mirchi Bajji,Street Food,veg,true,5,gluten,90,12,3.3,true
 d2669,r107,Dahi Puri,Street Food,veg,false,0,dairy;gluten,115,7,3.2,true
 d2670,r107,Kheer,Desserts,veg,true,0,NOT_DECLARED,115,4,3.3,true
 d2671,r107,Phirni,Desserts,veg,true,0,dairy;tree_nut,115,5,4.4,true
@@ -2686,7 +2686,7 @@ d2684,r108,Garlic Naan,North Indian,veg,false,0,dairy;gluten,60,12,4.8,true
 d2685,r108,Egg Curry,North Indian,egg,false,1,NOT_DECLARED,185,19,4.3,true
 d2686,r108,Anda Bhurji,North Indian,egg,false,1,dairy;egg,155,13,3.5,true
 d2687,r108,Paneer Tikka,North Indian,veg,false,1,dairy;mustard,275,30,3.7,true
-d2688,r108,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,305,32,4.7,true
+d2688,r108,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,305,32,4.7,true
 d2689,r108,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,415,43,4.3,true
 d2690,r108,Veg Dum Biryani,Mughlai,veg,false,1,dairy,220,29,4.1,true
 d2691,r108,Egg Biryani,Mughlai,egg,false,1,dairy;egg,225,27,3.5,true
@@ -2699,7 +2699,7 @@ d2697,r108,Kulfi Malai,Desserts,veg,true,0,dairy;tree_nut,80,3,4.5,true
 d2698,r108,Sweet Lassi,Beverages,veg,true,0,dairy,80,3,3.6,true
 d2699,r108,Falooda,Beverages,veg,true,0,dairy;gluten;tree_nut,135,7,4.1,true
 d2700,r108,Masala Chai,Beverages,veg,false,0,dairy,40,5,3.4,true
-d2701,r109,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,350,29,4.6,true
+d2701,r109,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,350,29,4.6,true
 d2702,r109,Mutton Dum Biryani,Mughlai,nonveg,false,1,NOT_DECLARED,475,40,4.8,false
 d2703,r109,Veg Dum Biryani,Mughlai,veg,false,1,dairy,255,33,3.3,false
 d2704,r109,Egg Biryani,Mughlai,egg,false,1,dairy;egg,280,26,3.5,true
@@ -2714,7 +2714,7 @@ d2712,r109,Mutton Rogan Josh,Mughlai,nonveg,false,1,dairy;mustard,470,38,4.3,tru
 d2713,r109,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,210,15,3.6,true
 d2714,r109,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,205,17,4.8,true
 d2715,r109,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,245,19,3.5,true
-d2716,r109,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,290,18,4.8,true
+d2716,r109,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,290,18,4.8,true
 d2717,r109,Egg Hakka Noodles,Chinese,egg,false,1,egg;gluten;soy,230,19,3.5,true
 d2718,r109,Sweet Corn Soup,Chinese,veg,false,1,,145,12,4.3,true
 d2719,r109,Veg Manchurian Gravy,Chinese,veg,false,1,gluten;soy,210,17,4.6,true
@@ -2726,14 +2726,14 @@ d2724,r109,Salted Lassi,Beverages,veg,true,0,dairy,95,5,3.7,true
 d2725,r109,Mango Lassi,Beverages,veg,true,0,dairy,130,5,4.8,true
 d2726,r110,Kanda Poha,Maharashtrian,veg,false,1,NOT_DECLARED,70,12,3.3,true
 d2727,r110,Sabudana Khichdi,Maharashtrian,veg,false,1,dairy;peanut,110,11,4.5,true
-d2728,r110,Kolhapuri Chicken,Maharashtrian,nonveg,false,3,peanut;sesame,270,28,4.2,true
+d2728,r110,Kolhapuri Chicken,Maharashtrian,nonveg,false,5,peanut;sesame,270,28,4.2,true
 d2729,r110,Kothimbir Vadi,Maharashtrian,veg,true,1,peanut;sesame,90,12,4.1,true
 d2730,r110,Pandhra Rassa,Maharashtrian,nonveg,false,1,sesame;tree_nut,290,37,3.7,true
 d2731,r110,Jain Poha,Maharashtrian,veg,true,1,mustard;peanut,80,12,3.3,true
 d2732,r110,Bombil Fry,Maharashtrian,nonveg,false,1,fish;gluten,260,16,3.6,true
 d2733,r110,Puran Poli,Maharashtrian,veg,true,0,dairy;gluten,85,13,3.5,true
-d2734,r110,Tambda Rassa,Maharashtrian,nonveg,false,3,sesame,260,33,4.2,true
-d2735,r110,Anda Rassa,Maharashtrian,egg,false,2,egg,165,21,4.2,true
+d2734,r110,Tambda Rassa,Maharashtrian,nonveg,false,5,sesame,260,33,4.2,true
+d2735,r110,Anda Rassa,Maharashtrian,egg,false,3,egg,165,21,4.2,true
 d2736,r110,Matki Usal,Maharashtrian,veg,false,1,mustard,130,17,3.3,true
 d2737,r110,Masale Bhat,Maharashtrian,veg,true,1,dairy;mustard;tree_nut,155,19,3.2,true
 d2738,r110,Butter Chicken,North Indian,nonveg,false,1,dairy;tree_nut,300,27,3.3,true
@@ -2763,7 +2763,7 @@ d2761,r111,Sev Tameta,Gujarati,veg,false,1,mustard,160,15,4.7,true
 d2762,r111,Gujarati Kadhi,Gujarati,veg,false,0,dairy;gluten;mustard,130,17,4,true
 d2763,r111,Kanda Poha,Maharashtrian,veg,false,1,mustard;peanut,80,9,4.8,true
 d2764,r111,Sabudana Khichdi,Maharashtrian,veg,false,1,dairy;peanut,130,15,4.8,true
-d2765,r111,Kolhapuri Chicken,Maharashtrian,nonveg,false,3,peanut;sesame,330,28,3.6,true
+d2765,r111,Kolhapuri Chicken,Maharashtrian,nonveg,false,5,peanut;sesame,330,28,3.6,true
 d2766,r111,Batata Bhaji,Maharashtrian,veg,false,1,mustard,130,14,4.7,true
 d2767,r111,Sabudana Vada,Maharashtrian,veg,false,1,peanut,110,12,3.6,true
 d2768,r111,Masale Bhat,Maharashtrian,veg,true,1,dairy;mustard;tree_nut,160,20,4.6,true
@@ -2776,8 +2776,8 @@ d2774,r111,Mango Lassi,Beverages,veg,true,0,dairy,120,5,4.2,true
 d2775,r111,Sweet Lassi,Beverages,veg,true,0,dairy,95,4,4.5,true
 d2776,r112,Kanda Poha,Maharashtrian,veg,false,1,mustard;peanut,80,9,4.5,true
 d2777,r112,Sabudana Khichdi,Maharashtrian,veg,false,1,dairy;peanut,130,14,4.8,true
-d2778,r112,Kolhapuri Chicken,Maharashtrian,nonveg,false,3,peanut;sesame,315,27,4.4,true
-d2779,r112,Anda Rassa,Maharashtrian,egg,false,2,egg,185,18,3.8,true
+d2778,r112,Kolhapuri Chicken,Maharashtrian,nonveg,false,5,peanut;sesame,315,27,4.4,true
+d2779,r112,Anda Rassa,Maharashtrian,egg,false,3,egg,185,18,3.8,true
 d2780,r112,Bharli Vangi,Maharashtrian,veg,false,1,peanut;sesame,185,26,4.2,true
 d2781,r112,Zunka Bhakri,Maharashtrian,veg,false,1,mustard,155,16,3.9,true
 d2782,r112,Matki Usal,Maharashtrian,veg,false,1,mustard,140,15,3.6,true
@@ -2801,13 +2801,13 @@ d2799,r112,Badam Milk,Beverages,veg,true,0,dairy;tree_nut,105,3,4.2,true
 d2800,r112,Masala Chai,Beverages,veg,false,0,dairy,40,6,3.5,true
 d2801,r113,Kanda Poha,Maharashtrian,veg,false,1,mustard;peanut,75,10,4,true
 d2802,r113,Sabudana Khichdi,Maharashtrian,veg,false,1,dairy;peanut,105,12,3.8,true
-d2803,r113,Kolhapuri Chicken,Maharashtrian,nonveg,false,3,peanut;sesame,265,33,3.2,true
+d2803,r113,Kolhapuri Chicken,Maharashtrian,nonveg,false,5,peanut;sesame,265,33,3.2,true
 d2804,r113,Sabudana Vada,Maharashtrian,veg,false,1,peanut,100,12,4.6,true
 d2805,r113,Pithla Bhakri,Maharashtrian,veg,false,1,mustard,135,17,4.2,true
-d2806,r113,Tambda Rassa,Maharashtrian,nonveg,false,3,sesame,270,33,4.8,true
+d2806,r113,Tambda Rassa,Maharashtrian,nonveg,false,5,sesame,270,33,4.8,true
 d2807,r113,Masale Bhat,Maharashtrian,veg,true,1,dairy;mustard;tree_nut,140,24,3.3,true
 d2808,r113,Matki Usal,Maharashtrian,veg,false,1,mustard,115,14,4.3,true
-d2809,r113,Veg Kolhapuri,Maharashtrian,veg,false,3,sesame,180,24,3.5,true
+d2809,r113,Veg Kolhapuri,Maharashtrian,veg,false,5,sesame,180,24,3.5,true
 d2810,r113,Kothimbir Vadi,Maharashtrian,veg,true,1,peanut;sesame,100,16,4.6,true
 d2811,r113,Zunka Bhakri,Maharashtrian,veg,false,1,mustard,135,15,3.6,true
 d2812,r113,Bombil Fry,Maharashtrian,nonveg,false,1,fish;gluten,250,14,3.2,true
@@ -2824,7 +2824,7 @@ d2822,r113,Sandesh,Desserts,veg,true,0,dairy;tree_nut,80,3,4.1,true
 d2823,r113,Masala Chai,Beverages,veg,false,0,dairy,35,5,3.9,true
 d2824,r113,Badam Milk,Beverages,veg,true,0,dairy;tree_nut,90,4,4.8,true
 d2825,r113,Salted Lassi,Beverages,veg,true,0,dairy,70,5,4.1,false
-d2826,r114,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,2,dairy,360,28,3.8,false
+d2826,r114,Hyderabadi Chicken Dum Biryani,Mughlai,nonveg,false,3,dairy,360,28,3.8,false
 d2827,r114,Mutton Dum Biryani,Mughlai,nonveg,false,1,dairy,505,38,3.7,true
 d2828,r114,Veg Dum Biryani,Mughlai,veg,false,1,dairy,305,25,4.9,false
 d2829,r114,Egg Biryani,Mughlai,egg,false,1,dairy;egg,300,28,4.5,true
@@ -2839,8 +2839,8 @@ d2837,r114,Nihari,Mughlai,nonveg,false,1,dairy;gluten,515,43,4.3,true
 d2838,r114,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,210,14,3.4,true
 d2839,r114,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,220,14,4.8,true
 d2840,r114,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,250,17,4.2,true
-d2841,r114,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,325,17,4,true
-d2842,r114,Dragon Chicken,Chinese,nonveg,false,3,NOT_DECLARED,370,21,4,true
+d2841,r114,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,325,17,4,true
+d2842,r114,Dragon Chicken,Chinese,nonveg,false,5,NOT_DECLARED,370,21,4,true
 d2843,r114,Chicken Lollipop,Chinese,nonveg,false,1,egg;gluten;soy,325,18,4.4,true
 d2844,r114,Gobi Manchurian,Chinese,veg,false,1,gluten;soy,235,17,3.4,true
 d2845,r114,Kheer,Desserts,veg,true,0,dairy;tree_nut,125,5,3.4,true
@@ -2852,8 +2852,8 @@ d2850,r114,Mango Lassi,Beverages,veg,true,0,dairy,145,5,4.3,true
 d2851,r115,Veg Hakka Noodles,Chinese,veg,false,1,gluten;soy,200,16,3.5,true
 d2852,r115,Veg Fried Rice,Chinese,veg,false,0,gluten;soy,200,14,4.4,true
 d2853,r115,Chicken Fried Rice,Chinese,nonveg,false,1,egg;gluten;soy,225,16,4.3,true
-d2854,r115,Chilli Chicken,Chinese,nonveg,false,2,egg;gluten;soy,310,22,4.2,false
-d2855,r115,Chilli Paneer,Chinese,veg,false,2,dairy;gluten;soy,290,16,3.3,true
+d2854,r115,Chilli Chicken,Chinese,nonveg,false,3,egg;gluten;soy,310,22,4.2,false
+d2855,r115,Chilli Paneer,Chinese,veg,false,3,dairy;gluten;soy,290,16,3.3,true
 d2856,r115,Prawn Fried Rice,Chinese,nonveg,false,0,egg;gluten;shellfish;soy,310,17,4.4,false
 d2857,r115,Burnt Garlic Rice,Chinese,veg,false,0,gluten;soy,205,13,4,true
 d2858,r115,Veg Manchurian Gravy,Chinese,veg,false,1,gluten;soy,205,20,4,true
@@ -2867,7 +2867,7 @@ d2865,r115,Butter Naan,North Indian,veg,true,0,dairy;gluten,65,11,3.7,true
 d2866,r115,Tandoori Roti,North Indian,veg,true,0,gluten,35,8,3.9,true
 d2867,r115,Jain Palak Paneer,North Indian,veg,true,1,dairy,280,19,4.7,true
 d2868,r115,Jeera Aloo,North Indian,veg,false,1,,190,16,3.7,true
-d2869,r115,Kadai Paneer,North Indian,veg,false,2,dairy,285,21,3.4,true
+d2869,r115,Kadai Paneer,North Indian,veg,false,3,dairy,285,21,3.4,true
 d2870,r115,Gajar Halwa,Desserts,veg,false,0,dairy;tree_nut,135,6,4.9,true
 d2871,r115,Mango Fruit Cream,Desserts,veg,true,0,dairy;tree_nut,140,6,4.1,true
 d2872,r115,Double Ka Meetha,Desserts,veg,true,0,dairy;gluten;tree_nut,145,9,4.8,true
@@ -2881,15 +2881,15 @@ d2879,r116,Steamed Red Rice,Coastal,veg,true,0,,85,9,3.4,false
 d2880,r116,Prawn Pulao,Coastal,nonveg,false,1,dairy;shellfish,355,26,3.3,true
 d2881,r116,Kerala Fish Moilee,Coastal,nonveg,false,1,fish;mustard,380,30,4.3,true
 d2882,r116,Rava Fish Fry,Coastal,nonveg,false,1,fish;gluten,335,18,4.1,true
-d2883,r116,Prawn Ghee Roast,Coastal,nonveg,false,3,dairy;shellfish,425,21,3.9,true
-d2884,r116,Chicken Ghee Roast,Coastal,nonveg,false,3,dairy,370,31,4.6,true
+d2883,r116,Prawn Ghee Roast,Coastal,nonveg,false,5,dairy;shellfish,425,21,3.9,true
+d2884,r116,Chicken Ghee Roast,Coastal,nonveg,false,5,dairy,370,31,4.6,true
 d2885,r116,Prawn Koliwada,Coastal,nonveg,false,1,shellfish,395,22,3.7,true
-d2886,r116,Chicken Xacuti,Coastal,nonveg,false,2,peanut,360,24,3.3,true
-d2887,r116,Chicken Cafreal,Coastal,nonveg,false,2,,375,27,4.3,true
+d2886,r116,Chicken Xacuti,Coastal,nonveg,false,3,peanut,360,24,3.3,true
+d2887,r116,Chicken Cafreal,Coastal,nonveg,false,3,,375,27,4.3,true
 d2888,r116,Kanda Poha,Maharashtrian,veg,false,1,mustard;peanut,85,12,3.6,true
 d2889,r116,Sabudana Khichdi,Maharashtrian,veg,false,1,dairy;peanut,130,10,4.1,true
-d2890,r116,Kolhapuri Chicken,Maharashtrian,nonveg,false,3,peanut;sesame,355,26,4.4,true
-d2891,r116,Veg Kolhapuri,Maharashtrian,veg,false,3,sesame,230,19,4.7,false
+d2890,r116,Kolhapuri Chicken,Maharashtrian,nonveg,false,5,peanut;sesame,355,26,4.4,true
+d2891,r116,Veg Kolhapuri,Maharashtrian,veg,false,5,sesame,230,19,4.7,false
 d2892,r116,Puran Poli,Maharashtrian,veg,true,0,dairy;gluten,110,14,4.2,true
 d2893,r116,Masale Bhat,Maharashtrian,veg,true,1,dairy;mustard;tree_nut,170,20,3.8,true
 d2894,r116,Bharli Vangi,Maharashtrian,veg,false,1,peanut;sesame,200,27,4.7,true
@@ -2903,9 +2903,9 @@ d2901,r117,Goan Fish Curry,Coastal,nonveg,false,1,fish,320,22,4.6,true
 d2902,r117,Goan Prawn Curry,Coastal,nonveg,false,1,shellfish,365,28,4.8,true
 d2903,r117,Fish Fry Tawa,Coastal,nonveg,false,1,fish,335,19,4.8,true
 d2904,r117,Steamed Red Rice,Coastal,veg,true,0,,85,10,4.7,true
-d2905,r117,Chicken Cafreal,Coastal,nonveg,false,2,,320,25,4,true
+d2905,r117,Chicken Cafreal,Coastal,nonveg,false,3,,320,25,4,true
 d2906,r117,Neer Dosa,Coastal,veg,true,0,,90,9,3.8,true
-d2907,r117,Malabar Fish Curry,Coastal,nonveg,false,2,fish,310,22,4.1,true
+d2907,r117,Malabar Fish Curry,Coastal,nonveg,false,3,fish,310,22,4.1,true
 d2908,r117,Cabbage Thoran,Coastal,veg,true,1,mustard,150,13,3.5,true
 d2909,r117,Kadala Curry,Coastal,veg,false,1,mustard,175,25,4.8,true
 d2910,r117,Squid Butter Garlic,Coastal,nonveg,false,1,dairy;shellfish,345,21,4.4,true
@@ -2913,9 +2913,9 @@ d2911,r117,Rava Fish Fry,Coastal,nonveg,false,1,fish;gluten,320,17,4.6,true
 d2912,r117,Veg Stew Kerala Style,Coastal,veg,false,1,,200,25,4.8,true
 d2913,r117,Kanda Poha,Maharashtrian,veg,false,1,mustard;peanut,80,9,4.1,true
 d2914,r117,Sabudana Khichdi,Maharashtrian,veg,false,1,dairy;peanut,120,12,4.1,true
-d2915,r117,Kolhapuri Chicken,Maharashtrian,nonveg,false,3,peanut;sesame,315,30,4.1,true
+d2915,r117,Kolhapuri Chicken,Maharashtrian,nonveg,false,5,peanut;sesame,315,30,4.1,true
 d2916,r117,Kothimbir Vadi,Maharashtrian,veg,true,1,peanut;sesame,110,16,3.7,true
-d2917,r117,Anda Rassa,Maharashtrian,egg,false,2,egg,190,19,3.9,true
+d2917,r117,Anda Rassa,Maharashtrian,egg,false,3,egg,190,19,3.9,true
 d2918,r117,Zunka Bhakri,Maharashtrian,veg,false,1,mustard,145,20,4.6,true
 d2919,r117,Pandhra Rassa,Maharashtrian,nonveg,false,1,sesame;tree_nut,290,28,4.2,true
 d2920,r117,Jalebi,Desserts,veg,true,0,dairy;gluten,95,7,4.7,true
@@ -2938,11 +2938,11 @@ d2936,r118,Bajra Rotla,Gujarati,veg,true,0,dairy,45,12,3.3,true
 d2937,r118,Surti Locho,Gujarati,veg,false,1,dairy,100,11,3.7,true
 d2938,r118,Kanda Poha,Maharashtrian,veg,false,1,mustard;peanut,80,10,4.4,true
 d2939,r118,Sabudana Khichdi,Maharashtrian,veg,false,1,dairy;peanut,110,14,3.8,true
-d2940,r118,Kolhapuri Chicken,Maharashtrian,nonveg,false,3,peanut;sesame,325,32,4.7,true
-d2941,r118,Anda Rassa,Maharashtrian,egg,false,2,egg,175,16,3.6,true
+d2940,r118,Kolhapuri Chicken,Maharashtrian,nonveg,false,5,peanut;sesame,325,32,4.7,true
+d2941,r118,Anda Rassa,Maharashtrian,egg,false,3,egg,175,16,3.6,true
 d2942,r118,Surmai Fry,Maharashtrian,nonveg,false,1,fish;gluten,345,22,4,true
 d2943,r118,Amti Dal,Maharashtrian,veg,true,1,gluten;mustard,120,20,4.2,true
-d2944,r118,Kolhapuri Mutton,Maharashtrian,nonveg,false,3,sesame,420,43,3.9,true
+d2944,r118,Kolhapuri Mutton,Maharashtrian,nonveg,false,5,sesame,420,43,3.9,true
 d2945,r118,Shrikhand,Desserts,veg,true,0,dairy;tree_nut,90,3,3.3,true
 d2946,r118,Shahi Tukda,Desserts,veg,true,0,dairy;gluten;tree_nut,120,7,4.6,false
 d2947,r118,Rasgulla,Desserts,veg,true,0,dairy;gluten,80,4,3.4,true
@@ -2976,15 +2976,15 @@ d2974,r119,Sweet Lassi,Beverages,veg,true,0,dairy,95,4,3.8,true
 d2975,r119,Filter Coffee,Beverages,veg,true,0,dairy,60,5,3.2,true
 d2976,r120,Kanda Poha,Maharashtrian,veg,false,1,mustard;peanut,80,12,4.2,true
 d2977,r120,Sabudana Khichdi,Maharashtrian,veg,false,1,dairy;peanut,140,12,3.5,true
-d2978,r120,Kolhapuri Chicken,Maharashtrian,nonveg,false,3,peanut;sesame,340,34,4.1,true
+d2978,r120,Kolhapuri Chicken,Maharashtrian,nonveg,false,5,peanut;sesame,340,34,4.1,true
 d2979,r120,Puran Poli,Maharashtrian,veg,true,0,dairy;gluten,105,15,3.5,true
 d2980,r120,Batata Bhaji,Maharashtrian,veg,false,1,mustard,150,17,4.1,true
 d2981,r120,Kothimbir Vadi,Maharashtrian,veg,true,1,peanut;sesame,125,16,4.1,true
 d2982,r120,Matki Usal,Maharashtrian,veg,false,1,mustard,140,17,3.5,true
 d2983,r120,Sabudana Vada,Maharashtrian,veg,false,1,peanut,115,13,4.3,true
 d2984,r120,Pithla Bhakri,Maharashtrian,veg,false,1,mustard,175,18,4.8,true
-d2985,r120,Anda Rassa,Maharashtrian,egg,false,2,egg,200,16,4.5,true
-d2986,r120,Tambda Rassa,Maharashtrian,nonveg,false,3,sesame,345,28,4.8,true
+d2985,r120,Anda Rassa,Maharashtrian,egg,false,3,egg,200,16,4.5,true
+d2986,r120,Tambda Rassa,Maharashtrian,nonveg,false,5,sesame,345,28,4.8,true
 d2987,r120,Bharli Vangi,Maharashtrian,veg,false,1,peanut;sesame,205,25,3.6,true
 d2988,r120,Pav Bhaji,Street Food,veg,false,1,dairy;gluten,155,14,4.6,true
 d2989,r120,Vada Pav,Street Food,veg,false,1,dairy;gluten;mustard;peanut,50,5,3.8,true

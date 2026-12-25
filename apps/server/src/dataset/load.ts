@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
+import { officialDish, officialRestaurant, readDish, readRestaurant } from "./official.js";
 import { dishSchema, restaurantSchema, type Catalogue } from "./types.js";
 
 export const dataDir = fileURLToPath(new URL("../../../../data", import.meta.url));
@@ -30,10 +31,21 @@ function assertUniqueIds(label: string, rows: { id: string }[]): void {
   }
 }
 
+/** The organisers' files use other field names than the ones this project started with. */
+function readOfficial(directory: string): Catalogue {
+  const restaurants = readList(path.join(directory, "restaurants.json"), officialRestaurant).map(readRestaurant);
+  const cuisines = new Map(restaurants.map((r) => [r.id, r.cuisines[0]!]));
+  const dishes = readList(path.join(directory, "dishes.json"), officialDish)
+    .map((dish) => readDish(dish, cuisines.get(dish.restaurant_id) ?? "Other"));
+  return { restaurants, dishes };
+}
+
 /** Reads and checks a dataset. Any bad or missing field stops the load. */
 export function loadCatalogue(directory = chooseDataset()): Catalogue {
-  const restaurants = readList(path.join(directory, "restaurants.json"), restaurantSchema);
-  const dishes = readList(path.join(directory, "dishes.json"), dishSchema);
+  const { restaurants, dishes } = path.basename(directory) === "official" ? readOfficial(directory) : {
+    restaurants: readList(path.join(directory, "restaurants.json"), restaurantSchema),
+    dishes: readList(path.join(directory, "dishes.json"), dishSchema),
+  };
 
   assertUniqueIds("restaurant", restaurants);
   assertUniqueIds("dish", dishes);

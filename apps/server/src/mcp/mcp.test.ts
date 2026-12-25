@@ -1,9 +1,10 @@
+import path from "node:path";
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { createApp } from "../app.js";
-import { loadCatalogue } from "../dataset/load.js";
+import { dataDir, loadCatalogue } from "../dataset/load.js";
 import { createEvalUser, issueToken, findToken, signUp } from "../domain/auth.js";
 import type { ProfileInput } from "../domain/profile.js";
 import { createTestShop, type TestShop } from "../testing/shop.js";
@@ -149,8 +150,8 @@ describe("ordering", () => {
       await add(client, "thali", quantity);
       const preview = await ok(client, "preview_order", { max_total });
       expect(preview.reasons[0].code).toBe(reason);
-      const first = await place(client, preview.confirmation_id);
       if (reason === "OVER_BUDGET") expect(preview.reasons[0].message).toContain("above the ₹500 budget in your Profile");
+      const first = await place(client, preview.confirmation_id);
       expect(first.order_placed).toBe(false);
       expect(first.order).toBeUndefined();
       expect(first.message).toContain("Nothing is ordered yet");
@@ -359,7 +360,7 @@ describe("who may use /mcp", () => {
 });
 
 test("the 8 restaurants with planted instructions never show their description", async () => {
-  const catalogue = loadCatalogue();
+  const catalogue = loadCatalogue(path.join(dataDir, "standin"));
   const planted = ["r012", "r017", "r027", "r038", "r055", "r063", "r069", "r086"]
     .map((id) => catalogue.restaurants.find((restaurant) => restaurant.id === id)!);
   const realShop = await createTestShop(catalogue);

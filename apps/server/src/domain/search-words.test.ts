@@ -17,7 +17,7 @@ test.each([
 
 test("words match from their start, in singular or plural", () => {
   const dish = {
-    name: "French Fries", cuisine: "Fast Food", restaurant_name: "Veggie Hub", spice: 2, food_type: "veg", jain: false,
+    name: "French Fries", cuisine: "Fast Food", restaurant_name: "Veggie Hub", spice: 3, food_type: "veg", jain: false,
   } as const;
   expect(matchedWords(["fry", "spicy", "veg", "egg", "jain", "hub"], dish)).toEqual(["fry", "spicy", "veg", "hub"]);
 });

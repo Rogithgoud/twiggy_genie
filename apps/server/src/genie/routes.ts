@@ -2,6 +2,7 @@ import type { LanguageModel } from "ai";
 import { Router } from "express";
 import { z } from "zod";
 import type { Context } from "../domain/context.js";
+import { getProfile } from "../domain/profile.js";
 import { getUsual } from "../domain/usual.js";
 import { AppError } from "../errors.js";
 import { requireUser, userIdOf } from "../http/session.js";

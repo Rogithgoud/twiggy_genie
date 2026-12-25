@@ -15,7 +15,7 @@ export function DishRow({ dish, children }: { dish: Dish; children?: ReactNode }
       <div>
         <strong>{dish.name}</strong> <span className="price">₹{dish.price}</span>
         <p className="muted">
-          {dish.jain ? "Jain" : FOOD_TYPE[dish.food_type]} · spice {dish.spice}/3 · {dish.eta_minutes} min
+          {dish.jain ? "Jain" : FOOD_TYPE[dish.food_type]} · spice {dish.spice}/5 · {dish.eta_minutes} min
           <br />
           {allergens}
         </p>

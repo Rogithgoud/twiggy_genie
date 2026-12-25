@@ -1,3 +1,5 @@
+import { MILD, SPICY } from "./spice.js";
+
 /**
  * Understands search text the way people write it: "something spicy", "biryani
  * for two". Words that say nothing about the food are left out.
@@ -24,8 +26,8 @@ type Target = {
   jain: boolean;
 };
 const MEANING: Record<string, (dish: Target) => boolean> = {
-  spicy: (dish) => dish.spice >= 2,
-  mild: (dish) => dish.spice <= 1,
+  spicy: (dish) => dish.spice >= SPICY,
+  mild: (dish) => dish.spice <= MILD,
   veg: (dish) => dish.food_type === "veg",
   nonveg: (dish) => dish.food_type === "nonveg",
   jain: (dish) => dish.jain,

@@ -256,8 +256,8 @@ describe("limits from messages", () => {
   });
 
   test.each<[object, object]>([
-    [{ text: "spicy" }, { min_spice: 2 }],
-    [{ text: "something spicy paneer" }, { text: "paneer", min_spice: 2 }],
+    [{ text: "spicy" }, { min_spice: 3 }],
+    [{ text: "something spicy paneer" }, { text: "paneer", min_spice: 3 }],
     [{ text: "less spicy curry", max_spice: 1 }, { text: "less curry", max_spice: 1 }],
     [{ text: "dosa" }, { text: "dosa" }],
   ])("taste words become a filter: %j", async (asked, sent) => {
@@ -413,7 +413,7 @@ describe("the chat", () => {
   test("after one question the next answer has to act", async () => {
     const chat = await newChat();
     await chat.say("I'm hungry", ["Spicy or mild?"]);
-    await chat.say("spicy", [call("search_restaurants", { min_spice: 2 }), "Try this."]);
+    await chat.say("spicy", [call("search_restaurants", { min_spice: 3 }), "Try this."]);
     expect(requests[1].toolChoice).toEqual({ type: "required" });
     expect(JSON.stringify(requests[1].prompt)).toContain("do not ask again");
     await chat.say("thanks", ["You're welcome."]);

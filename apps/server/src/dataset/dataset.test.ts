@@ -123,23 +123,23 @@ describe("loader", () => {
   let root = "";
   afterEach(() => rmSync(root, { recursive: true, force: true }));
 
-  const writeOfficial = (dish: Partial<Dish>) => {
+  const write = (folder: string, dish: Partial<Dish>) => {
     root = mkdtempSync(path.join(tmpdir(), "twiggy-"));
-    mkdirSync(path.join(root, "official"));
-    writeFileSync(path.join(root, "official", "restaurants.json"), JSON.stringify([restaurants[0]]));
-    writeFileSync(path.join(root, "official", "dishes.json"), JSON.stringify([dish]));
+    mkdirSync(path.join(root, folder));
+    writeFileSync(path.join(root, folder, "restaurants.json"), JSON.stringify([restaurants[0]]));
+    writeFileSync(path.join(root, folder, "dishes.json"), JSON.stringify([dish]));
   };
 
   test("prefers data/official when it exists", () => {
-    writeOfficial(dishes[0]!);
+    write("official", dishes[0]!);
     expect(chooseDataset(root)).toBe(path.join(root, "official"));
-    expect(loadCatalogue(chooseDataset(root)).dishes).toHaveLength(1);
+    expect(() => loadCatalogue(chooseDataset(root))).toThrow("open_hours"); // the organisers' own field names
     expect(chooseDataset(path.join(root, "official"))).toMatch(/standin$/);
   });
 
   test.each(["kind", "jain", "allergens"] as const)("fails when %s is missing", (field) => {
     const { [field]: _removed, ...dish } = dishes[0]!;
-    writeOfficial(dish);
+    write("standin", dish);
     expect(() => loadCatalogue(chooseDataset(root))).toThrow(new RegExp(`row 1: ${field}`));
   });
 });

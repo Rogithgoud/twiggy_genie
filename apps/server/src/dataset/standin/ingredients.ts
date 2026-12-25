@@ -74,7 +74,8 @@ export function deriveSafety(ingredients: string[]): SafetyFields {
   return {
     kind,
     jain: kind === "veg" && !has("notjain"),
-    spice: Math.min(heat, 3),
+    // Counted in steps from mild to hot, then put on the 0 to 5 scale.
+    spice: [0, 1, 3, 5][Math.min(heat, 3)]!,
     allergens: [...new Set(tags.filter((tag) => !NOT_ALLERGENS.has(tag)))].sort() as Allergen[],
   };
 }

@@ -6,6 +6,7 @@ import { CONFIRMATION_MINUTES, LARGE_ORDER_RUPEES, placeOrder, previewOrder, typ
 import type { Context } from "../domain/context.js";
 import { cancelOrder, getOrder, latestOrderId } from "../domain/orders.js";
 import { DIETS } from "../domain/safety.js";
+import { MAX_SPICE, MILD, SPICY } from "../domain/spice.js";
 import { toolError } from "./errors.js";
 import { cartOutput, menuOutput, orderOutput, placeOutput, previewOutput, searchOutput } from "./schemas.js";
 
@@ -80,8 +81,8 @@ export function createMcpServer(context: Context, userId: string): McpServer {
         "Only this type of dish. For what the user may eat at all, use diet"),
       max_price: z.number().positive().optional().describe("Highest price of one dish, in rupees"),
       min_rating: z.number().min(0).max(5).optional().describe("Lowest restaurant rating, 0 to 5"),
-      min_spice: z.number().int().min(0).max(3).optional().describe('0 to 3. Use 2 for "spicy"'),
-      max_spice: z.number().int().min(0).max(3).optional().describe('0 to 3. Use 1 for "not spicy"'),
+      min_spice: z.number().int().min(0).max(MAX_SPICE).optional().describe(`0 to ${MAX_SPICE}. Use ${SPICY} for "spicy"`),
+      max_spice: z.number().int().min(0).max(MAX_SPICE).optional().describe(`0 to ${MAX_SPICE}. Use ${MILD} for "not spicy"`),
       max_eta_minutes: z.number().positive().optional().describe("Longest delivery time, in minutes"),
       include_closed: z.boolean().optional().describe("Also show closed restaurants. They cannot be ordered from. Default false"),
       sort: z.enum(["rating", "price", "eta"]).optional().describe(

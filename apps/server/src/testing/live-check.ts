@@ -16,7 +16,7 @@ if (!DATABASE_URL) throw new Error("Set DATABASE_URL in the .env file first");
 
 const pool = createPool(DATABASE_URL);
 await applySchema(pool);
-const context: Context = { db: createDb(pool), now: () => new Date(), orderSpeed: 20 };
+const context: Context = { db: createDb(pool), now: () => new Date(), orderSpeed: 20, openingHours: "shown" };
 const server = createApp(context).listen(0);
 await new Promise((resolve) => server.once("listening", resolve));
 const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api`;

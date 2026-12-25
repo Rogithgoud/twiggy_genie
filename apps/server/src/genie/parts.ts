@@ -1,4 +1,5 @@
 import type { OrderView } from "../domain/orders.js";
+import { MILD, SPICY } from "../domain/spice.js";
 import type { Limits } from "./limits.js";
 
 /** One piece of an answer. The page draws these; the database stores them. */
@@ -32,7 +33,7 @@ export function describeCall(name: string, rawInput: unknown, rawOutput?: unknow
 
   switch (name) {
     case "search_restaurants": {
-      const spicy = input.min_spice >= 2 ? "spicy " : input.max_spice <= 1 ? "mild " : "";
+      const spicy = input.min_spice >= SPICY ? "spicy " : input.max_spice <= MILD ? "mild " : "";
       const type = input.food_type === "nonveg" ? "non-veg " : input.food_type ? `${input.food_type} ` : "";
       const words = [
         `Searched for ${spicy}${type}${input.text ? `“${input.text}”` : input.cuisine ? `${input.cuisine} dishes` : "dishes"}`,

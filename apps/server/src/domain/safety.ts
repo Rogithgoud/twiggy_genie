@@ -195,6 +195,13 @@ function fitsDiet(dish: SafetyFields, diet: Diet): boolean {
   return true;
 }
 
+/** The declared allergens and those its name gives away. null means "not declared". */
+export function effectiveAllergens(dish: Pick<SafetyFields, "name" | "original_name" | "allergens">): string[] | null {
+  if (dish.allergens === null) return null;
+  const fromName = Object.entries(ALLERGEN_IN_NAME).flatMap(([allergen, name]) => (name.test(namesOf(dish)) ? [allergen] : []));
+  return [...new Set([...dish.allergens, ...fromName])];
+}
+
 /** Returns the reason a dish is not safe, or null when it is. */
 export function checkDish(dish: SafetyFields, rules: Rules): Problem | null {
   if (!fitsDiet(dish, rules.diet)) {

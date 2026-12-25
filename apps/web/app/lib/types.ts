@@ -25,7 +25,7 @@ export type Restaurant = {
   id: string;
   name: string;
   cuisines: string[];
-  area: string;
+  area: string | null;
   rating: number;
   open_now: boolean;
   opens_at: string;

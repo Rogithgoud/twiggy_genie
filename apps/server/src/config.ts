@@ -22,6 +22,8 @@ const envSchema = z.object({
   ),
   // Demo orders take about 2.5 minutes at speed 1. 10 is ten times faster.
   ORDER_SPEED: z.preprocess(emptyAsUnset, z.coerce.number().min(0.1).max(1000).default(1)),
+  // shown: only the dataset's is_open decides. enforced: the hours count as well.
+  OPENING_HOURS: z.preprocess(emptyAsUnset, z.enum(["shown", "enforced"]).default("shown")),
   // Anyone can make a test user with this on, so it can be switched off.
   EVAL_TOKENS: z.preprocess(emptyAsUnset, z.enum(["on", "off"]).default("on")),
   // Host names this server is reached at, besides localhost. /mcp refuses others.

@@ -73,7 +73,7 @@ export default function RestaurantsPage() {
             <Link href={`/restaurants/${restaurant.id}`}>{restaurant.name}</Link>
           </h2>
           <p className="muted">
-            {restaurant.cuisines.join(", ")} · {restaurant.area} · {restaurant.distance_km} km · rated {restaurant.rating}
+            {[...restaurant.cuisines, restaurant.area].filter(Boolean).join(" · ")} · {restaurant.distance_km} km · rated {restaurant.rating}
             {!restaurant.open_now && " · closed now"}
           </p>
           <ul>

@@ -17,7 +17,7 @@ const dish = z.strictObject({
   cuisine: z.string(),
   food_type: z.enum(["veg", "egg", "nonveg"]),
   jain: z.boolean(),
-  spice: z.number().int().describe("0 = not spicy, 1 = mild, 2 = medium, 3 = hot"),
+  spice: z.number().int().describe("0 = not spicy, 1 = mild, 2 = medium, 3 = spicy, 5 = very hot"),
   allergens: allergenList.nullable().describe("Declared allergens. null means the restaurant did not declare them"),
   price: rupees.describe("Price of one, in rupees"),
   rating: z.number().describe("0 to 5"),
@@ -28,7 +28,7 @@ const restaurant = z.strictObject({
   id: z.string().describe("Pass this as restaurant_id to get_menu"),
   name: z.string(),
   cuisines: z.array(z.string()),
-  area: z.string(),
+  area: z.string().nullable().describe("Part of the city; null when not known"),
   rating: z.number().describe("0 to 5"),
   open_now: z.boolean().describe("Dishes can only be ordered while this is true"),
   opens_at: z.string().describe("Local time in India, HH:MM"),
@@ -62,7 +62,7 @@ export const menuOutput = z.strictObject({
 
 export const cartOutput = z.strictObject({
   restaurant: z.strictObject({
-    id: z.string(), name: z.string(), area: z.string(), open_now: z.boolean(),
+    id: z.string(), name: z.string(), area: z.string().nullable(), open_now: z.boolean(),
   }).nullable().describe("null when the cart is empty"),
   items: z.array(z.strictObject({
     dish_id: z.string(),

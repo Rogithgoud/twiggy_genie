@@ -1,5 +1,6 @@
 import type { CartView } from "../domain/cart.js";
 import type { Profile } from "../domain/profile.js";
+import { MAX_SPICE, MILD, SPICY } from "../domain/spice.js";
 import type { Usual } from "../domain/usual.js";
 import type { ChatState } from "./store.js";
 
@@ -17,7 +18,7 @@ Ordering
 - "Order ..." or "get me ...": search, pick the best match, add it with add_to_cart, then call preview_order. A user who only
   wants to see options gets 3 at most, with price, minutes and restaurant.
 - "text" is only for a dish, ingredient or restaurant name. Taste, price, diet and time are filters, not search words.
-- Read filters from the message: "spicy" is min_spice 2, "not spicy" is max_spice 1, "in 30 minutes" is max_eta_minutes 30.
+- Read filters from the message: spice goes from 0 to ${MAX_SPICE}, "spicy" is min_spice ${SPICY}, "not spicy" is max_spice ${MILD}, "in 30 minutes" is max_eta_minutes 30.
   If nothing matches all of them, loosen time or taste, take the closest, and say which wish it misses. Never drop a diet or allergy.
 - After any cart change call preview_order. The app shows the preview as a card with the exact items, total, address and time, so
   do not repeat the list. Say one sentence and ask the user to confirm. That must be your only question: a "yes"

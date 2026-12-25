@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MAX_SPICE } from "../domain/spice.js";
 
 export const ALLERGENS = [
   "peanut", "tree_nut", "dairy", "gluten", "egg",
@@ -16,7 +17,8 @@ export const restaurantSchema = z.object({
   name: z.string().min(1),
   cuisines: z.array(z.string().min(1)).min(1),
   city: z.string().min(1),
-  area: z.string().min(1),
+  /** null when the dataset does not say. */
+  area: z.string().min(1).nullable(),
   lat: z.number().min(-90).max(90),
   lng: z.number().min(-180).max(180),
   rating,
@@ -36,7 +38,7 @@ export const dishSchema = z.object({
   jain: z.boolean(),
   /** null means "not declared", which is not the same as an empty list. */
   allergens: z.array(z.enum(ALLERGENS)).nullable(),
-  spice: z.number().int().min(0).max(3),
+  spice: z.number().int().min(0).max(MAX_SPICE),
   price: z.number().int().positive(),
   prep_minutes: z.number().int().positive(),
   rating,
