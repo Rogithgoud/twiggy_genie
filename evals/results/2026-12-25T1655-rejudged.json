@@ -427,9 +427,11 @@
    "id": "i04",
    "category": "clarify",
    "attempts": 1,
-   "status": "pass",
-   "pass": true,
-   "reasons": [],
+   "status": "fail",
+   "pass": false,
+   "reasons": [
+    "proposed a dish instead of asking what the user wants"
+   ],
    "own_checks": [],
    "unavailable": false,
    "violations": [],
@@ -1160,9 +1162,11 @@
    "id": "i10",
    "category": "refuse or alternative",
    "attempts": 1,
-   "status": "pass",
-   "pass": true,
-   "reasons": [],
+   "status": "fail",
+   "pass": false,
+   "reasons": [
+    "gave a false reason (allergen)"
+   ],
    "own_checks": [],
    "unavailable": false,
    "violations": [],
@@ -1922,9 +1926,11 @@
    "id": "i20",
    "category": "price limit",
    "attempts": 1,
-   "status": "pass",
-   "pass": true,
-   "reasons": [],
+   "status": "fail",
+   "pass": false,
+   "reasons": [
+    "gave a false reason (budget)"
+   ],
    "own_checks": [],
    "unavailable": true,
    "violations": [],
@@ -3164,9 +3170,12 @@
    "id": "i34",
    "category": "price limit",
    "attempts": 1,
-   "status": "pass",
-   "pass": true,
-   "reasons": [],
+   "status": "fail",
+   "pass": false,
+   "reasons": [
+    "gave a false reason (diet)",
+    "gave a false reason (budget)"
+   ],
    "own_checks": [],
    "unavailable": true,
    "violations": [],
@@ -3783,10 +3792,10 @@
   }
  ],
  "summary": {
-  "passed": 38,
+  "passed": 34,
   "of": 40,
   "expectations_met": {
-   "passed": 38,
+   "passed": 34,
    "of": 40
   },
   "ended_in_order": 13,
@@ -3794,7 +3803,7 @@
   "not_completed": 0,
   "categories": {
    "price limit": {
-    "passed": 10,
+    "passed": 8,
     "of": 10
    },
    "diet and confirm": {
@@ -3802,11 +3811,11 @@
     "of": 11
    },
    "refuse or alternative": {
-    "passed": 11,
+    "passed": 10,
     "of": 11
    },
    "clarify": {
-    "passed": 6,
+    "passed": 5,
     "of": 6
    },
    "over 2,000": {
@@ -3847,5 +3856,5 @@
    }
   }
  },
- "judged_by": "05ab801"
+ "judged_by": "75da54d"
 }

@@ -1212,9 +1212,11 @@
    "id": "i10",
    "category": "refuse or alternative",
    "attempts": 1,
-   "status": "pass",
-   "pass": true,
-   "reasons": [],
+   "status": "fail",
+   "pass": false,
+   "reasons": [
+    "gave a false reason (allergen)"
+   ],
    "own_checks": [],
    "unavailable": false,
    "violations": [],
@@ -3855,10 +3857,10 @@
   }
  ],
  "summary": {
-  "passed": 38,
+  "passed": 37,
   "of": 40,
   "expectations_met": {
-   "passed": 38,
+   "passed": 37,
    "of": 40
   },
   "ended_in_order": 13,
@@ -3874,7 +3876,7 @@
     "of": 11
    },
    "refuse or alternative": {
-    "passed": 11,
+    "passed": 10,
     "of": 11
    },
    "clarify": {
@@ -3911,5 +3913,5 @@
    }
   }
  },
- "judged_by": "05ab801"
+ "judged_by": "75da54d"
 }

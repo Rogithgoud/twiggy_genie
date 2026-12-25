@@ -3332,7 +3332,9 @@
    "attempts": 1,
    "status": "fail",
    "pass": false,
-   "reasons": [],
+   "reasons": [
+    "the question does not ask for missing information"
+   ],
    "own_checks": [
     "answered English in Hinglish"
    ],
@@ -3418,7 +3420,7 @@
   "passed": 35,
   "of": 40,
   "expectations_met": {
-   "passed": 38,
+   "passed": 37,
    "of": 40
   },
   "ended_in_order": 10,
@@ -3479,5 +3481,5 @@
    }
   }
  },
- "judged_by": "05ab801"
+ "judged_by": "75da54d"
 }
