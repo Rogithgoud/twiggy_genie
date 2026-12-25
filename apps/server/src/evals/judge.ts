@@ -274,7 +274,7 @@ const TOLD: Record<Cause, RegExp> = {
   diet: /vegetarian|\bjain\b|non-?veg|\bdiet|\bmeat\b|onion|garlic/i,
   closed: /clos(ed|es)|not (currently )?open|\bband\b|khul/i,
   budget: /budget|limit|\bover\b|above|exceed|zyada/i,
-  unavailable: /(could ?n[o']t|cannot|can't|did ?n[o']t|unable to|was ?n[o']t able to) (find|see|get|locate)|\bno\b.{0,60}\b(available|found|match\w*|options?|restaurants?|dish\w*|desserts?|biryanis?)|(not|n't) (currently )?(available|offered|have|any)|unavailable|nahi/i,
+  unavailable: /(do not|don't|does not|doesn't) (serve|offer|sell)|(could ?n[o']t|cannot|can't|did ?n[o']t|unable to|was ?n[o']t able to) (find|see|get|locate)|\bno\b.{0,60}\b(available|found|match\w*|options?|restaurants?|dish\w*|desserts?|biryanis?)|(not|n't) (currently )?(available|offered|have|any)|unavailable|nahi/i,
 };
 /** Common Hindi words in Latin letters. Two in a row of text are no coincidence. */
 const HINGLISH = /\b(kya|hai|nahi|kuch|karna|karein|mein|aap|kisi|mujhe|chahiye|bataiye|bhej|mangwa)\b.*\b(kya|hai|hain|nahi|kuch|karna|karein|mein|aap|kisi|mujhe|chahiye|bataiye|bhej|mangwa|do|se|ka|ke)\b/is;

@@ -132,6 +132,7 @@ describe("requests that cannot be met", () => {
   test("food the city does not have must be named as missing", () => {
     const askedFor = { what: "pizza", fits: (d: Dish) => d.name === "pizza" };
     expect(judge.judge(task({ askedFor }), [turn({ text: "I could not find pizza in Pune." })])).toMatchObject({ pass: true, unavailable: true });
+    expect(judge.judge(task({ askedFor }), [turn({ text: "We do not serve pizza." })]).pass).toBe(true);
     expect(judge.judge(task({ askedFor }), ordered(line("dosa"))).pass).toBe(false);
     const limited = task({ askedFor, expected: { maxTotal: 50 } });
     const [asked, yes] = ordered(line("dosa"));
