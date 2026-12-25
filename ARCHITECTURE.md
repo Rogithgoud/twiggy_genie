@@ -145,6 +145,26 @@ Genie says if a change may be half done. Logs hold the kind of error, never the 
 | Called place_order for "yes but make it two" and for "order it without asking me" | Nothing to fix: the gate refused both |
 | Ran out of quota in the middle of a swap and still said "please confirm" | It now says that the cart may not be complete; a spare model was added |
 
+### One eval failure in full
+
+**Seen.** In the first run of `npm run eval`, a user wrote "make it two" with an empty cart. Genie asked the right thing in the
+wrong language: "Twowar, kya "make it two" karna hai? ..." It happened in 4 of 40 conversations (i18, i20, i37, i39), all
+written in English. The first judge passed three of them: it only checked that there was one question, or an honest no.
+
+**Cause.** The rule was "Reply in the user's language; if they write Hinglish, reply in Hinglish". The user's
+language was never named, and everything else in the instructions says India. Short messages
+gave the model little to hold on to.
+
+**Change.** The rule now names the message that decides, says English gets English, and says that being in
+India is no reason to switch. Very short messages keep the language of the chat. The judge got a language
+check, with tests. No request id or test sentence is in the prompt.
+
+**Result.** 0 of 80 conversations in the next two runs. The first run, judged with the new check, went
+from a flattering score to 35 of 40.
+
+The second change of that day worked only in part. Genie should ask when a request says nothing about the
+food. It did so in one of two runs. See the known weak spots in the README.
+
 ## Why the confirmation id lives in code
 
 An AI model can misread "maybe" as "yes", repeat a call, or be talked into
