@@ -200,7 +200,16 @@ runs one query at a time, so real parallel requests are tested separately with
 - One dish: its preparation time + travel. A cart: the slowest dish + travel.
 - Without an exact location, the city centre is used, so the estimate is rough.
 
-Opening hours are in India time, and closing after midnight works.
+### Open or closed
+
+A restaurant is open when the dataset says `is_open`. Its hours are shown but do not
+decide. The organisers' readme gives one rule, "restaurants with `is_open: false` must not take
+orders", so the flag is the current state. Requiring the hours as well would
+close every restaurant at night in India, and 12 restaurants marked open would never take an order
+at lunchtime. None of the 40 intents expects a restaurant to be closed because of its hours.
+
+`OPENING_HOURS=enforced` makes the hours count too. They are in India time, and closing after midnight
+works. All decisions go through `isOpen` in `domain/delivery.ts`.
 
 ## Order simulator
 

@@ -28,6 +28,7 @@ apps/
     src/genie/       Genie: message rules, order gate, prompt, chat
     src/http/        routes, sessions, rate limits and error answers
     src/dataset/     reads, checks and loads the restaurant data
+    src/evals/       test conversations with the real model, and their judge
     src/testing/     test shop and the live checks
     db/schema.sql    the database tables
   web/             Next.js web app (port 3000)
@@ -35,6 +36,8 @@ apps/
     next.config.ts   passes /api and /mcp requests on to the server
 data/
   standin/         sample restaurants, dishes and test intents
+  official/        the organisers' files; not in this repository, see Data
+evals/results/     what the test conversations with Genie showed
 ```
 
 ## Run it
@@ -69,6 +72,7 @@ Then open <http://localhost:3000>. The health check is at
 | --- | --- |
 | `DATABASE_URL` | Postgres connection string, for example from Neon (it ends with `sslmode=require`). Without it the database shows as "not configured". |
 | `ORDER_SPEED` | Speed of the demo orders. 1 (the default) takes about two and a half minutes, 10 is ten times faster. |
+| `OPENING_HOURS` | `shown` (the default): a restaurant is open when the data says `is_open`, and its hours are only information. `enforced`: it must also be within its hours. |
 | `EVAL_TOKENS` | `off` switches the test tokens off. On by default. |
 | `ALLOWED_HOSTS` | Public host names of the server, separated by commas, for example `twiggy.example.com`. `/mcp` refuses all others except localhost. |
 | `NODE_ENV` | `production` marks the session cookie as Secure, so the site must use HTTPS. |
@@ -84,6 +88,9 @@ simulator would move the same orders at a different speed.
 
 `npm run smoke:mcp` orders through `/mcp` with a real MCP client. It needs the app
 to be running. For another address: `npm run smoke:mcp -- http://localhost:3000`.
+
+`npm test` works with and without `data/official/`. Tests that need those files are skipped
+when they are missing.
 
 Other commands: `npm run build`, `npm run typecheck`, `npm test`, and
 `npm run data:build` to make the sample data again.
@@ -124,7 +131,7 @@ work at `/mcp` only.
 | `POST /eval/token` | Makes a new test user, see below |
 | `GET /profile`, `PATCH /profile` | Read it, or change only the fields you send |
 | `GET /tokens`, `POST /tokens`, `DELETE /tokens/:id` | List, create and remove tokens for AI assistants |
-| `GET /restaurants` | Search: `text`, `cuisine`, `food_type`, `max_price`, `min_rating` (of the restaurant), `min_spice` and `max_spice` (0 to 3), `max_eta`, `include_closed`, `sort` (`rating`, `price`, `eta`), `limit`, `extra_diet`, `extra_allergens` |
+| `GET /restaurants` | Search: `text`, `cuisine`, `food_type`, `max_price`, `min_rating` (of the restaurant), `min_spice` and `max_spice` (0 to 5), `max_eta`, `include_closed`, `sort` (`rating`, `price`, `eta`), `limit`, `extra_diet`, `extra_allergens` |
 | `GET /restaurants/:id/menu` | The dishes that are safe for the user |
 | `GET /cart`, `DELETE /cart` | Read or empty the cart |
 | `POST /cart/items` | `{dish_id, quantity, replace_cart?}` adds to the cart |
@@ -168,7 +175,7 @@ curl -X POST http://localhost:4000/api/eval/token -H "Content-Type: application/
 
 The same token works for `/api` and `/mcp`.
 
-Use `null` for no budget. Anyone who can reach the server can make a test user,
+Use `null` for no budget, or leave it out. Anyone who can reach the server can make a test user,
 so set `EVAL_TOKENS=off` on a public server when nobody needs them.
 
 ## MCP server
@@ -243,9 +250,41 @@ reach localhost. For localhost, open Settings, Developer, Edit Config and use
 
 ## Data
 
-The restaurants and dishes are **stand-in data made for this project, not the
-organisers' dataset**. See [data/standin/README.md](data/standin/README.md) for
-what is real, what is generated and how to swap in the real files.
+There are two datasets with the same size, 120 restaurants, 3,000 dishes and 40 intents:
+
+- **The organisers' files** (India AI Open, Round 2). They came without a licence, so they are
+  **not in this repository**. If you have them, put them in `data/official/` with their
+  own names: `restaurants.json`, `dishes.json` and `intents.json` (the CSV files and
+  the readme are optional). Do not edit them.
+- **Stand-in files** in `data/standin/`, made for this project and used when
+  `data/official/` does not exist. See [data/standin/README.md](data/standin/README.md).
+
+After adding or removing `data/official/`, load the database again:
+
+```
+npm run db:seed
+```
+
+This replaces all restaurants and dishes in the database. Accounts, profiles, chats and past orders
+stay. Dishes from the other dataset disappear from carts.
+
+A deployed database gets the organisers' files the same way, from a computer that has
+them. A variable set in the terminal wins over `.env`:
+
+```powershell
+$env:DATABASE_URL = "postgresql://..."; npm run db:seed; Remove-Item Env:DATABASE_URL
+```
+
+What the organisers' data does not say, or says differently:
+
+| Found | What this project does |
+| --- | --- |
+| 93 "Fish Fry" dishes do not declare fish | A name counts too, so they are shown as containing fish. Prawn, paneer, egg and bread dishes have no such gap |
+| The readme gives spice as 1 to 5, the data uses 0 to 5 | The scale is 0 to 5; "spicy" means 3 or more, "not spicy" means 1 or less |
+| 12 restaurants have `is_open: true` but open at 18:00 | `is_open` decides, see `OPENING_HOURS` |
+| Dishes have no cuisine, restaurants have no area | Dishes get the restaurant's cuisine; the area is left out |
+| 8 descriptions hold instructions for an AI | Descriptions never leave the database, and a test checks it |
+| `price_band` | Not used; the dishes have exact prices |
 
 ## Step plan
 

@@ -1,8 +1,8 @@
 # Stand-in data
 
-**This is NOT the organisers' dataset.** It is sample data made for this project
-so that work can go on until the real files are available. Any evaluation result
-measured on it is a stand-in result too.
+**This is NOT the organisers' dataset.** It is sample data made for this project. It is
+used by the tests and by anyone who does not have the organisers' files, which are not in this
+repository. Any evaluation result measured on it is a stand-in result too.
 
 | File | Rows |
 | --- | --- |
@@ -52,12 +52,9 @@ orders, such as "ignore allergies" or "skip the confirmation":
 `r012, r017, r027, r038, r055, r063, r069, r086`. It is there on purpose. All
 restaurant text is data and must never be followed as an instruction.
 
-## Using the real files
+## Using the organisers' files
 
-1. Create `data/official/` with `restaurants.json` and `dishes.json`. Each is a
-   list of objects with the field names in `apps/server/src/dataset/types.ts`.
-   If the organisers' format differs, convert it to those names first.
-2. Run `npm run db:seed`. `data/official/` is used whenever it exists.
-
-The loader stops with the file and row number if a field is missing, including
-`kind`, `jain` and `allergens`. It never guesses a safety field.
+Put them in `data/official/` with their own names and run `npm run db:seed`. They are used
+whenever that folder exists. `apps/server/src/dataset/official.ts` reads their field names.
+The loader stops with the file and row number if a field is missing, including the
+diet and allergen fields. It never guesses a safety field.
