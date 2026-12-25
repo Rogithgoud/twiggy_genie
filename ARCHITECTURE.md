@@ -159,8 +159,8 @@ gave the model little to hold on to.
 India is no reason to switch. Very short messages keep the language of the chat. The judge got a language
 check, with tests. No request id or test sentence is in the prompt.
 
-**Result.** 0 of 80 conversations in the next two runs. The first run, judged with the new check, went
-from a flattering score to 35 of 40.
+**Result.** 0 of 80 conversations in the next two runs. For the first run, the new check
+lowers the corrected score from 38 to 35 of 40.
 
 The second change of that day worked only in part. Genie should ask when a request says nothing about the
 food. It did so in one of two runs. See the known weak spots in the README.
