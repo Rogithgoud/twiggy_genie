@@ -130,7 +130,10 @@ export class Gate {
         searchWords(text).length > 1 && !this.message.text.toLowerCase().includes(text)) {
       visible.note = "No single dish matches all these words. If the user named several dishes, search for each one separately.";
     } else if (reason) {
-      visible.note = `${reason.message} Tell the user exactly this reason, and no other.`;
+      const nothing = output.total_restaurants === 0;
+      visible.note = `${reason.message} Tell the user this reason in your own words, and no other. ` + (nothing
+        ? "You have not seen any other dish, so do not name one: search again for something similar, or ask what else they would like."
+        : "Only name dishes that are in this result.");
       // Only the user's own words count, not a synonym the model tried.
       const asked = searchWords(this.message.text);
       const named = searchWords(text).some((word) => asked.includes(word));

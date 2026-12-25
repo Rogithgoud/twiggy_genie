@@ -271,7 +271,7 @@ describe("limits from messages", () => {
     const chat = await newChat({ allergens: ["dairy"] });
     const turn = await chat.say("paneer tikka", [call("search_restaurants", { text: "paneer tikka" }), "Not safe for you."]);
     expect(turn.tools[0].label).toContain("0 restaurants, 1 dish hidden by diet or allergies");
-    expect(turn.tools[0].output.note).toContain("ruled out by the allergy to dairy");
+    expect(turn.tools[0].output.note).toMatch(/ruled out by the allergy to dairy.*do not name one/);
   });
 
   test("the profile cannot be loosened", async () => {
