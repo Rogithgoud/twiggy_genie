@@ -71,6 +71,8 @@ export default function GeniePage() {
     input.current?.focus({ preventScroll: true });
   };
   const limitText = describeLimits(limits);
+  const budget = home?.budget ?? null;
+  const lowerBudget = budget !== null && limits?.max_total != null && budget < limits.max_total;
   const count = cart?.items.reduce((sum, item) => sum + item.quantity, 0) ?? 0;
 
   const drawPart = (part: Part, index: number) => {
@@ -154,7 +156,9 @@ export default function GeniePage() {
         }}>
           <ErrorMessage text={home.ready ? error : "Genie is not set up on this server. It needs a Gemini API key. You can still order from the Restaurants page."} />
           {limitText && (
-            <p className="muted">In this chat: {limitText}. Start a new chat to lift this.</p>
+            <p className="muted">In this chat: {limitText}. Start a new chat to lift this.{lowerBudget && (
+              <> The ₹{budget} budget in your <Link href="/profile">Profile</Link> is lower, so Genie asks twice above that.</>
+            )}</p>
           )}
           <div>
             <label className="hidden" htmlFor="message">Message to Genie</label>

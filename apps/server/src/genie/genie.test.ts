@@ -440,8 +440,9 @@ describe("the chat", () => {
     });
     await chat.say("I'm allergic to dairy", ["Noted."]);
     expect(JSON.stringify(requests.at(-1).prompt)).toContain('\\"past_orders\\":null');
-    await chat.rest("PATCH", "/profile", { allergens: ["milk"] });
-    expect((await chat.chat()).usual).toBeNull();
+    expect((await chat.chat()).budget).toBeNull();
+    await chat.rest("PATCH", "/profile", { allergens: ["milk"], budget: 100 });
+    expect(await chat.chat()).toMatchObject({ usual: null, budget: 100 });
   });
 
   test("order updates are pushed until the order is finished", async () => {

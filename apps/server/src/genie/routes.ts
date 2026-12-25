@@ -22,8 +22,9 @@ export function createGenieRoutes(context: Context, model: LanguageModel | undef
 
   router.get("/", async (_req, res) => {
     const userId = userIdOf(res);
-    const [conversation, usual] = await Promise.all([latestConversation(context, userId), getUsual(context, userId)]);
-    res.json({ ready: model !== undefined, conversation, usual });
+    const [conversation, usual, { budget }] = await Promise.all([
+      latestConversation(context, userId), getUsual(context, userId), getProfile(context.db, userId)]);
+    res.json({ ready: model !== undefined, conversation, usual, budget });
   });
   router.post("/conversations", async (_req, res) => {
     res.status(201).json({ id: await createConversation(context, userIdOf(res)) });

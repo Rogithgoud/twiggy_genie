@@ -52,7 +52,7 @@ function findReasons(total: number, budget: number | null, maxTotal: number | nu
     reasons.push({ code: "LARGE_ORDER", message: `The total ₹${total} is above ₹${LARGE_ORDER_RUPEES}.` });
   }
   if (budget !== null && total > budget) {
-    reasons.push({ code: "OVER_BUDGET", message: `The total ₹${total} is above your budget of ₹${budget}.` });
+    reasons.push({ code: "OVER_BUDGET", message: `The total ₹${total} is above the ₹${budget} budget in your Profile.` });
   }
   if (maxTotal !== null && total > maxTotal) {
     reasons.push({ code: "OVER_MAX_TOTAL", message: `The total ₹${total} is above your limit of ₹${maxTotal}.` });

@@ -98,6 +98,8 @@ export type GenieHome = {
   ready: boolean;
   conversation: { id: string; limits: Limits; busy: boolean; preview_id: string | null; messages: ChatMessage[] } | null;
   usual: { restaurant_name: string; open_now: boolean; orders: number; dishes: { name: string }[] } | null;
+  /** The budget for one order from the profile. */
+  budget: number | null;
 };
 
 export type PlaceResult =

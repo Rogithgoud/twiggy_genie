@@ -202,6 +202,7 @@ describe("second confirmation", () => {
     await add(poor, "paneer");
     const first = await preview(poor, 249);
     expect(first.reasons.map((r) => r.code)).toEqual(["OVER_BUDGET", "OVER_MAX_TOTAL"]);
+    expect(first.reasons[0]!.message).toMatch(/^The total ₹\d+ is above the ₹\d+ budget in your Profile\.$/);
     expect((await place(poor, first.confirmation_id)).status).toBe("needs_second_confirmation");
 
     const exact = await shop.newUser({ budget: 250 });

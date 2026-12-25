@@ -150,6 +150,7 @@ describe("ordering", () => {
       const preview = await ok(client, "preview_order", { max_total });
       expect(preview.reasons[0].code).toBe(reason);
       const first = await place(client, preview.confirmation_id);
+      if (reason === "OVER_BUDGET") expect(preview.reasons[0].message).toContain("above the ₹500 budget in your Profile");
       expect(first.order_placed).toBe(false);
       expect(first.order).toBeUndefined();
       expect(first.message).toContain("Nothing is ordered yet");
