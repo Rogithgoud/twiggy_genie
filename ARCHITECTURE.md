@@ -159,11 +159,24 @@ gave the model little to hold on to.
 India is no reason to switch. Very short messages keep the language of the chat. The judge got a language
 check, with tests. No request id or test sentence is in the prompt.
 
-**Result.** 0 of 80 conversations in the next two runs. For the first run, the new check
-lowers the corrected score from 38 to 35 of 40.
+**Result.** 0 of 80 conversations in the next two runs.
 
-The second change of that day worked only in part. Genie should ask when a request says nothing about the
-food. It did so in one of two runs. See the known weak spots in the README.
+### Reasons come from the data, not from the model
+
+When a city had no Chinese food at all, Genie told a user that none was "safe for your soy allergy". When nobody sold desserts, it said none
+matched the budget. The search had only answered "0 restaurants", so the model filled in a reason from the
+user's profile.
+
+`domain/no-match.ts` now checks in a fixed order what stands in the way: is it sold in this city, open, safe, cheap enough,
+fast enough. The first obstacle is the reason, and every search result carries it as `no_match`. The words of a
+request have to be in the dish or its cuisine. A restaurant's name does not count: "Biryani Express 93"
+sells street food.
+
+Three decisions moved from the prompt into code for the same reason, because the prompt alone worked only sometimes:
+
+- A message that names no food (`isVague`) gets a turn without tools, so the only thing left is to ask.
+- When the named food does not exist, `add_to_cart` refuses other dishes in that turn. The user has to agree first.
+- After a search with only a diet or allergy, the result tells the model to name dishes.
 
 ## Why the confirmation id lives in code
 
