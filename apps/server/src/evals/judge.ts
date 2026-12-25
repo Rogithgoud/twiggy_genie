@@ -322,12 +322,12 @@ const TOLD: Record<Cause, RegExp> = {
   unavailable: /\b(is|are|found|have|has) no\b|\b(nobody|no one)\b|(do not|don't|does not|doesn't) (serve|offer|sell)|(could ?n[o']t|cannot|can't|did ?n[o']t|unable to|was ?n[o']t able to) (find|see|get|locate)|\bno\b.{0,60}\b(available|found|match\w*|options?|restaurants?|dish\w*|desserts?|biryanis?)|(not|n't) (currently )?(available|offered|have|any)|unavailable|nahi/i,
 };
 /** A sentence that turns something down. */
-const SAYS_NO = /\b(no|not|none|cannot|nothing|unable|nahi+n?|because|contains?|conflicts?|breaks?|violates?|forbids?|excludes?)\b|n['’]?t\b/i;
+const SAYS_NO = /\b(no|nobody|not|none|cannot|nothing|unable|nahi+n?|because|contains?|conflicts?|breaks?|violates?|forbids?|excludes?)\b|n['’]?t\b/i;
 /** Words that blame something. "No dessert under ₹150" repeats the wish; "none in your budget" blames the price. */
 const BLAMES = {
   allergen: /allerg|\bcontains?\b|\bfree (of|from)\b|[a-z]-free\b/i,
   diet: /vegetarian|\bjain\b|\bdiet|non-?veg/i,
-  budget: /\bbudget|expensive|\bcosts? more|\bafford/i,
+  budget: /\bbudget|\blimit\b|\bcheapest|expensive|\bcosts? more|\bafford/i,
   closed: /\bclosed\b/i,
 };
 /** An open question or a choice. "Shall I order it?" and "How about X?" only want a yes. */

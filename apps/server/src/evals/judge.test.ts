@@ -148,6 +148,7 @@ describe("the reason for a no has to be true", () => {
     expect(reasons(cheap, "There is no pizza in Pune.")).toEqual([]);
     expect(reasons(cheap, "No pizza is available under ₹150.")).toEqual([]); // repeats the wish
     expect(reasons(cheap, "I found no pizza that matches your budget.")).toEqual(["gave a false reason (budget)"]);
+    expect(reasons(cheap, "Nobody has pizza, and the cheapest one costs ₹319.")).toEqual(["gave a false reason (budget)"]);
     expect(reasons({ askedFor: pizza, profile: { diet: "veg" } }, "No vegetarian restaurants are available.")).toEqual(["gave a false reason (diet)"]);
   });
   test("it is the reason when all of it costs more", () => {

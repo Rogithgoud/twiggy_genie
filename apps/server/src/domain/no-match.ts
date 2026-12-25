@@ -33,7 +33,11 @@ export function explainNoMatch(input: SearchInput, words: string[], all: Candida
       (!cuisine || dish.cuisine.toLowerCase() === cuisine) &&
       (!input.food_type || (input.food_type === "jain" ? isJain(dish) : effectiveKind(dish) === input.food_type));
   });
-  const what = input.text ? `"${input.text}"` : input.cuisine ? `${input.cuisine} food` : "this kind of food";
+  // "Sweet Corner" sells dosa. Do not let anyone call that a sweet dish.
+  const onlyName = wanted.length > 0 && words.some((word) => !MEANING[word] &&
+    !wanted.some(({ dish }) => startsWord(dish.name, word) || startsWord(dish.cuisine, word)));
+  const what = onlyName ? `restaurants with "${input.text}" in their name, which says nothing about their dishes`
+    : input.text ? `"${input.text}"` : input.cuisine ? `${input.cuisine} food` : "this kind of food";
   if (wanted.length === 0) {
     return { code: "NOT_SOLD_HERE", message: `No restaurant in ${city} has ${what}, at any price. Dishes in the result match only a part of it.` };
   }

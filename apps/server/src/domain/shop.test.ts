@@ -59,6 +59,7 @@ describe("search", () => {
     expect(await why({ text: "paneer biryani" })).toContain('NOT_SOLD_HERE No restaurant in Pune has "paneer biryani"');
     expect(await why({ text: "sushi", max_price: 50 })).toContain("NOT_SOLD_HERE"); // not "too expensive"
     expect(await why({ text: "night curry" })).toContain("NOT_SOLD_HERE");
+    expect(await why({ text: "alpha", max_price: 10 })).toContain('TOO_EXPENSIVE Pune has restaurants with "alpha" in their name');
     expect(await why({ text: "plain rice" })).toContain("CLOSED");
     expect(await why({ text: "paneer", max_price: 100 })).toContain("TOO_EXPENSIVE Pune has \"paneer\", but the cheapest that fits the diet and allergies costs ₹250");
     expect(await why({ text: "paneer", max_eta: 5 })).toContain("TOO_SLOW");
