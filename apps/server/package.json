@@ -12,7 +12,8 @@
     "data:build": "tsx src/dataset/standin/generate.ts",
     "db:seed": "tsx src/dataset/run-seed.ts",
     "check:live": "tsx src/testing/live-check.ts",
-    "smoke:mcp": "tsx src/testing/mcp-smoke.ts"
+    "smoke:mcp": "tsx src/testing/mcp-smoke.ts",
+    "eval": "tsx src/evals/run.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.149",

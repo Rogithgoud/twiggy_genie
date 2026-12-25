@@ -1,7 +1,7 @@
 import { createGoogle } from "@ai-sdk/google";
 import { APICallError, wrapLanguageModel, type LanguageModel } from "ai";
 
-type Model = Extract<Parameters<typeof wrapLanguageModel>[0]["model"], { specificationVersion: "v4" }>;
+export type Model = Extract<Parameters<typeof wrapLanguageModel>[0]["model"], { specificationVersion: "v4" }>;
 
 /** Uses the spare model when the first one is out of quota or overloaded. */
 export function withSpare(first: Model, spare: Model): LanguageModel {
@@ -24,7 +24,9 @@ export function withSpare(first: Model, spare: Model): LanguageModel {
 }
 
 /** Free limits count per model, so a second model roughly doubles them. */
-export function createGeminiModel(apiKey: string, name: string, spareName: string): LanguageModel {
+export function createGeminiModel(
+  apiKey: string, name: string, spareName: string, wrap: (model: Model) => Model = (model) => model,
+): LanguageModel {
   const google = createGoogle({ apiKey });
-  return withSpare(google(name), google(spareName));
+  return withSpare(wrap(google(name)), wrap(google(spareName)));
 }
