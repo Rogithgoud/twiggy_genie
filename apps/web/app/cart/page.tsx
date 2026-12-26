@@ -16,6 +16,7 @@ export default function CartPage() {
   const { busy, error, run } = useAction();
   const [preview, setPreview] = useState<Preview | null>(null);
   const [secondAsk, setSecondAsk] = useState("");
+  const [notice, setNotice] = useState("");
 
   const closePreview = () => {
     setPreview(null);
@@ -33,14 +34,21 @@ export default function CartPage() {
   const group = saved?.group ?? null;
   /** Shows what changed in the group. An open confirmation no longer fits, so it closes. */
   const showGroup = (next: Group | null) => {
-    if (JSON.stringify(next?.people) !== JSON.stringify(group?.people)) closePreview();
+    if (JSON.stringify(next?.people) !== JSON.stringify(group?.people)) {
+      if (preview) setNotice("The order changed while you were confirming it. Please review it again.");
+      closePreview();
+    }
     setSaved({ group: next });
     void reload();
   };
   const changeGroup = (path: string, method: string, body?: unknown) =>
     run(async () => showGroup((await api<{ group?: Group }>(path, method, body)).group ?? null));
 
-  const review = () => run(async () => setPreview(await api<Preview>("/orders/preview", "POST", {})));
+  const review = () =>
+    run(async () => {
+      setNotice("");
+      setPreview(await api<Preview>("/orders/preview", "POST", {}));
+    });
   const confirm = (confirmationId: string) =>
     run(async () => {
       try {
@@ -107,6 +115,7 @@ export default function CartPage() {
         <ErrorMessage key={text} text={text} />
       ))}
       <ErrorMessage text={error} />
+      {notice && <p role="status" className="status warn">{notice}</p>}
 
       {cart.items.length > 0 && !preview && (
         <p className="actions">
