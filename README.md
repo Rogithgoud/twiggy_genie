@@ -17,6 +17,7 @@ deliveries are made up, and nothing is really sold.
 | Database | PostgreSQL with the `pg` driver and plain SQL | shop and chat tables |
 | MCP server | Official MCP TypeScript SDK v2 | 8 tools at `/mcp` |
 | Genie | Vercel AI SDK 7 with Gemini | chat with tools, using `/mcp` |
+| Hosting | Vercel, one project with two services | ready to deploy, see [Put it online](#put-it-online) |
 
 ## Folders
 
@@ -38,6 +39,7 @@ data/
   standin/         sample restaurants, dishes and test intents
   official/        the organisers' files; not in this repository, see Data
 evals/results/     what the test conversations with Genie showed
+vercel.json        how Vercel runs the two apps at one address
 ```
 
 ## Run it
@@ -74,8 +76,8 @@ Then open <http://localhost:3000>. The health check is at
 | `ORDER_SPEED` | Speed of the demo orders. 1 (the default) takes about two and a half minutes, 10 is ten times faster. |
 | `OPENING_HOURS` | `shown` (the default): a restaurant is open when the data says `is_open`, and its hours are only information. `enforced`: it must also be within its hours. |
 | `EVAL_TOKENS` | `off` switches the test tokens off. On by default. |
-| `ALLOWED_HOSTS` | Public host names of the server, separated by commas, for example `twiggy.example.com`. `/mcp` refuses all others except localhost. |
-| `NODE_ENV` | `production` marks the session cookie as Secure, so the site must use HTTPS. |
+| `ALLOWED_HOSTS` | Public host names of the server, separated by commas, for example `twiggy.example.com`. `/mcp` refuses all others except localhost. On Vercel the addresses of the deployment are added by themselves; only your own domain may need this. |
+| `NODE_ENV` | `production` marks the session cookie as Secure, so the site must use HTTPS. It is always Secure on Vercel. |
 | `GEMINI_API_KEY` | For Genie, from [Google AI Studio](https://aistudio.google.com/apikey). It stays on the server. Without it the chat says that it is switched off and the rest works. |
 | `GEMINI_MODEL` | The model Genie uses, `gemini-3.5-flash-lite` if empty. It must support tool calling. |
 | `GEMINI_SPARE_MODEL` | Used when the first model is out of its free limit or overloaded, `gemini-3.1-flash-lite` if empty. |
@@ -94,6 +96,47 @@ when they are missing.
 
 Other commands: `npm run build`, `npm run typecheck`, `npm test`, and
 `npm run data:build` to make the sample data again.
+
+## Put it online
+
+The website and the server run as one project on Vercel's free Hobby plan, at one address. `vercel.json` holds the settings.
+Vercel calls this feature "services"; it is in beta.
+
+Before the first time, load the data into the database: `npm run db:seed` on a computer with `.env`.
+The deployed app never creates tables and has no data files. Run it again whenever `apps/server/db/schema.sql` changes.
+
+1. Sign in at <https://vercel.com> with the GitHub account that owns the repository.
+2. Press **Add New**, then **Project**. Find `twiggy_genie` in the list and press **Import**. If it is not
+   there, follow the link that adjusts the permissions of the Vercel app on GitHub, and allow this repository.
+3. Settings on the next page:
+   - **Framework Preset**: **Services**.
+   - **Root Directory**: leave it at the top folder (`./`).
+   - Leave the build and output settings alone.
+4. Open **Environment Variables** and add these two. Copy the values from your `.env` file, and never put them anywhere else:
+   - `DATABASE_URL`: the Neon address with `-pooler` in it
+   - `GEMINI_API_KEY`
+5. Press **Deploy** and wait a few minutes.
+6. In the project, open **Settings**, **Environment Variables**, and check that **access to System Environment Variables** is
+   enabled. If it was off, switch it on and redeploy. `/mcp` needs it to know its own address.
+7. Open `https://YOUR-PROJECT.vercel.app/api/health`. It should show `{"ok":true,"database":"connected"}`.
+   Then sign up on the website, order something with Genie, and open **Connect an assistant** for the `/mcp` address.
+
+After that, every push to `main` deploys again. A changed variable counts only after a new deployment.
+
+| Problem | Look at |
+| --- | --- |
+| `"database":"not_configured"` | `DATABASE_URL` is missing, or was added after the deployment: redeploy |
+| `"database":"disconnected"` | The value of `DATABASE_URL`, and whether the Neon project is active |
+| Genie says it is not set up | The same two checks for `GEMINI_API_KEY` |
+| Visitors see a Vercel login page | They use the address of a single deployment. Share the short production address, or check **Settings**, **Deployment Protection** |
+| `/mcp` answers 403 | Step 6, or add your own domain to `ALLOWED_HOSTS` |
+
+The functions run in Singapore (`sin1`), next to the database. If yours is somewhere else, change `regions` in `vercel.json` in
+both places. To try the same layout on your computer, without an account: `npx vercel dev --local`. On Windows this needs Developer Mode,
+because the tool makes symbolic links.
+
+Test tokens stay on so that the project can be judged. Limits per visitor are counted in memory by each running copy of
+the server, so online they are looser than the numbers in the code.
 
 ## Genie
 
@@ -392,7 +435,7 @@ and `--rejudge <file>` judges a saved run again without the model.
 4. MCP server: done
 5. Genie: done
 6. Tests with 40 real conversations: done
-7. Planned: putting it online
+7. Ready to go online on Vercel: done. The deployment itself is next
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for how the pieces fit together.
 

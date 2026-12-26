@@ -16,7 +16,7 @@ Other MCP clients ──────────/mcp──────> the same
 All rules live in `apps/server/src/domain`. Those functions know nothing about
 HTTP: they take a context (database, clock, order speed), a user id and plain
 input. The REST routes only check the input and call them. The MCP tools
-call the same functions, and Genie uses those MCP tools like any other
+call the same functions, and Genie uses those MCP tools as a real MCP
 client, so a rule such as "this order needs a second yes" is written and tested
 once.
 
@@ -85,7 +85,8 @@ One message is one turn (`genie/turn.ts`):
 
 1. Lock the chat, so there is only one answer at a time, and store the message.
 2. Read limits from the message with plain code and add them to the chat.
-3. Make a 5 minute token for this user and connect to `/mcp` with a normal MCP client.
+3. Make a 5 minute token for this user and connect to `/mcp` with a normal MCP client. Its requests go
+   to the same token check and handler as everyone's, but inside the process instead of over the network.
 4. Run the model with the 8 tools, at most 10 steps and 100 seconds. Every call goes
    through the gate.
 5. Store the answer, remove the token, unlock the chat.
@@ -210,7 +211,8 @@ the id used. `orders.confirmation_id` is also UNIQUE as a last guard.
 ## Database
 
 Plain SQL through the `pg` driver. The tables are in `apps/server/db/schema.sql`
-and are created when the server starts or the data is loaded.
+and are created when the server starts on your computer or the data is loaded, one at a time
+behind a database lock. On Vercel only loading the data does it.
 
 | Table | Holds |
 | --- | --- |
@@ -249,19 +251,62 @@ works. All decisions go through `isOpen` in `domain/delivery.ts`.
 
 ## Order simulator
 
-Orders go PLACED, ACCEPTED, PREPARING, OUT_FOR_DELIVERY, DELIVERED on a timer.
-The due time is stored in the database, so a restart loses nothing, and
-`FOR UPDATE SKIP LOCKED` lets several servers share the work. An order can be
-cancelled while it is PLACED or ACCEPTED.
+Orders go PLACED, ACCEPTED, PREPARING, OUT_FOR_DELIVERY, DELIVERED. The time of the next step is
+stored in the database, so a restart loses nothing. Two things move an order:
+
+- **Looking at it.** Reading, tracking, streaming or cancelling an order first takes it through every step
+  that is due. This alone is enough, and on Vercel it is all there is.
+- **A timer** every two seconds, only on a server that keeps running.
+
+Both use the same function, and each step is recorded with the time it was due, not the time somebody
+noticed. So an order nobody looked at for an hour has the same history as one that was watched, and a test compares
+the two. Row locks keep two servers from recording a step twice. An order can be cancelled while it is PLACED or ACCEPTED.
+
+## Online: what runs where
+
+```
+Browser, MCP clients ──> one address on Vercel (vercel.json)
+                           ├─ /api/*, /mcp ──> service "server": Express ──> Neon, Gemini
+                           └─ the rest ──────> service "web": Next.js pages
+```
+
+One project with two services, so there is one address. The session cookie works without
+cross-site settings, and the browser never learns another host name. If services stop working, two projects joined
+by `API_URL` in the web app do the same.
+
+On Vercel the server is a function: copies start and stop at any time, a request ends after 300 seconds, and nothing
+runs between requests. So nothing that matters is in memory:
+
+| What | How |
+| --- | --- |
+| Order progress | Worked out when an order is looked at, see above |
+| Order updates (event stream) | The server ends the stream after 4 minutes and the browser connects again. The first event is always the current state |
+| An answer when the visitor leaves | Genie finishes and stores it. `waitUntil` tells Vercel to keep the function alive; an answer takes at most 100 seconds |
+| The Stop button | A mark on the chat in the database. The copy that writes the answer looks for it every 0.7 seconds |
+| Genie's own MCP calls | Go to the handler in the same process, because a function has no address of its own |
+| Tables | Created by `npm run db:seed`, never by a starting copy |
+| Database connections | At most 5 per copy, through Neon's pooled address. Idle ones are closed before a copy is paused |
+| Host names for `/mcp` | Read from Vercel's system variables. The `Origin` check stays |
+| Visitor address for rate limits | From `x-vercel-forwarded-for`, which Vercel overwrites. Elsewhere the header is ignored, because a visitor could invent it |
+
+Two choices in `vercel.json` look odd and are needed:
+
+- `buildCommand` is the type check. Without one, Vercel runs its own, which crashes with TypeScript 7. With `npm run build`
+  it would find the `dist` folder and guess which file in it is the server. Vercel bundles `src/index.ts` itself.
+- `index.ts` imports `express` only for a type, because Vercel looks for that word to find the server.
+
+`data/`, `.env` and the eval results are not part of the deployment: `.env` and `data/official` are not in the repository, and
+`.vercelignore` covers uploads from the command line. The website and the server send basic security headers. There
+is no full Content Security Policy for scripts yet.
 
 ## Known limits
 
 - Limits are read with patterns in English and Hinglish. Unusual wording can be missed;
   the model is told to pass it on as well, but only the profile is certain.
 - A limit read by mistake stays until a new chat. The page shows which limits apply.
-- Stopping an answer works on the server process that is writing it.
 - The free Gemini tier may use what is typed to improve Google's products.
-- Rate limits are counted in memory, per server process.
+- Rate limits per visitor are counted in memory, per running copy of the server. The limit of Genie messages per user is
+  in the database, so it holds everywhere.
 - The search words are English and common Indian dish names; there is no spelling
   correction beyond a few variants such as "biriyani".
 - An extra rule on a cart can only be removed by placing the order.
