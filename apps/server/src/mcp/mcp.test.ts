@@ -6,6 +6,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vit
 import { createApp } from "../create-app.js";
 import { dataDir, loadCatalogue } from "../dataset/load.js";
 import { createEvalUser, issueToken, findToken, signUp } from "../domain/auth.js";
+import { getGuestView, joinGroup, setGuestPortions, startGroup } from "../domain/group.js";
 import type { ProfileInput } from "../domain/profile.js";
 import { createTestShop, type TestShop } from "../testing/shop.js";
 import { createMcpEndpoint } from "./endpoint.js";
@@ -402,4 +403,26 @@ test("without the network, as Genie uses it, the token is checked the same way",
   const good = await send(await issueToken(shop.context.db, LUNCH, userId, "genie"));
   expect(good.status).toBe(200);
   expect(await good.text()).toContain("search_restaurants");
+});
+
+test("a group order looks like any other cart, and never shows a friend's name", async () => {
+  const token = await newToken({ address: "1 Test Road" });
+  const host = (await findToken(shop.context, token, ["eval"]))!.userId;
+  const client = await connect(token);
+  const { secret } = await startGroup(shop.context, host, "alpha");
+  const friend = await joinGroup(shop.context, secret, { name: "Zelda", diet: "nonveg", allergens: [] });
+  await setGuestPortions(shop.context, secret, friend, "jaindal", 2);
+
+  const answers = [await add(client, "jaindal", 1), await ok(client, "view_cart")];
+  expect(answers[1].items).toEqual([{ dish_id: "jaindal", name: "Jain Dal", quantity: 3, price: 100, line_total: 300 }]);
+  answers.push(await add(client, "jaindal", 1, { mode: "set" })); // the assistant takes two away
+  const portions = async () => (await getGuestView(shop.context, secret, friend)).people.map((person) => person.subtotal);
+  expect(await portions()).toEqual([0, 100]);
+
+  const preview = await ok(client, "preview_order");
+  await setGuestPortions(shop.context, secret, friend, "jaindal", 2);
+  expect(await placeRefused(client, preview.confirmation_id)).toBe("CART_CHANGED");
+  answers.push(await place(client, (await ok(client, "preview_order")).confirmation_id), await ok(client, "track_order"));
+  expect(answers[3].order.total).toBe(200);
+  expect(JSON.stringify(answers)).not.toMatch(/Zelda|friend|group/i);
 });

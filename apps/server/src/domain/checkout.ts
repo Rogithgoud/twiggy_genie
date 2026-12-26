@@ -6,6 +6,7 @@ import { readCart, type CartView } from "./cart.js";
 import type { Clock, Context } from "./context.js";
 import { FIRST_STAGE_SECONDS, getOrderWith, type OrderView } from "./orders.js";
 import { getProfile, type Profile } from "./profile.js";
+import { fitShares } from "./shares.js";
 
 export const CONFIRMATION_MINUTES = 10;
 export const LARGE_ORDER_RUPEES = 2000;
@@ -198,6 +199,12 @@ export function placeOrder(
        WHERE user_id = $1`,
       [userId],
     );
+    // The group is over: friends can follow this order, but change nothing any more.
+    await tx.query(
+      "UPDATE group_orders SET status = 'ordered', order_id = $2 WHERE host_id = $1 AND status = 'open' AND expires_at > $3",
+      [userId, orderId, at],
+    );
+    await fitShares(tx, userId); // the cart is empty now, so nothing of an older group may stay
     return { status: "placed", order: await getOrderWith(tx, userId, orderId) };
   });
 }

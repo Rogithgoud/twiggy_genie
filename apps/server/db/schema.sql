@@ -173,3 +173,39 @@ CREATE TABLE IF NOT EXISTS chat_messages (
   at              timestamptz NOT NULL
 );
 CREATE INDEX IF NOT EXISTS chat_messages_conversation_idx ON chat_messages (conversation_id, id);
+
+-- Ordering with friends: one link, for one cart, for a few hours.
+CREATE TABLE IF NOT EXISTS group_orders (
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  host_id       uuid NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  secret        text NOT NULL UNIQUE, -- the random part of the link
+  restaurant_id text NOT NULL REFERENCES restaurants (id) ON DELETE CASCADE,
+  status        text NOT NULL CHECK (status IN ('open', 'closed', 'ordered')),
+  order_id      uuid REFERENCES orders (id) ON DELETE CASCADE,
+  created_at    timestamptz NOT NULL,
+  expires_at    timestamptz NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS group_orders_one_open_idx ON group_orders (host_id) WHERE status = 'open';
+CREATE INDEX IF NOT EXISTS group_orders_order_idx ON group_orders (order_id);
+
+-- Friends without an account. Their token works for this one group only.
+CREATE TABLE IF NOT EXISTS group_guests (
+  id         uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  group_id   uuid NOT NULL REFERENCES group_orders (id) ON DELETE CASCADE,
+  seat       integer NOT NULL, -- 1 for the first friend who joined
+  name       text NOT NULL, -- untrusted: never shown to the AI model
+  diet       text NOT NULL CHECK (diet IN ('jain', 'veg', 'eggetarian', 'nonveg')),
+  allergens  jsonb NOT NULL CHECK (jsonb_typeof(allergens) = 'array'),
+  token_hash text NOT NULL UNIQUE,
+  joined_at  timestamptz NOT NULL,
+  UNIQUE (group_id, seat)
+);
+
+-- Which portions in the host's cart belong to which friend. The cart holds the
+-- whole quantity; what no friend claims is the host's own.
+CREATE TABLE IF NOT EXISTS group_items (
+  guest_id uuid NOT NULL REFERENCES group_guests (id) ON DELETE CASCADE,
+  dish_id  text NOT NULL REFERENCES dishes (id) ON DELETE CASCADE,
+  quantity integer NOT NULL CHECK (quantity BETWEEN 1 AND 20),
+  PRIMARY KEY (guest_id, dish_id)
+);

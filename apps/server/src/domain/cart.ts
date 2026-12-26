@@ -9,6 +9,7 @@ import type { Clock, Context } from "./context.js";
 import { etaMinutes, isOpen, travelMinutes, userLocation } from "./delivery.js";
 import { getProfile, type Profile } from "./profile.js";
 import { allergenWarnings, checkDish, tighten, type Rules } from "./safety.js";
+import { fitShares, friendRules } from "./shares.js";
 
 export const MAX_QUANTITY = 20;
 
@@ -44,6 +45,7 @@ export async function readCart(
       )).rows[0]
     : undefined;
 
+  const friends = await friendRules(db, userId);
   const problems: CartProblem[] = [];
   if (restaurant && restaurant.city !== profile.city) {
     problems.push({ code: "OTHER_CITY", message: `${restaurant.name} does not deliver to ${profile.city}.` });
@@ -54,6 +56,11 @@ export async function readCart(
   for (const dish of rows) {
     const unsafe = checkDish(dish, rules);
     if (unsafe) problems.push({ ...unsafe, dish_id: dish.id });
+    else if (friends.get(dish.id)?.some((friend) => checkDish(dish, friend))) {
+      problems.push({
+        code: "FRIEND_RULES", message: `${dish.name} does not fit the food rules of the friend who added it.`, dish_id: dish.id,
+      });
+    }
     if (!dish.available) {
       problems.push({ code: "DISH_UNAVAILABLE", message: `${dish.name} is not available.`, dish_id: dish.id });
     }
@@ -82,7 +89,7 @@ export async function readCart(
 }
 
 /** Runs a change with the cart locked, then returns the new cart. */
-async function changeCart(
+export async function changeCart(
   context: Context,
   userId: string,
   change: (tx: Queryable, cart: CartRow, profile: Profile) => Promise<void>,
@@ -97,8 +104,44 @@ async function changeCart(
        WHERE user_id = $1 RETURNING version, restaurant_id, extra_diet, extra_allergens`,
       [userId],
     );
+    await fitShares(tx, userId);
     return readCart(tx, context, userId, rows[0]!, profile);
   });
+}
+
+/** Finds a dish that can be ordered now, or refuses. "check" decides whether it is safe. */
+export async function findDish(
+  tx: Queryable, clock: Clock, city: string, dishId: string, check: (dish: DishRow) => void,
+): Promise<{ dish: DishRow; restaurant: RestaurantRow }> {
+  const dish = (await tx.query<DishRow>(`SELECT ${DISH_COLUMNS} FROM dishes WHERE id = $1`, [dishId])).rows[0];
+  const restaurant = dish && (await tx.query<RestaurantRow>(
+    `SELECT ${RESTAURANT_COLUMNS} FROM restaurants WHERE id = $1 AND city = $2`, [dish.restaurant_id, city],
+  )).rows[0];
+  if (!dish || !restaurant) throw new AppError(404, "DISH_NOT_FOUND", "There is no such dish in your city.");
+  check(dish);
+  if (!isOpen(clock, restaurant)) throw new AppError(409, "RESTAURANT_CLOSED", `${restaurant.name} is closed right now.`);
+  if (!dish.available) throw new AppError(409, "DISH_UNAVAILABLE", `${dish.name} is not available.`);
+  return { dish, restaurant };
+}
+
+export async function quantityInCart(tx: Queryable, userId: string, dishId: string): Promise<number> {
+  const { rows } = await tx.query<{ quantity: number }>(
+    "SELECT quantity FROM cart_items WHERE user_id = $1 AND dish_id = $2", [userId, dishId]);
+  return rows[0]?.quantity ?? 0;
+}
+
+/** Writes the whole quantity of one dish. 0 removes it. */
+export async function writeQuantity(tx: Queryable, userId: string, dishId: string, quantity: number): Promise<void> {
+  if (quantity === 0) {
+    await tx.query("DELETE FROM cart_items WHERE user_id = $1 AND dish_id = $2", [userId, dishId]);
+    return;
+  }
+  if (quantity > MAX_QUANTITY) throw new AppError(422, "TOO_MANY", `You can order at most ${MAX_QUANTITY} of one dish.`);
+  await tx.query(
+    `INSERT INTO cart_items (user_id, dish_id, quantity) VALUES ($1, $2, $3)
+     ON CONFLICT (user_id, dish_id) DO UPDATE SET quantity = excluded.quantity`,
+    [userId, dishId, quantity],
+  );
 }
 
 export async function getCart(context: Context, userId: string): Promise<CartView> {
@@ -125,47 +168,29 @@ export function changeItem(context: Context, userId: string, input: ItemInput): 
   if (input.mode === "add" && input.quantity < 1) {
     throw new AppError(422, "INVALID_QUANTITY", "Add at least 1. To remove a dish, set its quantity to 0.");
   }
-  return changeCart(context, userId, async (tx, cart, profile) => {
-    if (input.mode === "set" && input.quantity === 0) {
-      await tx.query("DELETE FROM cart_items WHERE user_id = $1 AND dish_id = $2", [userId, input.dish_id]);
-      return;
-    }
+  return changeCart(context, userId, (tx, cart, profile) => applyItem(tx, context, userId, cart, profile, input));
+}
 
-    const dish = (await tx.query<DishRow>(`SELECT ${DISH_COLUMNS} FROM dishes WHERE id = $1`, [input.dish_id])).rows[0];
-    const restaurant = dish && (await tx.query<RestaurantRow>(
-      `SELECT ${RESTAURANT_COLUMNS} FROM restaurants WHERE id = $1 AND city = $2`,
-      [dish.restaurant_id, profile.city],
-    )).rows[0];
-    if (!dish || !restaurant) throw new AppError(404, "DISH_NOT_FOUND", "There is no such dish in your city.");
-    const problem = checkDish(dish, orderRules(profile, cart));
+/** The change itself, for code that already holds the cart lock. */
+export async function applyItem(
+  tx: Queryable, clock: Clock, userId: string, cart: CartRow, profile: Profile, input: ItemInput,
+): Promise<void> {
+  if (input.mode === "set" && input.quantity === 0) return writeQuantity(tx, userId, input.dish_id, 0);
+
+  const { dish, restaurant } = await findDish(tx, clock, profile.city, input.dish_id, (found) => {
+    const problem = checkDish(found, orderRules(profile, cart));
     if (problem) throw new AppError(422, "DISH_NOT_SAFE", problem.message, { reason: problem.code });
-    if (!isOpen(context, restaurant)) {
-      throw new AppError(409, "RESTAURANT_CLOSED", `${restaurant.name} is closed right now.`);
-    }
-    if (!dish.available) throw new AppError(409, "DISH_UNAVAILABLE", `${dish.name} is not available.`);
-
-    if (cart.restaurant_id && cart.restaurant_id !== restaurant.id) {
-      if (!input.replace_cart) {
-        throw new AppError(409, "OTHER_RESTAURANT",
-          "Your cart has food from another restaurant. Send replace_cart to empty it first.");
-      }
-      await tx.query("DELETE FROM cart_items WHERE user_id = $1", [userId]);
-    }
-
-    const existing = (await tx.query<{ quantity: number }>(
-      "SELECT quantity FROM cart_items WHERE user_id = $1 AND dish_id = $2", [userId, dish.id],
-    )).rows[0]?.quantity ?? 0;
-    const quantity = input.mode === "add" ? existing + input.quantity : input.quantity;
-    if (quantity > MAX_QUANTITY) {
-      throw new AppError(422, "TOO_MANY", `You can order at most ${MAX_QUANTITY} of one dish.`);
-    }
-    await tx.query(
-      `INSERT INTO cart_items (user_id, dish_id, quantity) VALUES ($1, $2, $3)
-       ON CONFLICT (user_id, dish_id) DO UPDATE SET quantity = excluded.quantity`,
-      [userId, dish.id, quantity],
-    );
-    await tx.query("UPDATE carts SET restaurant_id = $2 WHERE user_id = $1", [userId, restaurant.id]);
   });
+  if (cart.restaurant_id && cart.restaurant_id !== restaurant.id) {
+    if (!input.replace_cart) {
+      throw new AppError(409, "OTHER_RESTAURANT",
+        "Your cart has food from another restaurant. Send replace_cart to empty it first.");
+    }
+    await tx.query("DELETE FROM cart_items WHERE user_id = $1", [userId]);
+  }
+  const existing = input.mode === "add" ? await quantityInCart(tx, userId, dish.id) : 0;
+  await writeQuantity(tx, userId, dish.id, existing + input.quantity);
+  await tx.query("UPDATE carts SET restaurant_id = $2 WHERE user_id = $1", [userId, restaurant.id]);
 }
 
 /** Empties the cart. Extra rules stay until an order is placed. */

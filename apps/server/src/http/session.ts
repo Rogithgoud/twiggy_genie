@@ -5,12 +5,14 @@ import { AppError } from "../errors.js";
 
 const COOKIE = "twiggy_session";
 
+export function readCookie(req: Request, name: string): string | null {
+  return new RegExp(`(?:^|;\\s*)${name}=([^;]+)`).exec(req.headers.cookie ?? "")?.[1] ?? null;
+}
+
 /** Apps send "Authorization: Bearer <token>"; the website uses a cookie. */
 export function readToken(req: Request): string | null {
   const bearer = /^Bearer (\S+)$/i.exec(req.headers.authorization ?? "");
-  if (bearer) return bearer[1]!;
-  const cookie = new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`).exec(req.headers.cookie ?? "");
-  return cookie ? cookie[1]! : null;
+  return bearer ? bearer[1]! : readCookie(req, COOKIE);
 }
 
 /** Browser code cannot read the cookie, and other sites cannot post with it. */

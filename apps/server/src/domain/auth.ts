@@ -37,7 +37,7 @@ async function passwordMatches(password: string, stored: string): Promise<boolea
 // Compared against when the email is unknown, so both cases take equally long.
 const decoyHash = hashPassword(randomBytes(16).toString("hex"));
 
-const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
+export const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 
 export async function issueToken(
   db: Queryable, now: Date, userId: string, kind: TokenKind,

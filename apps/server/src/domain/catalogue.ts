@@ -85,7 +85,7 @@ export type SearchInput = ExtraRules & {
 
 const DISHES_SHOWN = 5;
 
-const describeDish = (dish: DishRow, eta: number) => ({
+export const describeDish = (dish: DishRow, eta: number) => ({
   id: dish.id,
   name: dish.name,
   cuisine: dish.cuisine,
