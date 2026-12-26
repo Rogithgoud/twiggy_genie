@@ -291,12 +291,12 @@ runs between requests. So nothing that matters is in memory:
 
 Two choices in `vercel.json` look odd and are needed:
 
-- `buildCommand` is the type check. Without one, Vercel runs its own, which crashes with TypeScript 7. With `npm run build`
+- `buildCommand` is a type check of the code that is deployed, without the tests. Without one, Vercel runs its own, which crashes with TypeScript 7. With `npm run build`
   it would find the `dist` folder and guess which file in it is the server. Vercel bundles `src/index.ts` itself.
 - `index.ts` imports `express` only for a type, because Vercel looks for that word to find the server.
 
-`data/`, `.env` and the eval results are not part of the deployment: `.env` and `data/official` are not in the repository, and
-`.vercelignore` covers uploads from the command line. The website and the server send basic security headers. There
+`data/`, `.env` and the eval results are not part of the deployment. `.env` and `data/official` are not in the repository, and
+`.vercelignore` leaves out the rest. The website and the server send basic security headers. There
 is no full Content Security Policy for scripts yet.
 
 ## Known limits

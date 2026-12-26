@@ -1,7 +1,7 @@
-# Only used when somebody uploads this folder with the Vercel command line.
-# A deployment from GitHub has only what is in the repository.
+# Vercel leaves these out, also when it builds from GitHub. A leading slash means
+# the top folder only: apps/server/src/evals has to stay.
 .env
 .env.*
-data
-evals
-logs
+/data
+/evals
+/logs

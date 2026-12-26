@@ -10,7 +10,7 @@
       "root": "apps/server/",
       "framework": "express",
       "entrypoint": "src/index.ts",
-      "buildCommand": "npm run typecheck",
+      "buildCommand": "npx tsc -p tsconfig.build.json --noEmit",
       "functions": {
         "src/index.ts": { "maxDuration": 300, "regions": ["sin1"] }
       }
