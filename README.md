@@ -27,7 +27,7 @@ deliveries are made up, and nothing is really sold.
 ```
 apps/
   server/          Express server (port 4000)
-    src/domain/      all the rules: safety, search, cart, checkout, orders
+    src/domain/      all the rules: safety, search, cart, checkout, orders, groups
     src/mcp/         the MCP server: endpoint, 8 tools, error answers
     src/genie/       Genie: message rules, order gate, prompt, chat
     src/http/        routes, sessions, rate limits and error answers
@@ -164,6 +164,26 @@ The free Gemini tier allowed 15 requests a minute per model when this was writte
 one answer takes two to four. When both models are used up, Genie says so. The Confirm
 button does not need the model, so it still works.
 
+## Order with friends
+
+One person starts the order and shares a link. Friends need no account: they give a first name, their diet and
+their allergies, and add their own dishes. Everyone sees who added what. Only the person who started it, the host, can
+place the order; after that every friend can follow it.
+
+To try it on one computer:
+
+1. Log in, open a restaurant and press **Order with friends**. Copy the link from the cart page.
+2. Open the link in a private window, or on your phone, and join with a name and a diet.
+3. Add a dish there. It appears on the cart page by itself, with a subtotal for each person.
+4. Press **Review order** on the cart page, then change something in the private window: the confirmation closes and
+   has to be reviewed again.
+5. Place the order. The private window now shows its status.
+
+- A dish has to suit the host **and** the friend who adds it, because it goes into the host's cart.
+- A link works for 3 hours, until the host closes it, or until the order is placed. Friends can follow a placed order
+  until 24 hours after the group started.
+- Limits: 10 friends, 10 portions each, 20 of one dish, and no friend can add beyond 50 portions in the cart.
+
 ## API
 
 Every address starts with `/api`. Send and receive JSON. Everything except
@@ -193,6 +213,22 @@ work at `/mcp` only.
 | `POST /genie/conversations/:id/messages` | `{text, confirmation_id?}`; the answer arrives as server-sent events |
 | `POST /genie/conversations/:id/stop` | Stops the answer |
 | `POST /orders/:id/cancel` | Works until the kitchen starts |
+| `GET /orders/:id/people` | Who gets what in a group order; an empty list for other orders |
+| `GET /group`, `POST /group` | The open group order; start one (`{restaurant_id?}`, needed when the cart is empty) |
+| `DELETE /group` | Close the link. The dishes stay in the cart |
+| `PUT /group/items/:dishId` | `{quantity}` sets the host's own portions |
+| `DELETE /group/guests/:guestId/items/:dishId` | The host removes a friend's dish |
+| `GET /group/events` | The group now and after every change, as server-sent events |
+
+Friends use the secret from the link instead of a login. Joining sets a cookie that works for this one group only:
+
+| Call | What it does |
+| --- | --- |
+| `GET /join/:secret` | The restaurant, before joining |
+| `POST /join/:secret` | `{name, diet, allergens}` joins |
+| `GET /join/:secret/group`, `/menu`, `/events` | Who ordered what and the order status; the dishes that suit both; live changes |
+| `PUT /join/:secret/items/:dishId` | `{quantity}` sets this friend's portions, 0 removes the dish |
+| `PATCH /join/:secret/rules` | `{diet, allergens}` changes the rules and removes dishes that no longer fit |
 
 Diets are `jain`, `veg`, `eggetarian` and `nonveg`. The total is the sum of the
 dish prices: there are no delivery fees or taxes.
@@ -440,6 +476,7 @@ and `--rejudge <file>` judges a saved run again without the model.
 5. Genie: done
 6. Tests with 40 real conversations: done
 7. Online on Vercel: done
+8. Order with friends by a shared link: done
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for how the pieces fit together.
 

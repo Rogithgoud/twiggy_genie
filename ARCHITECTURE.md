@@ -208,6 +208,38 @@ and profile changes take the same lock, so for one user these steps run one afte
 the other. Two parallel calls with the same id give one order: the second finds
 the id used. `orders.confirmation_id` is also UNIQUE as a last guard.
 
+## Order with friends
+
+`domain/group.ts` holds the group, `domain/shares.ts` who a portion belongs to, `http/group-routes.ts` the routes.
+
+**The host's cart stays the only truth about what will be ordered.** Friends' dishes go into that cart, so the version
+number, the preview, the second yes and the opening hours all work without a second copy of those rules. The
+table `group_items` only says which part of a quantity belongs to which friend. What no friend claims is the host's own.
+
+- **Every dish passes `checkDish` twice**, with the host's rules and with the friend's. The host's rules count because the
+  cart never breaks them. Preview and place check both again. Whoever changes their allergies loses the
+  dishes that no longer fit. A refusal says that the host's rules are the reason, but not which rule.
+- **The host never orders something unseen.** Every change by a friend locks the host's cart row and raises its version,
+  so an earlier preview is refused with `CART_CHANGED`, also when the change was undone.
+- **Genie, MCP and the cart page need not know about groups.** They change the cart as always. `fitShares` runs in the
+  same transaction and makes the portions fit: if the cart now has fewer of a dish, the host's portions go
+  first, then those of the friend who joined last.
+- **Friends' names never reach the AI model or an MCP result.** They are cleaned like restaurant names (one short plain
+  line) and only appear on the pages of the group. The 8 tools return exactly what they returned before.
+
+**Who a friend is.** The link has 192 random bits. Joining gives a second random token in an HttpOnly cookie whose path is
+that one link; only its hash is stored. It is not a login token, so `/api/cart`, `/api/profile`, `/mcp` and the rest refuse
+it. A friend sees names, dishes, prices and the order status, never the address, the budget, or anyone's diet. The menu
+leaves out the delivery time, which would tell how far away the host lives.
+
+**Why the link's secret is stored as it is.** The cart page has to show the link again after a reload or on another
+device, which a hash cannot do. It opens little: a restaurant name and a place in the group, for three hours at most.
+
+Unknown, closed and expired links give one and the same answer.
+
+Pages follow the group through server-sent events. The server looks in the database every 1.5 seconds and sends what
+changed, so it does not matter which copy of the server a friend is connected to.
+
 ## Database
 
 Plain SQL through the `pg` driver. The tables are in `apps/server/db/schema.sql`
@@ -311,3 +343,8 @@ is no full Content Security Policy for scripts yet.
   correction beyond a few variants such as "biriyani".
 - An extra rule on a cart can only be removed by placing the order.
 - `min_rating` and distances use the restaurant's data, which is made up.
+- Anyone who has a group link can join until it ends, and the host cannot remove a person, only their dishes or the
+  whole link. A friend who clears the browser's cookies has to join again as a new person.
+- When Genie or an assistant lowers a quantity in a group cart, a friend's portion can go. The friend sees it on the
+  page, but gets no message.
+- Each open group page asks the database every 1.5 seconds. That is fine for a demo, not for thousands of groups.
