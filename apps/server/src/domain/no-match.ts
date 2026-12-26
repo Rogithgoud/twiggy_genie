@@ -1,5 +1,5 @@
 import type { DishRow, RestaurantRow, SearchInput } from "./catalogue.js";
-import { MEANING, startsWord } from "./search-words.js";
+import { isOneWord, matchedWords, namesRestaurant, startsWord } from "./search-words.js";
 import { checkDish, effectiveKind, isJain, type Rules } from "./safety.js";
 
 /**
@@ -21,22 +21,19 @@ const list = (words: Iterable<string>) => [...words].join(" and ").replaceAll("_
  * cheap enough, fast enough.
  */
 export function explainNoMatch(input: SearchInput, words: string[], all: Candidate[], rules: Rules, city: string): NoMatch | null {
-  // "Biryani Express" may not sell biryani. A word that names dishes has to be
-  // in the dish, unless the request is the name of a restaurant.
+  // A restaurant called "Biryani" may not sell biryani. A word that names dishes has to be in the dish.
   const namesDishes = new Set(words.filter((word) => all.some(({ dish }) => startsWord(dish.name, word)) || COMMON_DISHES.test(word)));
   const cuisine = input.cuisine?.trim().toLowerCase();
   const wanted = all.filter(({ dish, restaurant }) => {
-    const wholeRestaurant = words.length > 1 && words.every((word) => startsWord(restaurant.name, word));
-    return (wholeRestaurant || words.every((word) => MEANING[word]
-        ? MEANING[word]({ ...dish, food_type: effectiveKind(dish), jain: isJain(dish), restaurant_name: restaurant.name })
-        : startsWord(dish.name, word) || startsWord(dish.cuisine, word) || (!namesDishes.has(word) && startsWord(restaurant.name, word)))) &&
+    const isDishToo = isOneWord(restaurant.name) && words.some((word) => namesDishes.has(word) && startsWord(restaurant.name, word));
+    const target = { ...dish, food_type: effectiveKind(dish), jain: isJain(dish), restaurant_name: isDishToo ? "" : restaurant.name };
+    return matchedWords(words, target).length === words.length &&
       (!cuisine || dish.cuisine.toLowerCase() === cuisine) &&
       (!input.food_type || (input.food_type === "jain" ? isJain(dish) : effectiveKind(dish) === input.food_type));
   });
-  // "Sweet Corner" sells dosa. Do not let anyone call that a sweet dish.
-  const onlyName = wanted.length > 0 && words.some((word) => !MEANING[word] &&
-    !wanted.some(({ dish }) => startsWord(dish.name, word) || startsWord(dish.cuisine, word)));
-  const what = onlyName ? `restaurants with "${input.text}" in their name, which says nothing about their dishes`
+  // The user named a restaurant. Do not let anyone take its name for its food.
+  const onlyName = wanted.length > 0 && wanted.every(({ restaurant }) => namesRestaurant(words, restaurant.name));
+  const what = onlyName ? `a restaurant called "${input.text}"`
     : input.text ? `"${input.text}"` : input.cuisine ? `${input.cuisine} food` : "this kind of food";
   if (wanted.length === 0) {
     return { code: "NOT_SOLD_HERE", message: `No restaurant in ${city} has ${what}, at any price. Dishes in the result match only a part of it.` };
@@ -64,6 +61,15 @@ export function explainNoMatch(input: SearchInput, words: string[], all: Candida
   const fastest = Math.min(...safe.map(({ eta }) => eta));
   if (fastest > max_eta) return { code: "TOO_SLOW", message: `${city} has ${what}, but the fastest delivery takes ${fastest} minutes.` };
   return { code: "OTHER_FILTERS", message: `${city} has ${what}, but no dish fits price, time, spice and rating together.` };
+}
+
+/** Kinds of food this user can order now: open, and within the diet and allergies. The largest choice comes first. */
+export function availableKinds(all: Candidate[], rules: Rules): string[] {
+  const kinds = new Map<string, number>();
+  for (const { dish, open } of all) {
+    if (open && !checkDish(dish, rules)) kinds.set(dish.cuisine, (kinds.get(dish.cuisine) ?? 0) + 1);
+  }
+  return [...kinds].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([kind]) => kind);
 }
 
 /** Dishes everyone knows, also in a city where no restaurant sells one. */

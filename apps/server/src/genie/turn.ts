@@ -59,6 +59,24 @@ async function answer(input: TurnInput, state: ChatState, history: ModelMessage[
     emit(event);
   };
 
+  const write = (text: string) => {
+    const last = parts.at(-1);
+    if (last?.type === "text") last.text += text;
+    else parts.push({ type: "text", text });
+    emit({ type: "text", delta: text });
+  };
+  // After a search without a match the text waits until its suggestions are checked.
+  let held = "";
+  const corrections = new Map<string, string>();
+  const release = async () => {
+    if (!held) return;
+    const { rows } = await context.db.query<{ cuisine: string }>("SELECT DISTINCT cuisine FROM dishes");
+    const text = gate!.checkOffer(held, rows.map((row) => row.cuisine));
+    if (text !== held) corrections.set(held, text);
+    held = "";
+    if (text) write(text);
+  };
+
   let failure: Part | null = null;
   try {
     state.limits = addLimits(state.limits, readLimits(text));
@@ -77,12 +95,13 @@ async function answer(input: TurnInput, state: ChatState, history: ModelMessage[
     } else {
       const result = await askModel(input, { gate, mcp, cart, state, history });
       for await (const part of result.stream) {
-        if (part.type === "text-delta" && part.text) {
-          const last = parts.at(-1);
-          if (last?.type === "text") last.text += part.text;
-          else parts.push({ type: "text", text: part.text });
-          emit({ type: "text", delta: part.text });
-        } else if (part.type === "error") {
+        if (part.type === "text-delta") {
+          if (gate.mayOffer) held += part.text;
+          else if (part.text) write(part.text);
+          continue;
+        }
+        await release();
+        if (part.type === "error") {
           throw part.error;
         } else if (part.type === "abort") {
           throw stop.aborted ? new Stopped() : new DOMException("Timed out", "TimeoutError");
@@ -90,7 +109,13 @@ async function answer(input: TurnInput, state: ChatState, history: ModelMessage[
           failure = errorPart("BLOCKED", "Genie could not answer that. Please say it in another way.");
         }
       }
-      modelMessages = await result.responseMessages;
+      // The next turn has to start from what the user really read.
+      modelMessages = (await result.responseMessages).map((message) => (message.role !== "assistant" ? message : {
+        ...message,
+        content: typeof message.content === "string"
+          ? corrections.get(message.content) ?? message.content
+          : message.content.map((one) => (one.type === "text" ? { ...one, text: corrections.get(one.text) ?? one.text } : one)),
+      }));
     }
     await gate.previewIfNeeded();
     if (!failure && !parts.some((part) => part.type === "text" && part.text.trim())) {

@@ -481,6 +481,22 @@ describe("requests Genie cannot simply fill", () => {
     const next = await chat.say("yes, the tikka", [call("add_to_cart", { dish_id: "paneer", quantity: 2 }), "Shall I order it?"]);
     expect(next.preview.preview.cart.total).toBe(500);
   });
+  test("food that is not there is not suggested, and the next turn knows it", async () => {
+    const chat = await newChat();
+    const turn = await chat.say("sushi please", [call("search_restaurants", { text: "sushi" }), "No sushi here. Would you like Italian?"]);
+    expect(turn.tools[0].output.note).toContain("it must be one of these");
+    expect(turn.text).toContain("No sushi here. I can offer ");
+    expect(turn.text).not.toContain("Italian");
+    await chat.say("hm", ["Take your time."]);
+    expect(JSON.stringify(requests.at(-1).prompt)).toContain("I can offer ");
+    expect(JSON.stringify(requests.at(-1).prompt)).not.toContain("Would you like Italian");
+  });
+  test("the model is told the exact dish to name when it asks for the yes", async () => {
+    const chat = await newChat();
+    const turn = await chat.say("paneer tikka", [call("add_to_cart", { dish_id: "paneer", quantity: 2 }), call("preview_order"), "EMPTY"]);
+    expect(turn.tools.at(-1).output.note).toContain("2 × Paneer Tikka");
+    expect(turn.parts.at(-1)).toMatchObject({ type: "text", text: "Please check the order and confirm it: 2 × Paneer Tikka." });
+  });
   test("several dishes in one message are not a missing dish", async () => {
     const chat = await newChat();
     const turn = await chat.say("paneer tikka and an idli", [

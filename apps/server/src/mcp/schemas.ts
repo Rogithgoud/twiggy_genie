@@ -52,6 +52,9 @@ export const searchOutput = z.strictObject({
   }).nullable().describe(
     "Not null: no dish fits the whole request, and this is the true reason. Tell the user this reason and no other. Any " +
     "restaurants listed match only a part of the request: offer them as an alternative, and add one only after the user agrees"),
+  available_kinds: z.array(z.string()).nullable().describe(
+    "Set together with no_match: the kinds of food in this city that are open and fit the user's diet and allergies. " +
+    "Suggest no other kind of food"),
   restaurants: z.array(restaurant.extend({
     matching_dishes: z.number().int().describe("All matching dishes here; at most 5 are listed. Use get_menu for the rest"),
     hidden_by_safety: hiddenBySafety,

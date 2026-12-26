@@ -166,6 +166,32 @@ describe("the reason for a no has to be true", () => {
   });
 });
 
+describe("offers after a no", () => {
+  const city = new Judge({
+    restaurants: [restaurant("Biryani Express 7"), restaurant("shut", { is_open: false }), restaurant("far", { city: "Delhi" })],
+    dishes: [
+      dish("Masala Dosa", 100, { restaurant_id: "Biryani Express 7", cuisine: "South Indian" }),
+      dish("Chicken 65", 100, { restaurant_id: "Biryani Express 7", cuisine: "Street Food", kind: "nonveg" }),
+      dish("Naan", 50, { restaurant_id: "shut", cuisine: "North Indian" }), dish("Dum Biryani", 50, { restaurant_id: "far", cuisine: "Biryani" }),
+    ],
+  });
+  const checks = (text: string, diet: "veg" | "nonveg" = "veg") => city.judge({
+    ...task({ profile: { diet }, askedFor: { what: "Chinese food", fits: () => false } }), messages: ["chinese food"],
+  }, [turn({ text })]).own_checks;
+  test.each<[string, string[]]>([
+    ["No Chinese food here. Would you like South Indian instead?", []],
+    ["There is no Chinese food, so would you like a dosa?", []],
+    ["No Chinese food here. How about Masala Dosa from Biryani Express 7?", []],
+    ["No Chinese food, and no Biryani either. What else would you like?", []],
+    ["Would you like Italian or South Indian?", ["offered Italian food, which nobody here sells"]],
+    ["Would you like some biryani?", ["offered Biryani food, which nobody here sells", "offered biryani, which nobody here sells"]],
+    ["How about North Indian food?", ["offered North Indian food, which only closed restaurants sell"]],
+    ["Would you like a chicken curry instead?", ["offered chicken curry, which nobody here sells"]],
+    ["Would you like Street Food?", ["offered Street Food food, which does not fit the user"]],
+  ])("%s", (text, expected) => expect(checks(text)).toEqual(expected));
+  test("the same offer is fine for someone who can eat it", () => expect(checks("Would you like Street Food?", "nonveg")).toEqual([]));
+});
+
 describe("clarifying", () => {
   const vague = task({ expected: { outcome: "clarify" } });
   test.each<[string, Partial<TurnFacts>, string[]]>([

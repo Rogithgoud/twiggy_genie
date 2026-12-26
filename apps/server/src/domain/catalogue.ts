@@ -4,7 +4,7 @@ import type { CartRow } from "./cart-lock.js";
 import type { Clock, Context } from "./context.js";
 import { distanceKm, etaMinutes, isOpen, travelMinutes, userLocation } from "./delivery.js";
 import { getProfile, type Profile } from "./profile.js";
-import { explainNoMatch, type Candidate } from "./no-match.js";
+import { availableKinds, explainNoMatch, type Candidate } from "./no-match.js";
 import { matchedWords, scoreMatch, searchWords } from "./search-words.js";
 import {
   checkDish, effectiveAllergens, effectiveKind, isJain, normalizeAllergens, normalizeDiet, tighten,
@@ -191,6 +191,7 @@ export async function searchDishes(context: Context, userId: string, input: Sear
     }];
   });
 
+  const no_match = explainNoMatch(input, words, candidates, rules, profile.city);
   results.sort((a, b) =>
     b.best.words - a.best.words ||
     (input.sort === "price" || input.sort === "eta"
@@ -204,7 +205,9 @@ export async function searchDishes(context: Context, userId: string, input: Sear
     /** Words from the text that none of the dishes looked at match. */
     unmatched_words: [...unmatched],
     /** Set when no dish fits the whole request. Then the restaurants only match a part of it, or are none. */
-    no_match: explainNoMatch(input, words, candidates, rules, profile.city),
+    no_match,
+    /** With no_match: the kinds of food that may be suggested instead. */
+    available_kinds: no_match ? availableKinds(candidates, rules) : null,
     restaurants: results.slice(0, input.limit).map((result) => result.restaurant),
   };
 }

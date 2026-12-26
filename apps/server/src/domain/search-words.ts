@@ -35,6 +35,7 @@ export const MEANING: Record<string, (dish: Target) => boolean> = {
 const SAME: Record<string, string> = {
   vegetarian: "veg", veggie: "veg", nonvegetarian: "nonveg", spiciest: "spicy", spicier: "spicy",
   biriyani: "biryani", briyani: "biryani", biriani: "biryani", panner: "paneer", chilly: "chilli",
+  mithai: "sweet", meetha: "sweet",
 };
 
 /** "curries" and "dosas" must find "Curry" and "Dosa". */
@@ -60,18 +61,37 @@ export function searchWords(text: string): string[] {
 export const startsWord = (text: string, word: string) =>
   text.toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).some((part) => part.startsWith(word) || singular(part).startsWith(word));
 
-const weight = (word: string, dish: Target): number => {
+const nameWords = (name: string) =>
+  name.toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter((part) => part && !/^\d+$/.test(part) && !FILLER.has(part));
+
+/**
+ * True when the text has the whole name, numbers aside: "sweet corner" names
+ * "Sweet Corner 85", but "sweet" is a wish for food. Restaurants choose their
+ * names, so a name says nothing about what they sell.
+ */
+export const namesRestaurant = (words: string[], name: string): boolean => {
+  const parts = nameWords(name);
+  return parts.length > 0 && parts.every((part) => words.some((word) => startsWord(part, word)));
+};
+/** One word can be a name and a dish at once, two or more are a name. */
+export const isOneWord = (name: string) => nameWords(name).length === 1;
+
+const weight = (word: string, dish: Target, named: boolean): number => {
   const meaning = MEANING[word];
   if (meaning) return meaning(dish) ? 2 : 0;
   if (startsWord(dish.name, word)) return 3;
-  if (startsWord(dish.cuisine, word)) return 2;
-  return startsWord(dish.restaurant_name, word) ? 1 : 0;
+  if (startsWord(dish.cuisine, word) || (word === "sweet" && startsWord(dish.cuisine, "dessert"))) return 2;
+  return named && startsWord(dish.restaurant_name, word) ? 1 : 0;
 };
 
 /** The words this dish matches. */
-export const matchedWords = (words: string[], dish: Target): string[] =>
-  words.filter((word) => weight(word, dish) > 0);
+export const matchedWords = (words: string[], dish: Target): string[] => {
+  const named = namesRestaurant(words, dish.restaurant_name);
+  return words.filter((word) => weight(word, dish, named) > 0);
+};
 
 /** A match in the name counts more than one in the cuisine or the restaurant. */
-export const scoreMatch = (words: string[], dish: Target): number =>
-  words.reduce((sum, word) => sum + weight(word, dish), 0);
+export const scoreMatch = (words: string[], dish: Target): number => {
+  const named = namesRestaurant(words, dish.restaurant_name);
+  return words.reduce((sum, word) => sum + weight(word, dish, named), 0);
+};

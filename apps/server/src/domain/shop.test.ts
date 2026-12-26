@@ -59,7 +59,7 @@ describe("search", () => {
     expect(await why({ text: "paneer biryani" })).toContain('NOT_SOLD_HERE No restaurant in Pune has "paneer biryani"');
     expect(await why({ text: "sushi", max_price: 50 })).toContain("NOT_SOLD_HERE"); // not "too expensive"
     expect(await why({ text: "night curry" })).toContain("NOT_SOLD_HERE");
-    expect(await why({ text: "alpha", max_price: 10 })).toContain('TOO_EXPENSIVE Pune has restaurants with "alpha" in their name');
+    expect(await why({ text: "alpha", max_price: 10 })).toContain('TOO_EXPENSIVE Pune has a restaurant called "alpha"');
     expect(await why({ text: "plain rice" })).toContain("CLOSED");
     expect(await why({ text: "paneer", max_price: 100 })).toContain("TOO_EXPENSIVE Pune has \"paneer\", but the cheapest that fits the diet and allergies costs ₹250");
     expect(await why({ text: "paneer", max_eta: 5 })).toContain("TOO_SLOW");
@@ -70,6 +70,26 @@ describe("search", () => {
     expect(byPrice.restaurants[0]!.dishes[0]!.id).toBe("idli");
     const byEta = await searchDishes(shop.context, user, { sort: "eta" });
     expect(byEta.restaurants[0]!.dishes[0]!.id).toBe("jaindal");
+  });
+
+  test("part of a restaurant's name is not its food", async () => {
+    const user = await shop.newUser();
+    // "Night Owl" is open at this time, but it sells neither owls nor nights.
+    shop.setTime(new Date("2026-01-10T19:00:00Z"));
+    const result = await searchDishes(shop.context, user, { text: "owl", max_price: 10 });
+    expect(result).toMatchObject({ total_restaurants: 0, no_match: { code: "NOT_SOLD_HERE" } });
+    expect((await searchDishes(shop.context, user, { text: "food from night owl" })).restaurants.map((r) => r.name)).toEqual(["Night Owl"]);
+  });
+
+  test("without a match, only kinds of food that this user can order now are listed", async () => {
+    const kinds = async (who: string, input: SearchInput) => (await searchDishes(shop.context, who, input)).available_kinds;
+    const user = await shop.newUser();
+    expect(await kinds(user, { text: "paneer" })).toBeNull();
+    const all = await kinds(user, { text: "sushi" });
+    const jain = await kinds(await shop.newUser({ diet: "jain" }), { text: "sushi" });
+    expect(jain).toEqual(["Gujarati"]);
+    expect(all).toEqual(expect.arrayContaining(["Gujarati"]));
+    expect(all!.length).toBeGreaterThan(jain!.length);
   });
 
   test("unsafe dishes are hidden and counted", async () => {

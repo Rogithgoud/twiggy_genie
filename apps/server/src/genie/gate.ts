@@ -5,6 +5,7 @@ import { DIETS, tighten, type Diet } from "../domain/safety.js";
 import { searchWords } from "../domain/search-words.js";
 import { SPICY } from "../domain/spice.js";
 import { isPlainYes } from "./limits.js";
+import { correctOffer } from "./offer.js";
 import { describeCall, type Emit, type Part } from "./parts.js";
 import type { ChatState } from "./store.js";
 
@@ -33,9 +34,14 @@ export class Gate {
   closing: string | null = null;
   private readonly mayReplace: boolean;
   private hadItems = false;
+  private itemNames = "";
   private inCart = new Set<string>();
   /** The named food that a search of this turn could not find, and why. */
   private missing: string | null = null;
+  /** After a search without a match: the kinds of food that may be suggested. */
+  private available: string[] | null = null;
+  /** Restaurants and dishes that results of this turn showed. */
+  private readonly names = new Set<string>();
 
   constructor(
     private readonly mcp: Client,
@@ -60,6 +66,15 @@ export class Gate {
   /** True when this message confirms a preview. */
   get canPlace(): boolean {
     return this.confirmable !== null;
+  }
+
+  /** True once a search found no match, so that the answer probably suggests something else. */
+  get mayOffer(): boolean {
+    return this.available !== null;
+  }
+  /** Genie's words, without suggestions of food this user cannot get. */
+  checkOffer(text: string, known: string[]): string {
+    return this.available ? correctOffer(text, { available: this.available, known, names: this.names, userText: this.message.text }) : text;
   }
 
   /** Runs calls one after the other, also when the model asks for several at once. */
@@ -113,6 +128,7 @@ export class Gate {
     }
     const card = this.afterwards(name, output);
     const visible = hideConfirmation(output);
+    if (card?.type === "preview") visible.note = `Name the food with its size when you ask for the yes: ${this.itemNames}.`;
     if (name === "search_restaurants" && !output.error) this.learnFrom(shown, output, visible);
     const part: Part = {
       type: "tool", id, name, label: describeCall(name, shown, visible), status: output.error ? "refused" : "done", input: shown, output: visible,
@@ -126,6 +142,10 @@ export class Gate {
   private learnFrom(input: Input, output: Output, visible: Output): void {
     const reason = output.no_match as { code: string; message: string } | null;
     const text = typeof input.text === "string" ? input.text.toLowerCase() : "";
+    const kinds = output.available_kinds as string[] | null;
+    for (const restaurant of output.restaurants as { name: string; dishes: { name: string }[] }[]) {
+      for (const { name } of [restaurant, ...restaurant.dishes]) this.names.add(name);
+    }
     if (reason?.code === "NOT_SOLD_HERE" && /,|&|\+|\b(and|aur|with|plus)\b/i.test(this.message.text) &&
         searchWords(text).length > 1 && !this.message.text.toLowerCase().includes(text)) {
       visible.note = "No single dish matches all these words. If the user named several dishes, search for each one separately.";
@@ -134,6 +154,12 @@ export class Gate {
       visible.note = `${reason.message} Tell the user this reason in your own words, and no other. ` + (nothing
         ? "You have not seen any other dish, so do not name one: search again for something similar, or ask what else they would like."
         : "Only name dishes that are in this result.");
+      if (kinds) {
+        this.available = kinds;
+        visible.note += kinds.length > 0
+          ? ` If you suggest a kind of food, it must be one of these, because nothing else is open and fits the user: ${kinds.join(", ")}.`
+          : " Nothing else that fits the user is open now, so suggest nothing and say so.";
+      }
       // Only the user's own words count, not a synonym the model tried.
       const asked = searchWords(this.message.text);
       const named = searchWords(text).some((word) => asked.includes(word));
@@ -245,9 +271,10 @@ export class Gate {
 
   private showPreview(preview: Preview, second: boolean): Part {
     this.previewed = true;
+    this.itemNames = preview.cart.items.map((item) => `${item.quantity} × ${item.name}`).join(", ");
     this.closing = second
-      ? "This order needs one more yes. Please check it and confirm once more."
-      : "Please check the order and confirm it.";
+      ? `This order needs one more yes: ${this.itemNames}. Please check it and confirm once more.`
+      : `Please check the order and confirm it: ${this.itemNames}.`;
     this.state.preview = { confirmation_id: preview.confirmation_id, latest: true };
     const { confirmation_id, ...shown } = preview;
     return { type: "preview", preview: shown, confirmation_id, second };
