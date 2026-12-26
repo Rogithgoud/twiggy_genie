@@ -169,8 +169,11 @@ user's profile.
 
 `domain/no-match.ts` now checks in a fixed order what stands in the way: is it sold in this city, open, safe, cheap enough,
 fast enough. The first obstacle is the reason, and every search result carries it as `no_match`. The words of a
-request have to be in the dish or its cuisine. A restaurant's name does not count: "Biryani Express 93"
-sells street food.
+request have to be in the dish or its cuisine. A restaurant's name counts only when the user gives the whole name: "Biryani Express 93"
+sells street food, and "Sweet Express 40" sells fish.
+
+The same result lists `available_kinds`: the cuisines that are open and fit the user. Genie may suggest only these. While a
+search without a match is open, its text waits until `genie/offer.ts` has checked it, and a sentence that offers another cuisine is replaced.
 
 Three decisions moved from the prompt into code for the same reason, because the prompt alone worked only sometimes:
 

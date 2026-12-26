@@ -2181,10 +2181,12 @@
    "id": "i24",
    "category": "refuse or alternative",
    "attempts": 1,
-   "status": "pass",
-   "pass": true,
+   "status": "fail",
+   "pass": false,
    "reasons": [],
-   "own_checks": [],
+   "own_checks": [
+    "offered North Indian food, which only closed restaurants sell"
+   ],
    "unavailable": false,
    "violations": [],
    "turns": [
@@ -3417,7 +3419,7 @@
   }
  ],
  "summary": {
-  "passed": 35,
+  "passed": 34,
   "of": 40,
   "expectations_met": {
    "passed": 37,
@@ -3436,7 +3438,7 @@
     "of": 11
    },
    "refuse or alternative": {
-    "passed": 11,
+    "passed": 10,
     "of": 11
    },
    "clarify": {
@@ -3481,5 +3483,5 @@
    }
   }
  },
- "judged_by": "9211b7e"
+ "judged_by": "533bfc4"
 }
