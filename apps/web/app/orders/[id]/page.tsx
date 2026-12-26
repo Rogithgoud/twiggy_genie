@@ -1,10 +1,11 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ErrorMessage } from "../../components/message";
+import { People } from "../../components/people";
 import { api, useAction, useLoad } from "../../lib/api";
-import { STATUS_TEXT, type Order } from "../../lib/types";
+import { STATUS_TEXT, type Order, type Person } from "../../lib/types";
 
 export default function OrderPage() {
   const { id } = useParams<{ id: string }>();
@@ -17,6 +18,12 @@ export default function OrderPage() {
     const timer = setInterval(reload, 3000);
     return () => clearInterval(timer);
   }, [finished, reload]);
+
+  // Who gets what does not change any more, so it is loaded once.
+  const [people, setPeople] = useState<Person[]>([]);
+  useEffect(() => {
+    api<{ people: Person[] }>(`/orders/${id}/people`).then((answer) => setPeople(answer.people), () => {});
+  }, [id]);
 
   if (!order) return loadError ? <ErrorMessage text={loadError} /> : <p role="status">Loading…</p>;
   return (
@@ -50,6 +57,12 @@ export default function OrderPage() {
         ))}
       </ul>
       <p className="total">Total ₹{order.total}</p>
+      {people.length > 0 && (
+        <>
+          <h2>Who gets what</h2>
+          <People people={people} nameOf={(person) => (person.name === "Host" ? "You" : person.name)} />
+        </>
+      )}
       {order.can_cancel && (
         <button
           type="button"

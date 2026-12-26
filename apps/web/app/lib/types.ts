@@ -75,6 +75,42 @@ export type Order = {
   events: { status: string; at: string }[];
 };
 
+/** One person's part of a group order. */
+export type Person = {
+  name: string;
+  items: { dish_id: string; name: string; price: number; quantity: number; line_total: number }[];
+  subtotal: number;
+};
+
+/** The host's view of an order with friends. guest_id is null for the host. */
+export type Group = {
+  secret: string;
+  expires_at: string;
+  restaurant: { id: string; name: string };
+  people: (Person & { guest_id: string | null })[];
+  total: number;
+};
+
+/** What a friend with the link sees. */
+export type GuestGroup = {
+  me: { name: string; diet: string; allergens: string[] };
+  restaurant: { id: string; name: string };
+  expires_at: string;
+  people: (Person & { you: boolean })[];
+  total: number;
+  order: Pick<Order, "status" | "events"> | null;
+};
+
+export type GuestMenu = {
+  restaurant: { id: string; name: string; cuisines: string[]; open_now: boolean };
+  hidden_for_you: number;
+  hidden_for_host: number;
+  warnings: string[];
+  dishes: Omit<Dish, "eta_minutes">[];
+};
+
+export type Ended = { ended: true };
+
 export type Limits = { diet: string | null; allergens: string[]; max_total: number | null };
 
 /** One piece of an answer from Genie. */

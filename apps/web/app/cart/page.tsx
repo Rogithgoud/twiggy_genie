@@ -4,12 +4,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ErrorMessage } from "../components/message";
+import { Quantity } from "../components/quantity";
 import { api, useAction, useLoad } from "../lib/api";
-import type { Cart, PlaceResult, Preview } from "../lib/types";
+import type { Cart, Group, PlaceResult, Preview } from "../lib/types";
+import { GroupCart } from "./group";
 
 export default function CartPage() {
   const router = useRouter();
   const { data: cart, setData: setCart, error: loadError, reload } = useLoad<Cart>("/cart");
+  const { data: saved, setData: setSaved } = useLoad<{ group: Group | null }>("/group");
   const { busy, error, run } = useAction();
   const [preview, setPreview] = useState<Preview | null>(null);
   const [secondAsk, setSecondAsk] = useState("");
@@ -26,6 +29,16 @@ export default function CartPage() {
     });
   const setQuantity = (dishId: string, quantity: number) =>
     change(() => api(`/cart/items/${dishId}`, "PUT", { quantity }));
+
+  const group = saved?.group ?? null;
+  /** Shows what changed in the group. An open confirmation no longer fits, so it closes. */
+  const showGroup = (next: Group | null) => {
+    if (JSON.stringify(next?.people) !== JSON.stringify(group?.people)) closePreview();
+    setSaved({ group: next });
+    void reload();
+  };
+  const changeGroup = (path: string, method: string, body?: unknown) =>
+    run(async () => showGroup((await api<{ group?: Group }>(path, method, body)).group ?? null));
 
   const review = () => run(async () => setPreview(await api<Preview>("/orders/preview", "POST", {})));
   const confirm = (confirmationId: string) =>
@@ -46,9 +59,25 @@ export default function CartPage() {
   return (
     <>
       <h1>Cart</h1>
-      {cart.items.length === 0 ? (
+      {group ? (
+        <>
+          <GroupCart
+            group={group}
+            busy={busy}
+            onChange={showGroup}
+            setOwn={(dishId, quantity) => changeGroup(`/group/items/${dishId}`, "PUT", { quantity })}
+            removeFriendDish={(guestId, dishId) => changeGroup(`/group/guests/${guestId}/items/${dishId}`, "DELETE")}
+            close={() => changeGroup("/group", "DELETE")}
+          />
+          <p>
+            <Link href={`/restaurants/${group.restaurant.id}`}>Add dishes for yourself</Link>
+          </p>
+          <p className="total">Total ₹{group.total}</p>
+        </>
+      ) : cart.items.length === 0 ? (
         <p>
-          Your cart is empty. <Link href="/restaurants">Find food</Link>
+          Your cart is empty. <Link href="/restaurants">Find food</Link>. To order with friends, open a restaurant and
+          press “Order with friends” there.
         </p>
       ) : (
         <>
@@ -65,17 +94,8 @@ export default function CartPage() {
                     ₹{item.price} each, ₹{item.line_total}
                   </p>
                 </div>
-                <div className="quantity">
-                  <button type="button" disabled={busy} aria-label={`One less ${item.name}`}
-                    onClick={() => setQuantity(item.dish_id, item.quantity - 1)}>
-                    −
-                  </button>
-                  <span>{item.quantity}</span>
-                  <button type="button" disabled={busy || item.quantity >= 20} aria-label={`One more ${item.name}`}
-                    onClick={() => setQuantity(item.dish_id, item.quantity + 1)}>
-                    +
-                  </button>
-                </div>
+                <Quantity name={item.name} value={item.quantity} max={20} disabled={busy}
+                  onChange={(quantity) => setQuantity(item.dish_id, quantity)} />
               </li>
             ))}
           </ul>
@@ -96,6 +116,11 @@ export default function CartPage() {
           <button type="button" className="plain" disabled={busy} onClick={() => change(() => api("/cart", "DELETE"))}>
             Empty cart
           </button>
+          {saved && !group && (
+            <button type="button" className="plain" disabled={busy} onClick={() => changeGroup("/group", "POST", {})}>
+              Order with friends
+            </button>
+          )}
         </p>
       )}
 
