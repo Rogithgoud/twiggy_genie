@@ -66,6 +66,8 @@ const searchQuery = z.strictObject({
   extra_allergens: z.string().max(500).transform((v) => v.split(",")).optional(),
 });
 
+const STREAM_MINUTES = 4;
+
 /** Routes only check the input and call the domain code; no rules live here. */
 export function createRoutes(context: Context, { secureCookies, evalTokens }: RouteOptions): Router {
   const router = Router();
@@ -156,13 +158,14 @@ export function createRoutes(context: Context, { secureCookies, evalTokens }: Ro
   router.get("/orders/:id", user, async (req, res) => {
     res.json(await getOrder(context, userIdOf(res), word.parse(req.params.id)));
   });
-  // Pushes the order whenever its status changes, and ends when it is finished.
+  // Pushes the order whenever its status changes, and ends when it is finished. Vercel
+  // stops a request after 5 minutes, so this ends earlier and the browser connects again.
   router.get("/orders/:id/events", user, async (req, res) => {
     const id = word.parse(req.params.id);
     let order = await getOrder(context, userIdOf(res), id);
     const send = openStream(res);
     send(order);
-    const until = Date.now() + 10 * 60_000; // the browser connects again by itself
+    const until = Date.now() + STREAM_MINUTES * 60_000;
     while (order.status !== "DELIVERED" && order.status !== "CANCELLED" && !res.destroyed && Date.now() < until) {
       await new Promise((resolve) => setTimeout(resolve, 1500));
       const next = await getOrder(context, userIdOf(res), id).catch(() => null);

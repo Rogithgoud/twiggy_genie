@@ -231,6 +231,34 @@ describe("after the order", () => {
     expect((Date.parse(done.events[4]!.at) - Date.parse(done.events[0]!.at)) / 1000).toBe(150);
   });
 
+  test("without a timer, one late look gives the same history", async () => {
+    const history = async (user: string, id: string) => {
+      const { events } = await getOrder(shop.context, user, id);
+      return events.map(({ status, at }) => [status, (Date.parse(at) - Date.parse(events[0]!.at)) / 1000]);
+    };
+    const onTimer = await placedOrder();
+    for (let i = 0; i < 160; i += 2) await advance(2);
+    const onRead = await placedOrder();
+    shop.wait(65); // two steps are due, the third is not
+    expect(await history(onRead.user, onRead.order.id)).toEqual([["PLACED", 0], ["ACCEPTED", 20], ["PREPARING", 40]]);
+    shop.wait(3600);
+    // Several readers at once still record each step once.
+    await Promise.all([1, 2, 3].map(() => getOrder(shop.context, onRead.user, onRead.order.id)));
+    expect((await listOrders(shop.context, onRead.user))[0]!.status).toBe("DELIVERED");
+    expect(await history(onRead.user, onRead.order.id)).toEqual(await history(onTimer.user, onTimer.order.id));
+    expect((await history(onRead.user, onRead.order.id)).at(-1)).toEqual(["DELIVERED", 150]);
+  });
+
+  test("without a timer, it is too late to cancel once the kitchen has started", async () => {
+    const [soon, late] = [await placedOrder(), await placedOrder()];
+    shop.wait(39);
+    expect((await cancelOrder(shop.context, soon.user, soon.order.id)).events.map((e) => e.status))
+      .toEqual(["PLACED", "ACCEPTED", "CANCELLED"]);
+    shop.wait(1);
+    await expect(cancelOrder(shop.context, late.user, late.order.id)).rejects.toEqual(code("TOO_LATE_TO_CANCEL"));
+    expect((await getOrder(shop.context, late.user, late.order.id)).status).toBe("PREPARING");
+  });
+
   test("it can be cancelled until the kitchen starts", async () => {
     const early = await placedOrder();
     expect((await cancelOrder(shop.context, early.user, early.order.id)).status).toBe("CANCELLED");

@@ -34,18 +34,19 @@ const notFound = () => new AppError(404, "ORDER_NOT_FOUND", "There is no such or
 
 type OrderRow = Omit<OrderView, "can_cancel" | "placed_at" | "events"> & {
   placed_at: Date;
+  next_change_at: Date | null;
   events: { status: OrderStatus; at: string }[];
 };
 
 const ORDER_QUERY = `
-  SELECT id, restaurant_name, address, status, total, eta_minutes, placed_at,
+  SELECT id, restaurant_name, address, status, total, eta_minutes, placed_at, next_change_at,
     (SELECT jsonb_agg(jsonb_build_object('dish_id', dish_id, 'name', name, 'price', price, 'quantity', quantity)
        ORDER BY dish_id) FROM order_items WHERE order_id = orders.id) AS items,
     (SELECT jsonb_agg(jsonb_build_object('status', e.status, 'at', e.at) ORDER BY e.id)
        FROM order_events e WHERE order_id = orders.id) AS events
   FROM orders`;
 
-const toView = (row: OrderRow): OrderView => ({
+const toView = ({ next_change_at: _internal, ...row }: OrderRow): OrderView => ({
   ...row,
   placed_at: row.placed_at.toISOString(),
   events: row.events.map((event) => ({ ...event, at: new Date(event.at).toISOString() })),
@@ -54,14 +55,25 @@ const toView = (row: OrderRow): OrderView => ({
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
-export async function getOrderWith(db: Queryable, userId: string, orderId: string): Promise<OrderView> {
+async function readOrder(db: Queryable, userId: string, orderId: string): Promise<OrderRow> {
   if (!UUID.test(orderId)) throw notFound();
   const { rows } = await db.query<OrderRow>(`${ORDER_QUERY} WHERE id = $1 AND user_id = $2`, [orderId, userId]);
   if (!rows[0]) throw notFound();
-  return toView(rows[0]);
+  return rows[0];
 }
 
-export const getOrder = ({ db }: Context, userId: string, orderId: string) => getOrderWith(db, userId, orderId);
+/** The order as it is stored. Inside a transaction; everyone else uses getOrder. */
+export const getOrderWith = async (tx: Queryable, userId: string, orderId: string) =>
+  toView(await readOrder(tx, userId, orderId));
+
+const isDue = (row: OrderRow, at: Date) => row.next_change_at !== null && row.next_change_at <= at;
+
+export async function getOrder(context: Context, userId: string, orderId: string): Promise<OrderView> {
+  const row = await readOrder(context.db, userId, orderId);
+  if (!isDue(row, context.now())) return toView(row);
+  await catchUp(context, userId);
+  return toView(await readOrder(context.db, userId, orderId));
+}
 
 /** For "where is my order?", when nobody knows the id. */
 export async function latestOrderId({ db }: Context, userId: string): Promise<string> {
@@ -71,24 +83,31 @@ export async function latestOrderId({ db }: Context, userId: string): Promise<st
   return rows[0].id;
 }
 
-export async function listOrders({ db }: Context, userId: string): Promise<OrderView[]> {
-  const { rows } = await db.query<OrderRow>(
-    `${ORDER_QUERY} WHERE user_id = $1 ORDER BY placed_at DESC LIMIT 50`, [userId]);
+export async function listOrders(context: Context, userId: string): Promise<OrderView[]> {
+  const read = async () => (await context.db.query<OrderRow>(
+    `${ORDER_QUERY} WHERE user_id = $1 ORDER BY placed_at DESC LIMIT 50`, [userId])).rows;
+  let rows = await read();
+  if (rows.some((row) => isDue(row, context.now()))) {
+    await catchUp(context, userId);
+    rows = await read();
+  }
   return rows.map(toView);
 }
 
-export async function cancelOrder({ db, now }: Context, userId: string, orderId: string): Promise<OrderView> {
+export async function cancelOrder({ db, now, orderSpeed }: Context, userId: string, orderId: string): Promise<OrderView> {
   if (!UUID.test(orderId)) throw notFound();
   return db.transaction(async (tx) => {
-    const { rows } = await tx.query<{ status: OrderStatus }>(
-      "SELECT status FROM orders WHERE id = $1 AND user_id = $2 FOR UPDATE", [orderId, userId]);
+    const { rows } = await tx.query<DueRow>(
+      "SELECT id, status, next_change_at FROM orders WHERE id = $1 AND user_id = $2 FOR UPDATE", [orderId, userId]);
     if (!rows[0]) throw notFound();
-    if (!CAN_CANCEL.includes(rows[0].status)) {
+    const at = now();
+    const status = await moveForward(tx, rows[0], at, orderSpeed);
+    if (!CAN_CANCEL.includes(status)) {
       throw new AppError(409, "TOO_LATE_TO_CANCEL", "The kitchen has started, so this order can no longer be cancelled.", {
-        status: rows[0].status,
+        status,
       });
     }
-    await setStatus(tx, orderId, "CANCELLED", now(), null);
+    await setStatus(tx, orderId, "CANCELLED", at, null);
     return getOrderWith(tx, userId, orderId);
   });
 }
@@ -98,24 +117,54 @@ async function setStatus(tx: Queryable, orderId: string, status: OrderStatus, at
   await tx.query("INSERT INTO order_events (order_id, status, at) VALUES ($1, $2, $3)", [orderId, status, at]);
 }
 
+type DueRow = { id: string; status: OrderStatus; next_change_at: Date | null };
+
 /**
- * Moves every order that is due one step forward and returns how many moved.
+ * Takes one locked order through every step that is due, and returns its status.
+ * Each step gets the time at which it was due, not the time it was noticed, so
+ * the history is the same however late or often this runs.
+ */
+async function moveForward(tx: Queryable, row: DueRow, at: Date, orderSpeed: number): Promise<OrderStatus> {
+  let { status, next_change_at: due } = row;
+  while (due !== null && due <= at) {
+    const next = NEXT[status];
+    if (!next) throw new Error(`Order ${row.id} is finished but still scheduled`);
+    const after: Date | null = next.seconds === null ? null : new Date(due.getTime() + (next.seconds * 1000) / orderSpeed);
+    await setStatus(tx, row.id, next.status, due, after);
+    status = next.status;
+    due = after;
+  }
+  return status;
+}
+
+/**
+ * Moves the user's due orders forward before they are read. On Vercel nothing
+ * runs between requests, so this replaces the timer there. A second reader waits
+ * for the lock and then finds that nothing is due any more.
+ */
+function catchUp({ db, now, orderSpeed }: Context, userId: string): Promise<void> {
+  const at = now();
+  return db.transaction(async (tx) => {
+    const { rows } = await tx.query<DueRow>(
+      `SELECT id, status, next_change_at FROM orders
+       WHERE user_id = $1 AND next_change_at <= $2 ORDER BY id FOR UPDATE`, [userId, at]);
+    for (const row of rows) await moveForward(tx, row, at, orderSpeed);
+  });
+}
+
+/**
+ * Moves the due orders of all users forward and returns how many moved.
  * SKIP LOCKED lets several servers run this without handling an order twice.
  */
 export function advanceOrders({ db, now, orderSpeed }: Context): Promise<number> {
   const at = now();
   return db.transaction(async (tx) => {
-    const { rows } = await tx.query<{ id: string; status: OrderStatus }>(
-      `SELECT id, status FROM orders WHERE next_change_at <= $1
+    const { rows } = await tx.query<DueRow>(
+      `SELECT id, status, next_change_at FROM orders WHERE next_change_at <= $1
        ORDER BY next_change_at LIMIT 50 FOR UPDATE SKIP LOCKED`,
       [at],
     );
-    for (const { id, status } of rows) {
-      const next = NEXT[status];
-      if (!next) throw new Error(`Order ${id} is finished but still scheduled`);
-      const nextChangeAt = next.seconds === null ? null : new Date(at.getTime() + (next.seconds * 1000) / orderSpeed);
-      await setStatus(tx, id, next.status, at, nextChangeAt);
-    }
+    for (const row of rows) await moveForward(tx, row, at, orderSpeed);
     return rows.length;
   });
 }

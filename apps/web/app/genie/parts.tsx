@@ -97,13 +97,25 @@ export function OrderCard({ order: first }: { order: Order }) {
   const [order, setOrder] = useState(first);
   useEffect(() => {
     // An old chat can show an order that has moved on since, so always ask once.
-    const source = new EventSource(`/api/orders/${first.id}/events`);
-    source.onmessage = (event) => {
-      const next = JSON.parse(event.data as string) as Order;
-      setOrder(next);
-      if (isFinished(next)) source.close();
+    let source: EventSource;
+    let retry: ReturnType<typeof setTimeout>;
+    const connect = () => {
+      source = new EventSource(`/api/orders/${first.id}/events`);
+      source.onmessage = (event) => {
+        const next = JSON.parse(event.data as string) as Order;
+        setOrder(next);
+        if (isFinished(next)) source.close();
+      };
+      // The browser connects again when the server ends the stream, but gives up after an error answer.
+      source.onerror = () => {
+        if (source.readyState === EventSource.CLOSED) retry = setTimeout(connect, 5000);
+      };
     };
-    return () => source.close();
+    connect();
+    return () => {
+      clearTimeout(retry);
+      source.close();
+    };
   }, [first.id]);
 
   const step = STEPS.indexOf(order.status);
