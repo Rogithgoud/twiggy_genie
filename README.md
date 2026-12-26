@@ -480,7 +480,3 @@ and `--rejudge <file>` judges a saved run again without the model.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for how the pieces fit together.
 
-## AI use
-
-The code and the sample data in this repository were written with Claude Code (AI), directed and
-reviewed by Rogith.
