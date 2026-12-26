@@ -5,6 +5,9 @@ up, find food that fits your diet and allergies, fill a cart, confirm an order a
 follow it: by chatting with Genie, on the web pages, through the API, or from
 another AI assistant that speaks MCP.
 
+- Website: <https://twiggygenie-pearl.vercel.app>
+- MCP server: `https://twiggygenie-pearl.vercel.app/mcp` (needs a token, see [MCP server](#mcp-server))
+
 **Status: the shop, the MCP server and Genie work.** Restaurants, orders and
 deliveries are made up, and nothing is really sold.
 
@@ -17,7 +20,7 @@ deliveries are made up, and nothing is really sold.
 | Database | PostgreSQL with the `pg` driver and plain SQL | shop and chat tables |
 | MCP server | Official MCP TypeScript SDK v2 | 8 tools at `/mcp` |
 | Genie | Vercel AI SDK 7 with Gemini | chat with tools, using `/mcp` |
-| Hosting | Vercel, one project with two services | ready to deploy, see [Put it online](#put-it-online) |
+| Hosting | Vercel, one project with two services | online, see [Put it online](#put-it-online) |
 
 ## Folders
 
@@ -89,7 +92,8 @@ India, when restaurants are open, and stop `npm run dev` first: its order
 simulator would move the same orders at a different speed.
 
 `npm run smoke:mcp` orders through `/mcp` with a real MCP client. It needs the app
-to be running. For another address: `npm run smoke:mcp -- http://localhost:3000`.
+to be running. For another address: `npm run smoke:mcp -- https://twiggygenie-pearl.vercel.app`. That server must
+use the database in `.env`, because the test users are removed there.
 
 `npm test` works with and without `data/official/`. Tests that need those files are skipped
 when they are missing.
@@ -223,8 +227,8 @@ so set `EVAL_TOKENS=off` on a public server when nobody needs them.
 
 ## MCP server
 
-AI assistants connect to `http://localhost:4000/mcp`, or `http://localhost:3000/mcp`
-through the web app (Streamable HTTP, bearer token). Clients on the newest protocol
+AI assistants connect to `https://twiggygenie-pearl.vercel.app/mcp`. On your own computer it is
+`http://localhost:4000/mcp`, or `http://localhost:3000/mcp` through the web app (Streamable HTTP, bearer token). Clients on the newest protocol
 version and on the older 2025 ones both work.
 
 | Tool | What it does |
@@ -435,7 +439,7 @@ and `--rejudge <file>` judges a saved run again without the model.
 4. MCP server: done
 5. Genie: done
 6. Tests with 40 real conversations: done
-7. Ready to go online on Vercel: done. The deployment itself is next
+7. Online on Vercel: done
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for how the pieces fit together.
 
