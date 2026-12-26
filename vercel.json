@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["sin1"],
+  "services": {
+    "web": {
+      "root": "apps/web/",
+      "framework": "nextjs"
+    },
+    "server": {
+      "root": "apps/server/",
+      "framework": "express",
+      "entrypoint": "src/index.ts",
+      "buildCommand": "npm run typecheck",
+      "functions": {
+        "src/index.ts": { "maxDuration": 300, "regions": ["sin1"] }
+      }
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "server" } },
+    { "source": "/mcp", "destination": { "service": "server" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ]
+}

@@ -1,0 +1,7 @@
+# Only used when somebody uploads this folder with the Vercel command line.
+# A deployment from GitHub has only what is in the repository.
+.env
+.env.*
+data
+evals
+logs
