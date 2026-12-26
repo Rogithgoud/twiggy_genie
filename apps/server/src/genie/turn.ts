@@ -6,6 +6,7 @@ import { issueToken, removeToken } from "../domain/auth.js";
 import type { Context } from "../domain/context.js";
 import { getProfile } from "../domain/profile.js";
 import { getUsual } from "../domain/usual.js";
+import type { McpFetch } from "../mcp/endpoint.js";
 import { Gate } from "./gate.js";
 import { addLimits, isVague, readLimits } from "./limits.js";
 import type { Emit, Part } from "./parts.js";
@@ -17,8 +18,8 @@ const MAX_STEPS = 10;
 export type TurnInput = {
   context: Context;
   model: LanguageModel;
-  /** The address of this server's own /mcp. */
-  mcpUrl: string;
+  /** Reaches this server's own /mcp. */
+  mcpFetch: McpFetch;
   userId: string;
   conversationId: string;
   text: string;
@@ -39,7 +40,7 @@ export async function startTurn(input: TurnInput): Promise<(emit: Emit) => Promi
 }
 
 async function answer(input: TurnInput, state: ChatState, history: ModelMessage[], recentText: string, emit: Emit): Promise<void> {
-  const { context, model, mcpUrl, userId, conversationId, text, confirmationId, stop } = input;
+  const { context, model, mcpFetch, userId, conversationId, text, confirmationId, stop } = input;
   const parts: Part[] = [];
   let modelMessages: ModelMessage[] = [];
   let gate: Gate | undefined;
@@ -83,7 +84,8 @@ async function answer(input: TurnInput, state: ChatState, history: ModelMessage[
     emit({ type: "limits", limits: state.limits });
 
     token = await issueToken(context.db, context.now(), userId, "genie");
-    await mcp.connect(new StreamableHTTPClientTransport(new URL(mcpUrl), {
+    await mcp.connect(new StreamableHTTPClientTransport(new URL("http://localhost/mcp"), {
+      fetch: mcpFetch,
       requestInit: { headers: { Authorization: `Bearer ${token}` } },
     }));
     gate = new Gate(mcp, state, { text, recentText, confirmationId }, record);

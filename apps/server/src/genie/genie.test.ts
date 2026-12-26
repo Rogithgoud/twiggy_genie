@@ -3,7 +3,7 @@ import type { AddressInfo } from "node:net";
 import { APICallError, simulateReadableStream, streamText } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
-import { createApp } from "../app.js";
+import { createApp } from "../create-app.js";
 import { createEvalUser, findToken } from "../domain/auth.js";
 import { listOrders } from "../domain/orders.js";
 import type { ProfileInput } from "../domain/profile.js";
@@ -97,7 +97,7 @@ async function newChat(profile: Partial<ProfileInput> = {}) {
   }
   const orders = () => listOrders(shop.context, userId);
   const chat = async () => ((await (await rest("GET", "/genie")).json()) as any);
-  return { id, userId, rest, say, orders, chat };
+  return { id, token, userId, rest, say, orders, chat };
 }
 type Chat = Awaited<ReturnType<typeof newChat>>;
 
@@ -389,6 +389,40 @@ describe("the chat", () => {
     await chat.rest("POST", `/genie/conversations/${chat.id}/stop`);
     expect((await slow).error).toBe("STOPPED");
     expect((await chat.say("hi", ["Hello!"])).text).toBe("Hello!");
+  });
+
+  test("Stop works when it reaches another server, and only for the own chat", async () => {
+    const other = createApp(shop.context, { secureCookies: false, evalTokens: true, model }).listen(0);
+    await new Promise((resolve) => other.once("listening", resolve));
+    const address = `http://127.0.0.1:${(other.address() as AddressInfo).port}/api`;
+    const [chat, stranger] = [await newChat(), await newChat()];
+    const slow = chat.say("hello", ["HANG"]);
+    await vi.waitFor(() => expect(requests).toHaveLength(1), { timeout: 5000 });
+    const stop = (token: string) => fetch(`${address}/genie/conversations/${chat.id}/stop`, {
+      method: "POST", headers: { Authorization: `Bearer ${token}` } });
+    await stop(stranger.token);
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    expect((await chat.chat()).conversation.busy).toBe(true);
+    await stop(chat.token);
+    expect((await slow).error).toBe("STOPPED");
+    other.close();
+  });
+
+  test("an answer is stored when the visitor leaves", async () => {
+    const chat = await newChat();
+    script = [call("view_cart"), "Your cart is empty."];
+    const leave = new AbortController();
+    const response = await fetch(`${base}/genie/conversations/${chat.id}/messages`, {
+      method: "POST", signal: leave.signal, body: JSON.stringify({ text: "what is in my cart?" }),
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${chat.token}` },
+    });
+    expect(response.status).toBe(200);
+    leave.abort();
+    await vi.waitFor(async () => {
+      const { conversation } = await chat.chat();
+      expect(conversation.busy).toBe(false);
+      expect(JSON.stringify(conversation.messages.at(-1).parts)).toContain("Your cart is empty.");
+    }, { timeout: 5000 });
   });
 
   test("belongs to one user", async () => {

@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { afterEach, describe, expect, test } from "vitest";
-import { schemaSql } from "../db.js";
+import { readSchema } from "../db.js";
 import { chooseDataset, dataDir, loadCatalogue } from "./load.js";
 import { seed } from "./seed.js";
 import { buildStandin, standinFiles } from "./standin/build.js";
@@ -147,8 +147,8 @@ describe("loader", () => {
 test("seeding twice gives the same rows", async () => {
   const db = new PGlite();
   const expected = { restaurants: 120, dishes: 3000 };
-  expect(await seed(db, schemaSql, { restaurants, dishes })).toEqual(expected);
-  expect(await seed(db, schemaSql, { restaurants, dishes })).toEqual(expected);
+  expect(await seed(db, readSchema(), { restaurants, dishes })).toEqual(expected);
+  expect(await seed(db, readSchema(), { restaurants, dishes })).toEqual(expected);
 
   const { rows } = await db.query<{ undeclared: number; dairy: number }>(
     `SELECT count(*) FILTER (WHERE allergens IS NULL)::int AS undeclared,

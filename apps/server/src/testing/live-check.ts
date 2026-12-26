@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import type { AddressInfo } from "node:net";
-import { createApp } from "../app.js";
+import { createApp } from "../create-app.js";
 import { loadConfig } from "../config.js";
 import { applySchema, createDb, createPool } from "../db.js";
 import type { Context } from "../domain/context.js";

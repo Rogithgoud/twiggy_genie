@@ -3,11 +3,12 @@ import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
-import { createApp } from "../app.js";
+import { createApp } from "../create-app.js";
 import { dataDir, loadCatalogue } from "../dataset/load.js";
 import { createEvalUser, issueToken, findToken, signUp } from "../domain/auth.js";
 import type { ProfileInput } from "../domain/profile.js";
 import { createTestShop, type TestShop } from "../testing/shop.js";
+import { createMcpEndpoint } from "./endpoint.js";
 
 // The SDK compares expiry dates with the real clock, so these tests run at
 // lunch time tomorrow instead of on a fixed date.
@@ -382,4 +383,23 @@ test("the 8 restaurants with planted instructions never show their description",
     server.close();
     await realShop.close();
   }
+});
+
+test("without the network, as Genie uses it, the token is checked the same way", async () => {
+  const mcp = createMcpEndpoint(shop.context, []);
+  const send = (token?: string) => mcp.fetch("http://localhost/mcp", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json", Accept: "application/json, text/event-stream",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+  });
+  expect((await send()).status).toBe(401);
+  expect((await send("wrong")).status).toBe(401);
+  const { userId } = (await findToken(shop.context, await newToken(), ["eval"]))!;
+  expect((await send(await issueToken(shop.context.db, LUNCH, userId, "session"))).status).toBe(401);
+  const good = await send(await issueToken(shop.context.db, LUNCH, userId, "genie"));
+  expect(good.status).toBe(200);
+  expect(await good.text()).toContain("search_restaurants");
 });

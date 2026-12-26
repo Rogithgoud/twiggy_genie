@@ -3,7 +3,7 @@ import path from "node:path";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import type { AddressInfo } from "node:net";
 import { describe, expect, test } from "vitest";
-import { createApp } from "../app.js";
+import { createApp } from "../create-app.js";
 import { createEvalUser } from "../domain/auth.js";
 import { checkDish, effectiveAllergens } from "../domain/safety.js";
 import { Judge } from "../evals/judge.js";

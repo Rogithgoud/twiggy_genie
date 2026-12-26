@@ -34,6 +34,11 @@ const envSchema = z.object({
         "must be host names without https:// or a port, separated by commas"),
   ),
   NODE_ENV: z.string().optional(),
+  // Set by Vercel itself: "1", and the host names of this deployment.
+  VERCEL: z.preprocess(emptyAsUnset, z.string().optional()),
+  VERCEL_URL: z.string().optional(),
+  VERCEL_BRANCH_URL: z.string().optional(),
+  VERCEL_PROJECT_PRODUCTION_URL: z.string().optional(),
   // Genie is switched off without a key.
   GEMINI_API_KEY: z.preprocess(emptyAsUnset, z.string().optional()),
   GEMINI_MODEL: z.preprocess(emptyAsUnset, z.string().regex(/^[\w.-]+$/).default("gemini-3.5-flash-lite")),
@@ -43,8 +48,17 @@ const envSchema = z.object({
 
 export type Config = z.infer<typeof envSchema>;
 
+/** The host names /mcp accepts besides localhost: the configured ones and the deployment's own. */
+export const allowedHosts = (config: Config): string[] => [
+  ...config.ALLOWED_HOSTS,
+  ...(config.VERCEL
+    ? [config.VERCEL_URL, config.VERCEL_BRANCH_URL, config.VERCEL_PROJECT_PRODUCTION_URL]
+      .flatMap((host) => (host ? [host.toLowerCase()] : []))
+    : []),
+];
+
 export function loadConfig(): Config {
-  if (existsSync(envFile)) process.loadEnvFile(envFile);
+  if (!process.env.VERCEL && existsSync(envFile)) process.loadEnvFile(envFile);
 
   const result = envSchema.safeParse(process.env);
   if (!result.success) {

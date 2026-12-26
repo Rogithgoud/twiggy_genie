@@ -1,5 +1,5 @@
 import { loadConfig } from "../config.js";
-import { createPool, schemaSql } from "../db.js";
+import { createPool, readSchema } from "../db.js";
 import { chooseDataset, loadCatalogue } from "./load.js";
 import { seed } from "./seed.js";
 
@@ -13,7 +13,7 @@ const client = await pool.connect();
 try {
   const counts = await seed(
     { query: (sql, params) => client.query(sql, params), exec: (sql) => client.query(sql) },
-    schemaSql,
+    readSchema(),
     catalogue,
   );
   console.log(`Loaded ${directory}: ${counts.restaurants} restaurants, ${counts.dishes} dishes`);

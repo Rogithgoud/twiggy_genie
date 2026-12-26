@@ -160,6 +160,8 @@ CREATE TABLE IF NOT EXISTS conversations (
   state      jsonb NOT NULL,
   busy_until timestamptz -- set while Genie answers, so that turns never overlap
 );
+-- Set by the Stop button and read by the server that is writing the answer.
+ALTER TABLE conversations ADD COLUMN IF NOT EXISTS stop_requested boolean NOT NULL DEFAULT false;
 CREATE INDEX IF NOT EXISTS conversations_user_id_idx ON conversations (user_id, created_at DESC);
 
 CREATE TABLE IF NOT EXISTS chat_messages (

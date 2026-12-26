@@ -1,6 +1,6 @@
 import type { AddressInfo } from "node:net";
 import type { LanguageModel } from "ai";
-import { createApp } from "../app.js";
+import { createApp } from "../create-app.js";
 import type { Catalogue } from "../dataset/types.js";
 import { findToken } from "../domain/auth.js";
 import type { GenieEvent } from "../genie/parts.js";

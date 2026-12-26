@@ -10,6 +10,11 @@ import { createMcpEndpoint } from "./mcp/endpoint.js";
 
 export type AppOptions = RouteOptions & {
   allowedHosts?: string[];
+  /**
+   * The header in which the platform puts the visitor's address, for rate limits.
+   * Set it only where the platform overwrites what a visitor sends.
+   */
+  addressHeader?: string;
   /** The model behind Genie. Without it the chat says it is switched off. */
   model?: LanguageModel;
 };
@@ -23,6 +28,11 @@ export function createApp(
   app.disable("x-powered-by");
   // The web app runs on the same machine and passes the visitor's address on.
   app.set("trust proxy", "loopback");
+  if (options.addressHeader) app.set("address header", options.addressHeader);
+  app.use((_req, res, next) => {
+    res.set({ "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "same-origin" });
+    next();
+  });
   app.use(express.json({ limit: "20kb" }));
 
   app.get("/api/health", async (_req, res) => {
@@ -30,9 +40,10 @@ export function createApp(
   });
 
   if (context) {
-    app.use("/api/genie", createGenieRoutes(context, options.model));
+    const mcp = createMcpEndpoint(context, options.allowedHosts ?? []);
+    app.use("/api/genie", createGenieRoutes(context, options.model, mcp.fetch));
     app.use("/api", createRoutes(context, options));
-    app.all("/mcp", createMcpEndpoint(context, options.allowedHosts ?? []));
+    app.all("/mcp", mcp.handlers);
   } else {
     app.use(["/api", "/mcp"], () => {
       throw new AppError(503, "DATABASE_UNAVAILABLE", "The server has no database. Set DATABASE_URL.");

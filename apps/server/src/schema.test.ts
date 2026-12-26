@@ -1,6 +1,6 @@
 import { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeAll, expect, test } from "vitest";
-import { schemaSql } from "./db.js";
+import { readSchema } from "./db.js";
 
 const db = new PGlite();
 
@@ -11,8 +11,8 @@ const addDish = (id: string, values: { kind?: string; jain?: boolean; allergens?
   );
 
 beforeAll(async () => {
-  await db.exec(schemaSql);
-  await db.exec(schemaSql); // applying it twice must work
+  await db.exec(readSchema());
+  await db.exec(readSchema()); // applying it twice must work
   await db.exec(
     `INSERT INTO restaurants VALUES ('r1', 'R', '{Test}', 'Pune', 'Baner', 18.5, 73.7, 4.0, true, '10:00', '22:00', '')`,
   );

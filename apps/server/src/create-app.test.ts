@@ -1,6 +1,6 @@
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
-import { createApp } from "./app.js";
+import { createApp } from "./create-app.js";
 import { createDb, createPool } from "./db.js";
 import type { Context } from "./domain/context.js";
 import { createTestShop, LUNCH, type TestShop } from "./testing/shop.js";
@@ -120,6 +120,26 @@ describe("API", () => {
     for (let i = 0; i < 21; i++) statuses.push((await request(app).post("/api/auth/login").send({})).status);
     expect(statuses.slice(0, 20)).not.toContain(429);
     expect(statuses[20]).toBe(429);
+  });
+
+  test("a visitor cannot choose the address that rate limits count, except where the platform sets it", async () => {
+    const lastTry = async (app: ReturnType<typeof createApp>, header: string) => {
+      let status = 0;
+      for (let i = 0; i < 21; i++) {
+        status = (await request(app).post("/api/auth/login").set(header, `203.0.113.${i}`).send({})).status;
+      }
+      return status;
+    };
+    expect(await lastTry(createApp(context), "x-vercel-forwarded-for")).toBe(429);
+    const onVercel = createApp(context, { secureCookies: true, evalTokens: true, addressHeader: "x-vercel-forwarded-for" });
+    expect(await lastTry(onVercel, "x-vercel-forwarded-for")).not.toBe(429);
+    expect(await lastTry(onVercel, "x-something-else")).toBe(429);
+  });
+
+  test("every answer has the security headers", async () => {
+    const { headers } = await request(createApp(context)).get("/api/health");
+    expect(headers).toMatchObject({ "x-content-type-options": "nosniff", "x-frame-options": "DENY" });
+    expect(headers["x-powered-by"]).toBeUndefined();
   });
 
   test("a full order over HTTP", async () => {

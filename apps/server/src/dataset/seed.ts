@@ -1,3 +1,4 @@
+import { SCHEMA_LOCK } from "../db.js";
 import { cleanCatalogue } from "./clean.js";
 import type { Catalogue } from "./types.js";
 
@@ -39,6 +40,7 @@ export async function seed(
   const { restaurants, dishes } = cleanCatalogue(catalogue);
   await client.exec("BEGIN");
   try {
+    await client.exec(SCHEMA_LOCK);
     await client.exec(schemaSql);
     await client.exec(UPGRADE);
     await client.query(upsert("restaurants", RESTAURANT_COLUMNS), [JSON.stringify(restaurants)]);

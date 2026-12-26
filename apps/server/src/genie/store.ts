@@ -93,7 +93,7 @@ export async function beginTurn(
     while (history.length > 0 && history[0]!.role !== "user") history.shift();
 
     await addMessage(tx, conversationId, "user", [{ type: "text", text }], [{ role: "user", content: text }], at);
-    await tx.query("UPDATE conversations SET busy_until = $2 WHERE id = $1", [
+    await tx.query("UPDATE conversations SET busy_until = $2, stop_requested = false WHERE id = $1", [
       conversationId, new Date(at.getTime() + (TURN_SECONDS + 20) * 1000)]);
     const before = past.rows.filter((message) => message.role === "user").at(-1);
     return { state: rows[0].state, history, recentText: `${before ? textOf(before.parts) : ""}\n${text}` };
@@ -105,6 +105,20 @@ const addMessage = (db: Queryable, id: string, role: string, parts: Part[], mode
     "INSERT INTO chat_messages (conversation_id, role, parts, model_messages, at) VALUES ($1, $2, $3::jsonb, $4::jsonb, $5)",
     [id, role, json(parts), json(model), at],
   );
+
+/** Asks for the running answer to stop, on whichever server it runs. */
+export async function requestStop({ db, now }: Context, userId: string, conversationId: string): Promise<void> {
+  await db.query(
+    "UPDATE conversations SET stop_requested = true WHERE id::text = $1 AND user_id = $2 AND busy_until > $3",
+    [conversationId, userId, now()],
+  );
+}
+
+export async function stopRequested({ db }: Context, conversationId: string): Promise<boolean> {
+  const { rows } = await db.query<{ stop_requested: boolean }>(
+    "SELECT stop_requested FROM conversations WHERE id = $1", [conversationId]);
+  return rows[0]?.stop_requested ?? false;
+}
 
 /** Stores the answer and unlocks the chat. */
 export async function endTurn(

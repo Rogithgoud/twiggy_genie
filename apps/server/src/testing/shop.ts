@@ -1,7 +1,7 @@
 import { PGlite, type Transaction } from "@electric-sql/pglite";
 import type { Catalogue, Dish, Restaurant } from "../dataset/types.js";
 import { seed } from "../dataset/seed.js";
-import { schemaSql, type Db, type Queryable } from "../db.js";
+import { readSchema, type Db, type Queryable } from "../db.js";
 import { createEvalUser, findToken } from "../domain/auth.js";
 import type { Context } from "../domain/context.js";
 import type { ProfileInput } from "../domain/profile.js";
@@ -50,7 +50,7 @@ export async function createTestShop(
   catalogue: Catalogue = { restaurants, dishes }, openingHours: Context["openingHours"] = "enforced",
 ) {
   const pglite = new PGlite();
-  await seed(pglite, schemaSql, catalogue);
+  await seed(pglite, readSchema(), catalogue);
   const db: Db = { ...wrap(pglite), transaction: (run) => pglite.transaction((tx) => run(wrap(tx))) };
 
   let time = LUNCH;

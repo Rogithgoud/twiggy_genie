@@ -1,3 +1,4 @@
+import { waitUntil } from "@vercel/functions";
 import type { LanguageModel } from "ai";
 import { Router } from "express";
 import { z } from "zod";
@@ -7,7 +8,8 @@ import { getUsual } from "../domain/usual.js";
 import { AppError } from "../errors.js";
 import { requireUser, userIdOf } from "../http/session.js";
 import { openStream } from "../http/stream.js";
-import { createConversation, latestConversation } from "./store.js";
+import type { McpFetch } from "../mcp/endpoint.js";
+import { createConversation, latestConversation, requestStop, stopRequested } from "./store.js";
 import { startTurn } from "./turn.js";
 
 export const MAX_MESSAGE = 1000;
@@ -16,9 +18,8 @@ const messageInput = z.strictObject({
   confirmation_id: z.string().max(100).optional(),
 });
 
-export function createGenieRoutes(context: Context, model: LanguageModel | undefined): Router {
+export function createGenieRoutes(context: Context, model: LanguageModel | undefined, mcpFetch: McpFetch): Router {
   const router = Router();
-  const running = new Map<string, AbortController>();
   router.use(requireUser(context));
 
   router.get("/", async (_req, res) => {
@@ -35,25 +36,29 @@ export function createGenieRoutes(context: Context, model: LanguageModel | undef
     if (!model) throw new AppError(503, "GENIE_OFF", "Genie is not set up on this server. It needs a Gemini API key.");
     const { text, confirmation_id } = messageInput.parse(req.body);
     const stop = new AbortController();
-    const key = `${userIdOf(res)}/${req.params.id}`;
     const answer = await startTurn({
       context, model, text, stop: stop.signal,
-      mcpUrl: `http://127.0.0.1:${req.socket.localPort}/mcp`,
+      mcpFetch,
       userId: userIdOf(res),
       conversationId: req.params.id,
       confirmationId: confirmation_id ?? null,
     });
-    running.set(key, stop);
+    // Stop may reach another server, so it is a mark in the database that this one looks for.
+    const watch = setInterval(() => {
+      stopRequested(context, req.params.id).then((asked) => asked && stop.abort(), () => {});
+    }, 700);
+    // Leaving the page does not stop the answer; it is there on return. waitUntil
+    // tells Vercel to keep the function running for it, and does nothing elsewhere.
+    const done = answer(openStream(res)).finally(() => clearInterval(watch));
+    waitUntil(done.catch(() => {}));
     try {
-      // Leaving the page does not stop the answer; it is there on return.
-      await answer(openStream(res));
+      await done;
     } finally {
-      running.delete(key);
       res.end();
     }
   });
-  router.post("/conversations/:id/stop", (req, res) => {
-    running.get(`${userIdOf(res)}/${req.params.id}`)?.abort();
+  router.post("/conversations/:id/stop", async (req, res) => {
+    await requestStop(context, userIdOf(res), req.params.id);
     res.json({ ok: true });
   });
   return router;
